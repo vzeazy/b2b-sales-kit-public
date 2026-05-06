@@ -1,0 +1,10 @@
+{
+  "updatedAt": "2026-05-05T23:42:33Z",
+  "gitHead": "9f4479b083c5698e95e047cb171bc30b094620e4",
+  "sources": [
+    "docs/info-pack/product-info.md",
+    "docs/info-pack/user-documentation.md",
+    "docs/info-pack/site-payload.json",
+    "docs/info-pack/release-readiness.md"
+  ]
+}

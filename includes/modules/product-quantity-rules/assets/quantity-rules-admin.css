@@ -1,0 +1,210 @@
+/**
+ * Product Quantity Rules Admin Styles
+ *
+ * Styles for the quantity rules admin interface in WooCommerce product edit screen.
+ *
+ * @package B2B Sales Kit
+ * @subpackage B2B Sales Kit/Modules/ProductQuantityRules/Assets
+ */
+
+/* ===============================================
+   QUANTITY RULES PANEL - WooCommerce Integration
+   =============================================== */
+
+#b2bsk_quantity_rules_data {
+    padding: 20px;
+}
+
+#b2bsk_quantity_rules_data h3 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+#b2bsk_quantity_rules_data > .options_group > p {
+    margin: 0 0 20px 0;
+    color: #646970;
+    font-style: italic;
+}
+
+/* ===============================================
+   QUANTITY RULES GROUPS
+   =============================================== */
+
+.b2bsk-quantity-rules-group {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #fafafa;
+    border: 1px solid #e5e5e5;
+    border-radius: 3px;
+}
+
+.b2bsk-quantity-rules-group:last-child {
+    margin-bottom: 0;
+}
+
+.b2bsk-quantity-rules-group h4 {
+    margin: 0 0 15px 0;
+    font-weight: 600;
+    color: #1d2327;
+    font-size: 13px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* ===============================================
+   QUANTITY RULES ROW LAYOUT
+   =============================================== */
+
+.b2bsk-quantity-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.b2bsk-quantity-row .form-field {
+    flex: 1;
+    min-width: 120px;
+    margin: 0 !important;
+}
+
+.b2bsk-quantity-row .form-field label {
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.b2bsk-quantity-row .form-field input[type="number"] {
+    width: 100% !important;
+    max-width: 140px !important;
+    padding: 6px 8px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+.b2bsk-quantity-row .form-field input[type="number"]:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: none;
+}
+
+/* ===============================================
+   HELP TIPS INTEGRATION
+   =============================================== */
+
+.b2bsk-quantity-row .woocommerce-help-tip {
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+/* ===============================================
+   RESPONSIVE DESIGN
+   =============================================== */
+
+@media (max-width: 782px) {
+    .b2bsk-quantity-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .b2bsk-quantity-row .form-field {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .b2bsk-quantity-row .form-field input[type="number"] {
+        max-width: none;
+        width: 100%;
+    }
+    
+    .b2bsk-quantity-rules-group {
+        padding: 12px;
+    }
+    
+    #b2bsk_quantity_rules_data {
+        padding: 15px;
+    }
+}
+
+/* ===============================================
+   ACCESSIBILITY & HIGH CONTRAST
+   =============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .b2bsk-quantity-row .form-field input[type="number"] {
+        transition: none;
+    }
+}
+
+@media (prefers-contrast: high) {
+    .b2bsk-quantity-rules-group {
+        border-color: #000;
+    }
+    
+    .b2bsk-quantity-row .form-field input[type="number"] {
+        border-color: #000;
+    }
+    
+    .b2bsk-quantity-row .form-field input[type="number"]:focus {
+        border-color: #000;
+        box-shadow: 0 0 0 2px #000;
+    }
+}
+
+/* ===============================================
+   WOOCOMMERCE TAB INTEGRATION
+   =============================================== */
+
+.woocommerce_options_panel#b2bsk_quantity_rules_data {
+    display: none;
+}
+
+.woocommerce_options_panel#b2bsk_quantity_rules_data.active {
+    display: block;
+}
+
+/* ===============================================
+   ERROR STATES & VALIDATION
+   =============================================== */
+
+.b2bsk-quantity-row .form-field.error input[type="number"] {
+    border-color: #d63638;
+    box-shadow: 0 0 0 1px #d63638;
+}
+
+.b2bsk-quantity-row .form-field .error-message {
+    color: #d63638;
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+}
+
+/* ===============================================
+   LOADING STATES
+   =============================================== */
+
+.b2bsk-quantity-rules-group.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.b2bsk-quantity-rules-group.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #2271b1;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

@@ -1,0 +1,129 @@
+/**
+ * B2B Sales Kit Coupon Admin Styles
+ */
+
+/* Group Amount Rows */
+.b2bsk-group-amount-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.b2bsk-group-amount-row .group-select {
+    flex: 1;
+    min-width: 200px;
+}
+
+.b2bsk-group-amount-row input[type="number"] {
+    width: 120px;
+}
+
+.b2bsk-group-amount-row .remove-group-amount {
+    background: #dc3545;
+    color: white;
+    border-color: #dc3545;
+}
+
+.b2bsk-group-amount-row .remove-group-amount:hover {
+    background: #c82333;
+    border-color: #bd2130;
+}
+
+/* Add Button */
+#add-group-amount {
+    background: #28a745;
+    color: white;
+    border-color: #28a745;
+    margin-top: 10px;
+}
+
+#add-group-amount:hover {
+    background: #218838;
+    border-color: #1e7e34;
+}
+
+/* Help Text */
+.b2bsk-allowed-options-help {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.b2bsk-allowed-options-help h4 {
+    margin: 0 0 10px 0;
+    color: #495057;
+    font-size: 14px;
+}
+
+.b2bsk-allowed-options-help ul {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.b2bsk-allowed-options-help li {
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.b2bsk-allowed-options-help code {
+    background: #e9ecef;
+    color: #495057;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.b2bsk-allowed-options-help .description {
+    color: #6c757d;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* Container Spacing */
+.b2bsk-group-amounts-container {
+    margin-top: 15px;
+}
+
+.b2bsk-group-amounts-container > p {
+    color: #6c757d;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+/* Empty State */
+#b2bsk-group-amounts-list:empty::before {
+    content: "No group-specific amounts set. Click 'Add Group Amount' to set different coupon values for specific B2B groups.";
+    display: block;
+    padding: 20px;
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    background: #f8f9fa;
+    border: 2px dashed #dee2e6;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+/* Responsive Design */
+@media (max-width: 782px) {
+    .b2bsk-group-amount-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .b2bsk-group-amount-row .group-select,
+    .b2bsk-group-amount-row input[type="number"] {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+}

@@ -1,0 +1,595 @@
+/**
+ * B2B Sales Kit Action Buttons
+ * 
+ * Consistent styles for edit, delete, and other action buttons
+ * across all modules
+ * 
+ * @package B2BSalesKit
+ * @since 1.0.0
+ */
+
+/* Theme Protection Layer - Following established pattern */
+.b2bsk-table .b2bsk-action-btn,
+.b2bsk-dashboard .b2bsk-action-btn,
+.b2bsk-purchase-lists-portal .b2bsk-action-btn,
+.b2bsk-reorder-pad-wrapper .b2bsk-action-btn,
+.b2bsk-purchase-lists-table .b2bsk-action-btn {
+    /* Critical resets with !important to override theme styles */
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    min-width: auto !important;
+    min-height: auto !important;
+    line-height: 1 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    box-shadow: none !important;
+    outline: none !important;
+    font-family: inherit !important;
+    font-weight: normal !important;
+    box-sizing: border-box !important;
+    text-shadow: none !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    border: 1px solid transparent !important;
+}
+
+/* Base Action Button Reset */
+.b2bsk-action-btn {
+    /* Layout */
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px;
+    
+    /* Sizing */
+    padding: 4px 8px !important;
+    margin: 0;
+    height: auto;
+    width: auto;
+    
+    /* Visual */
+    background: transparent;
+    border: 1px solid #ddd;
+    border-radius: 3px !important;
+    color: #666;
+    
+    /* Text */
+    font-size: 13px !important;
+    text-decoration: none;
+    white-space: nowrap;
+    
+    /* Interaction */
+    cursor: pointer !important;
+    transition: all 0.2s ease;
+    position: relative;
+    vertical-align: middle;
+}
+
+/* Override link styles when used as button */
+a.b2bsk-action-btn {
+    text-decoration: none !important;
+}
+
+/* Edit Action Button */
+.b2bsk-action-btn--edit,
+.b2bsk-purchase-lists-table .b2bsk-action-btn--edit {
+    color: #2271b1 !important;
+    background: #f0f8ff !important;
+    border-color: #d0e5ff !important;
+}
+
+.b2bsk-action-btn--edit:hover,
+.b2bsk-action-btn--edit:focus,
+.b2bsk-purchase-lists-table .b2bsk-action-btn--edit:hover,
+.b2bsk-purchase-lists-table .b2bsk-action-btn--edit:focus {
+    color: #135e96 !important;
+    background: #e5f2ff !important;
+    border-color: #72aee6 !important;
+    text-decoration: none !important;
+}
+
+/* Delete/Trash Action Button */
+.b2bsk-action-btn--delete,
+.b2bsk-action-btn--trash,
+.b2bsk-purchase-lists-table .b2bsk-action-btn--trash {
+    color: #d63638 !important;
+    background: #ffebe9 !important;
+    border-color: #ffbaba !important;
+}
+
+.b2bsk-action-btn--delete:hover,
+.b2bsk-action-btn--delete:focus,
+.b2bsk-action-btn--trash:hover,
+.b2bsk-action-btn--trash:focus,
+.b2bsk-purchase-lists-table .b2bsk-action-btn--trash:hover,
+.b2bsk-purchase-lists-table .b2bsk-action-btn--trash:focus {
+    color: #b32d2e !important;
+    background: #ffd6d6 !important;
+    border-color: #ff8085 !important;
+    text-decoration: none !important;
+}
+
+/* View Action Button */
+.b2bsk-action-btn--view {
+    color: #2271b1 !important;
+    background: #f0f8ff !important;
+    border-color: #d0e5ff !important;
+}
+
+.b2bsk-action-btn--view:hover,
+.b2bsk-action-btn--view:focus {
+    color: #135e96 !important;
+    background: #e5f2ff !important;
+    border-color: #72aee6 !important;
+    text-decoration: none !important;
+}
+
+/* Add/Create Action Button - Keep original prominent styling */
+
+/* Minimal Action Button Variant */
+.b2bsk-action-btn--minimal {
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    color: #666 !important;
+    opacity: 0.7 !important;
+    transition: all 0.2s ease !important;
+}
+
+.b2bsk-action-btn--minimal:hover,
+.b2bsk-action-btn--minimal:focus {
+    background: #f6f7f7 !important;
+    border-color: #ddd !important;
+    color: #333 !important;
+    opacity: 1 !important;
+    outline: none !important;
+    text-decoration: none !important;
+}
+
+/* Minimal danger variant for delete */
+.b2bsk-action-btn--minimal.b2bsk-action-btn--danger {
+    color: #dc3232 !important;
+    opacity: 0.6 !important;
+}
+
+.b2bsk-action-btn--minimal.b2bsk-action-btn--danger:hover,
+.b2bsk-action-btn--minimal.b2bsk-action-btn--danger:focus {
+    background: #fef1f1 !important;
+    border-color: #dc3232 !important;
+    color: #dc3232 !important;
+    opacity: 1 !important;
+}
+
+/* Icon styles */
+.b2bsk-action-btn .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 1;
+    display: block;
+    margin: 0;
+}
+
+/* Smaller icons for small buttons */
+.b2bsk-action-btn--small .dashicons,
+.button-group .b2bsk-action-btn--icon-only .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+
+/* SVG icon styles */
+.b2bsk-action-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+/* Active/pressed state */
+.b2bsk-action-btn:active {
+    transform: translateY(1px);
+}
+
+/* Disabled state */
+.b2bsk-action-btn:disabled,
+.b2bsk-action-btn[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Size variations */
+.b2bsk-action-btn--small {
+    padding: 2px 6px;
+    font-size: 12px;
+}
+
+.b2bsk-action-btn--small .dashicons,
+.b2bsk-action-btn--small svg {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+
+.b2bsk-action-btn--large {
+    padding: 6px 12px;
+    font-size: 16px;
+}
+
+.b2bsk-action-btn--large .dashicons,
+.b2bsk-action-btn--large svg {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+/* With text variant */
+.b2bsk-action-btn--with-text {
+    padding: 6px 12px !important;
+    width: auto !important;
+    min-width: 120px !important;
+    max-width: none !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+}
+
+/* Icon only variant */
+.b2bsk-action-btn--icon-only {
+    padding: 0 !important;
+    min-width: 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+    gap: 0 !important;
+}
+
+.b2bsk-action-btn--icon-only.b2bsk-action-btn--small {
+    padding: 0 !important;
+    min-width: 26px !important;
+    width: 26px !important;
+    height: 26px !important;
+}
+
+/* Match WordPress small buttons exactly */
+.button-group .b2bsk-action-btn--icon-only {
+    height: 26px !important;
+    width: 26px !important;
+    min-width: 26px !important;
+}
+
+/* Ensure WordPress button classes don't interfere */
+.button-link.b2bsk-action-btn {
+    color: inherit;
+    text-decoration: none;
+    padding: 4px 8px;
+    box-shadow: none;
+    background: transparent;
+}
+
+/* Group of action buttons */
+.b2bsk-action-btn-group {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Vertical group */
+.b2bsk-action-btn-group--vertical {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* Table cell action buttons */
+.b2bsk-table .b2bsk-action-btn {
+    margin: 0 2px;
+}
+
+/* Purchase Lists button groupings - single row with visual separation */
+.list-actions {
+    display: flex !important;
+    gap: 4px !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.list-actions .button-group {
+    display: inline-flex !important;
+    gap: 2px !important;
+    align-items: center !important;
+}
+
+/* Visual separator between button groups */
+.button-separator {
+    width: 1px !important;
+    height: 20px !important;
+    background: #ddd !important;
+    margin: 0 6px !important;
+    display: inline-block !important;
+}
+
+/* Ensure buttons in purchase lists table are properly spaced */
+.b2bsk-purchase-lists-table .button-group .b2bsk-action-btn {
+    margin: 0 1px !important;
+}
+
+/* Purchase Lists specific button alignment */
+.b2bsk-purchase-lists-portal .button-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.b2bsk-purchase-lists-portal .button-group .b2bsk-action-btn {
+    margin: 0;
+}
+
+/* Ensure consistent height with WordPress buttons */
+.b2bsk-purchase-lists-portal .button-group .button {
+    height: 30px;
+    line-height: 28px;
+    padding: 0 10px;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .b2bsk-action-btn {
+        padding: 6px 10px;
+    }
+    
+    .b2bsk-action-btn--icon-only {
+        padding: 6px;
+        min-width: 32px;
+    }
+}
+
+/* Purchase Lists specific overrides for maximum specificity */
+.b2bsk-purchase-lists-portal .b2bsk-purchase-lists-table .b2bsk-action-btn--view,
+.b2bsk-purchase-lists-portal .b2bsk-purchase-lists-table .b2bsk-edit-list-name-btn {
+    width: 26px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    background: #f0f8ff !important;
+    border: 1px solid #d0e5ff !important;
+    color: #2271b1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 26px !important;
+    max-width: 26px !important;
+    box-sizing: border-box !important;
+    border-radius: 3px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+.b2bsk-purchase-lists-portal .b2bsk-purchase-lists-table .b2bsk-action-btn--view {
+    width: auto !important;
+    padding: 6px 12px !important;
+    max-width: none !important;
+}
+
+.b2bsk-purchase-lists-portal .b2bsk-purchase-lists-table .b2bsk-action-btn--edit:hover,
+.b2bsk-purchase-lists-portal .b2bsk-purchase-lists-table .b2bsk-edit-list-name-btn:hover,
+.b2bsk-purchase-lists-portal .b2bsk-purchase-lists-table .b2bsk-action-btn--edit:focus,
+.b2bsk-purchase-lists-portal .b2bsk-purchase-lists-table .b2bsk-edit-list-name-btn:focus {
+    background: #e5f2ff !important;
+    border-color: #72aee6 !important;
+    color: #135e96 !important;
+    text-decoration: none !important;
+    outline: none !important;
+}
+
+.b2bsk-purchase-lists-portal .b2bsk-purchase-lists-table .b2bsk-action-btn--trash,
+.b2bsk-purchase-lists-portal .b2bsk-purchase-lists-table .b2bsk-delete-list-btn {
+    width: 26px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    background: #ffebe9 !important;
+    border: 1px solid #ffbaba !important;
+    color: #d63638 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 26px !important;
+    max-width: 26px !important;
+    box-sizing: border-box !important;
+    border-radius: 3px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+.b2bsk-purchase-lists-portal .b2bsk-purchase-lists-table .b2bsk-action-btn--trash:hover,
+.b2bsk-purchase-lists-portal .b2bsk-purchase-lists-table .b2bsk-delete-list-btn:hover,
+.b2bsk-purchase-lists-portal .b2bsk-purchase-lists-table .b2bsk-action-btn--trash:focus,
+.b2bsk-purchase-lists-portal .b2bsk-purchase-lists-table .b2bsk-delete-list-btn:focus {
+    background: #ffd6d6 !important;
+    border-color: #ff8085 !important;
+    color: #b32d2e !important;
+    text-decoration: none !important;
+    outline: none !important;
+}
+
+.b2bsk-purchase-lists-portal .b2bsk-purchase-lists-table .b2bsk-action-btn .dashicons,
+.b2bsk-purchase-lists-portal .b2bsk-purchase-lists-table .b2bsk-edit-list-name-btn .dashicons,
+.b2bsk-purchase-lists-portal .b2bsk-purchase-lists-table .b2bsk-delete-list-btn .dashicons {
+    font-size: 14px !important;
+    width: 14px !important;
+    height: 14px !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    display: block !important;
+}
+
+/* Nuclear option: Target by specific button classes with maximum specificity */
+body .b2bsk-purchase-lists-portal table.b2bsk-purchase-lists-table button.b2bsk-edit-list-name-btn,
+body .b2bsk-purchase-lists-portal table.b2bsk-purchase-lists-table a.b2bsk-edit-list-name-btn {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    max-width: 26px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background-color: #f0f8ff !important;
+    background-image: none !important;
+    border: 1px solid #d0e5ff !important;
+    color: #2271b1 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    font-size: 0 !important;
+    line-height: 1 !important;
+    border-radius: 3px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    vertical-align: middle !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+}
+
+body .b2bsk-purchase-lists-portal table.b2bsk-purchase-lists-table button.b2bsk-delete-list-btn,
+body .b2bsk-purchase-lists-portal table.b2bsk-purchase-lists-table a.b2bsk-delete-list-btn {
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    max-width: 26px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background-color: #ffebe9 !important;
+    background-image: none !important;
+    border: 1px solid #ffbaba !important;
+    color: #d63638 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    font-size: 0 !important;
+    line-height: 1 !important;
+    border-radius: 3px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    vertical-align: middle !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+}
+
+/* Ensure dashicons are visible and properly styled */
+body .b2bsk-purchase-lists-portal table.b2bsk-purchase-lists-table button.b2bsk-edit-list-name-btn .dashicons,
+body .b2bsk-purchase-lists-portal table.b2bsk-purchase-lists-table a.b2bsk-edit-list-name-btn .dashicons,
+body .b2bsk-purchase-lists-portal table.b2bsk-purchase-lists-table button.b2bsk-delete-list-btn .dashicons,
+body .b2bsk-purchase-lists-portal table.b2bsk-purchase-lists-table a.b2bsk-delete-list-btn .dashicons {
+    font-size: 14px !important;
+    width: 14px !important;
+    height: 14px !important;
+    line-height: 14px !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: inherit !important;
+}
+
+/* Hover states with body prefix for maximum specificity */
+body .b2bsk-purchase-lists-portal table.b2bsk-purchase-lists-table button.b2bsk-edit-list-name-btn:hover,
+body .b2bsk-purchase-lists-portal table.b2bsk-purchase-lists-table a.b2bsk-edit-list-name-btn:hover {
+    background-color: #e5f2ff !important;
+    border-color: #72aee6 !important;
+    color: #135e96 !important;
+}
+
+body .b2bsk-purchase-lists-portal table.b2bsk-purchase-lists-table button.b2bsk-delete-list-btn:hover,
+body .b2bsk-purchase-lists-portal table.b2bsk-purchase-lists-table a.b2bsk-delete-list-btn:hover {
+    background-color: #ffd6d6 !important;
+    border-color: #ff8085 !important;
+    color: #b32d2e !important;
+}
+
+/* List name container for inline edit button */
+.list-name-container {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    justify-content: flex-start !important;
+}
+
+.list-name-container .list-title-display {
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+
+.list-name-container .b2bsk-edit-list-name-btn {
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+}
+
+/* Ensure edit button stays compact and subtle */
+.list-name-container .b2bsk-edit-list-name-btn {
+    opacity: 0.6 !important;
+    transition: opacity 0.2s ease !important;
+}
+
+.list-name-container:hover .b2bsk-edit-list-name-btn,
+.list-name-container .b2bsk-edit-list-name-btn:focus {
+    opacity: 1 !important;
+}
+
+/* Nuclear option: Force expanded view button to display properly */
+.list-details-row .list-item-actions button.add-list-to-order,
+.list-details-row .list-item-actions button.b2bsk-action-btn--with-text,
+body .list-details-row .list-item-actions button.add-list-to-order {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 140px !important;
+    padding: 8px 16px !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    background: #2271b1 !important;
+    border: 1px solid #2271b1 !important;
+    color: #fff !important;
+    border-radius: 3px !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    font-weight: normal !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+}
+
+.list-details-row .list-item-actions button.add-list-to-order:hover,
+body .list-details-row .list-item-actions button.add-list-to-order:hover {
+    background: #135e96 !important;
+    border-color: #135e96 !important;
+    color: #fff !important;
+}
+
+/* Dark mode support (if implemented) */
+@media (prefers-color-scheme: dark) {
+    .b2bsk-action-btn {
+        color: #a0a0a0;
+    }
+    
+    .b2bsk-action-btn--edit:hover,
+    .b2bsk-action-btn--view:hover {
+        background: #1a3a52;
+        border-color: #4a8bc2;
+        color: #4a8bc2;
+    }
+    
+    .b2bsk-action-btn--delete:hover,
+    .b2bsk-action-btn--trash:hover {
+        background: #4a1f1f;
+        border-color: #e65054;
+        color: #e65054;
+    }
+}

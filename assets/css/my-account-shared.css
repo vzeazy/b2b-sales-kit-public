@@ -1,0 +1,22 @@
+/*!
+ * B2B Sales Kit My Account - True WordPress Native Approach
+ * Only minimal necessary styles - everything else inherits from theme/WooCommerce
+ * Version: 3.0.0
+ */
+
+/* ==========================================================================
+   Use ONLY existing WordPress/WooCommerce classes
+   Add only minimal necessary spacing/layout adjustments
+   ========================================================================== */
+
+/* Ensure consistent spacing for all B2B modules */
+.woocommerce-account .woocommerce-MyAccount-content > div[class*="b2bsk"] {
+    margin-bottom: 2em;
+}
+
+/* Minimal button spacing for action groups */
+.woocommerce .button + .button {
+    margin-left: 0.5em;
+}
+
+/* That's it. Everything else uses native WordPress/WooCommerce styles. */

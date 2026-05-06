@@ -1,0 +1,680 @@
+/**
+ * B2B Sales Kit Dynamic Rules Enhanced Admin Styles
+ * WordPress-native styling for card-based rule type selector
+ */
+
+/* WordPress Admin Integration */
+.b2bsk-rule-editor {
+    /* Use WordPress admin color scheme variables */
+    --wp-admin-theme-color: #2271b1;
+    --wp-admin-theme-color-darker: #135e96;
+    --wp-admin-border-color: #c3c4c7;
+    --wp-admin-background: #f6f7f7;
+    --wp-admin-text-color: #1d2327;
+    --wp-admin-success-color: #00a32a;
+    --wp-admin-error-color: #d63638;
+    
+    /* WordPress admin typography */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+/* Rule Type Grid Layout */
+.b2bsk-rule-type-grid {
+    margin-top: 8px;
+}
+
+.rule-type-category {
+    background: #fff;
+    border: 1px solid var(--wp-admin-border-color);
+    border-radius: 3px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.rule-type-category h3 {
+    margin: 0;
+    padding: 8px 12px;
+    background: var(--wp-admin-background);
+    border-bottom: 1px solid var(--wp-admin-border-color);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--wp-admin-text-color);
+    display: flex;
+    align-items: center;
+}
+
+.rule-type-category h3 .dashicons {
+    margin-right: 6px;
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* Rule Type Cards - Compact layout with clear boundaries */
+.rule-type-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+    background: var(--wp-admin-background);
+}
+
+.rule-type-card {
+    background: #fff;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    border: 1px solid var(--wp-admin-border-color);
+    border-radius: 3px;
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+    max-width: 300px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.rule-type-card:hover {
+    background: #f6f7f7;
+    border-color: #8c8f94;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+.rule-type-card.selected {
+    background: #f0f6fc;
+    border-color: var(--wp-admin-theme-color);
+    box-shadow: 0 0 0 1px var(--wp-admin-theme-color), 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.rule-type-card.selected::after {
+    content: "\f147"; /* dashicons-yes */
+    font-family: dashicons;
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    color: var(--wp-admin-success-color);
+    font-size: 14px;
+}
+
+.rule-type-card-icon {
+    color: var(--wp-admin-theme-color);
+    opacity: 0.8;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.rule-type-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.rule-type-card-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--wp-admin-text-color);
+    margin: 0 0 2px 0;
+    line-height: 1.3;
+    padding-right: 20px; /* Space for checkmark */
+}
+
+.rule-type-card-description {
+    font-size: 11px;
+    color: #646970;
+    margin: 0;
+    line-height: 1.3;
+    padding-right: 20px; /* Space for checkmark */
+}
+
+/* Hidden original dropdown */
+.b2bsk-rule-type-dropdown {
+    display: none;
+}
+
+/* Rule Type Selection State */
+.rule-type-selector-wrapper {
+    margin-bottom: 16px;
+}
+
+.rule-type-selector-wrapper.has-selection .rule-type-grid {
+    display: none;
+}
+
+.rule-type-selector-wrapper.has-selection .selected-rule-type {
+    display: block;
+}
+
+.selected-rule-type {
+    display: none;
+    background: #fff;
+    border: 1px solid var(--wp-admin-border-color);
+    border-radius: 3px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.selected-rule-type-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.selected-rule-type-title {
+    font-weight: 600;
+    color: var(--wp-admin-text-color);
+    display: flex;
+    align-items: center;
+    margin: 0;
+    font-size: 13px;
+}
+
+.selected-rule-type-title .dashicons {
+    margin-right: 6px;
+    color: var(--wp-admin-theme-color);
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+
+.change-rule-type {
+    color: var(--wp-admin-theme-color);
+    text-decoration: none;
+    font-size: 11px;
+    padding: 3px 6px;
+    border-radius: 3px;
+    border: 1px solid var(--wp-admin-theme-color);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+}
+
+.change-rule-type:hover {
+    background: var(--wp-admin-theme-color);
+    color: #fff;
+    text-decoration: none;
+}
+
+.selected-rule-type-description {
+    color: #646970;
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Preset Buttons - More compact */
+.preset-buttons {
+    margin: 12px 0;
+    padding: 10px 12px;
+    background: var(--wp-admin-background);
+    border: 1px solid var(--wp-admin-border-color);
+    border-radius: 3px;
+}
+
+.preset-buttons h4 {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--wp-admin-text-color);
+}
+
+.preset-button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.preset-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    background: #fff;
+    border: 1px solid var(--wp-admin-border-color);
+    border-radius: 3px;
+    color: var(--wp-admin-text-color);
+    text-decoration: none;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    line-height: 1;
+    min-height: 24px;
+}
+
+.preset-button:hover {
+    border-color: var(--wp-admin-theme-color);
+    color: var(--wp-admin-theme-color);
+    text-decoration: none;
+}
+
+.preset-button .dashicons {
+    margin-right: 4px;
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* Enhanced Form Styling */
+.b2bsk-enhanced-form-table {
+    margin-top: 12px;
+}
+
+.b2bsk-enhanced-form-table .form-table th {
+    padding: 12px 10px 12px 0;
+    width: 180px;
+    font-size: 13px;
+}
+
+.b2bsk-enhanced-form-table .form-table td {
+    padding: 12px 10px;
+}
+
+/* Enhanced Validation Styling */
+.form-field-wrapper {
+    position: relative;
+}
+
+.form-field-wrapper.has-error input,
+.form-field-wrapper.has-error select {
+    border-color: var(--wp-admin-error-color);
+    box-shadow: 0 0 0 1px var(--wp-admin-error-color);
+}
+
+.form-field-wrapper.has-warning input,
+.form-field-wrapper.has-warning select {
+    border-color: #dba617;
+    box-shadow: 0 0 0 1px #dba617;
+}
+
+.form-field-wrapper.has-success input,
+.form-field-wrapper.has-success select {
+    border-color: var(--wp-admin-success-color);
+    box-shadow: 0 0 0 1px var(--wp-admin-success-color);
+}
+
+.field-validation-message {
+    display: none;
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 1.4;
+    padding: 3px 6px;
+    border-radius: 3px;
+    background: #f8f9fa;
+    border-left: 3px solid;
+}
+
+.field-validation-message.error {
+    color: var(--wp-admin-error-color);
+    background: #fef2f2;
+    border-left-color: var(--wp-admin-error-color);
+}
+
+.field-validation-message.warning {
+    color: #8a6914;
+    background: #fffbf0;
+    border-left-color: #dba617;
+}
+
+.field-validation-message.success {
+    color: var(--wp-admin-success-color);
+    background: #f0f9f4;
+    border-left-color: var(--wp-admin-success-color);
+}
+
+/* Enhanced field descriptions */
+.description-detailed {
+    margin-top: 8px;
+    padding: 8px;
+    background: #f8f9fa;
+    border-left: 3px solid var(--wp-admin-theme-color);
+    font-size: 12px;
+    line-height: 1.4;
+    border-radius: 0 3px 3px 0;
+}
+
+.description-examples {
+    margin-top: 6px;
+    font-size: 11px;
+    color: #646970;
+}
+
+.description-examples span {
+    background: #fff;
+    padding: 2px 4px;
+    border-radius: 2px;
+    margin-right: 4px;
+    border: 1px solid #ddd;
+    display: inline-block;
+    margin-bottom: 2px;
+    font-family: monospace;
+}
+
+/* Enhanced Select2 Styling for WordPress/WooCommerce Integration */
+.b2bsk-enhanced-form-table .select2-container {
+    width: 100% !important;
+    max-width: 400px;
+}
+
+.b2bsk-enhanced-form-table .select2-container .select2-selection--single {
+    height: 32px;
+    border: 1px solid var(--wp-admin-border-color);
+    border-radius: 3px;
+    background: #fff;
+    padding: 0;
+}
+
+.b2bsk-enhanced-form-table .select2-container .select2-selection--multiple {
+    min-height: 32px;
+    border: 1px solid var(--wp-admin-border-color);
+    border-radius: 3px;
+    background: #fff;
+    padding: 2px 4px;
+}
+
+.b2bsk-enhanced-form-table .select2-container .select2-selection__rendered {
+    color: var(--wp-admin-text-color);
+    line-height: 30px;
+    padding: 0 8px;
+    font-size: 13px;
+}
+
+.b2bsk-enhanced-form-table .select2-container .select2-selection__placeholder {
+    color: #646970;
+    font-style: italic;
+}
+
+.b2bsk-enhanced-form-table .select2-container .select2-selection__arrow {
+    height: 30px;
+    right: 6px;
+}
+
+.b2bsk-enhanced-form-table .select2-container--open .select2-selection {
+    border-color: var(--wp-admin-theme-color);
+    box-shadow: 0 0 0 1px var(--wp-admin-theme-color);
+}
+
+.b2bsk-enhanced-form-table .select2-container--focus .select2-selection {
+    border-color: var(--wp-admin-theme-color);
+    box-shadow: 0 0 0 1px var(--wp-admin-theme-color);
+    outline: none;
+}
+
+/* Select2 Dropdown Styling */
+.select2-dropdown {
+    border: 1px solid var(--wp-admin-border-color);
+    border-radius: 3px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.select2-results__options {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.select2-results__option {
+    padding: 8px 12px;
+    color: var(--wp-admin-text-color);
+    font-size: 13px;
+    line-height: 1.4;
+    border-bottom: 1px solid #f0f0f1;
+}
+
+.select2-results__option:last-child {
+    border-bottom: none;
+}
+
+.select2-results__option[aria-selected="true"] {
+    background-color: #f0f6fc;
+    color: var(--wp-admin-theme-color);
+}
+
+.select2-results__option--highlighted {
+    background-color: var(--wp-admin-theme-color);
+    color: #fff;
+}
+
+.select2-results__option[data-select2-id] {
+    cursor: pointer;
+}
+
+.select2-results__option--disabled {
+    color: #a7aaad;
+    cursor: not-allowed;
+}
+
+/* Select2 Search Field */
+.select2-search--dropdown .select2-search__field {
+    border: 1px solid var(--wp-admin-border-color);
+    border-radius: 3px;
+    padding: 6px 8px;
+    font-size: 13px;
+    margin: 8px;
+    width: calc(100% - 16px);
+}
+
+.select2-search--dropdown .select2-search__field:focus {
+    border-color: var(--wp-admin-theme-color);
+    box-shadow: 0 0 0 1px var(--wp-admin-theme-color);
+    outline: none;
+}
+
+/* Select2 Multiple Selection */
+.select2-selection__choice {
+    background-color: var(--wp-admin-theme-color);
+    border: 1px solid var(--wp-admin-theme-color);
+    border-radius: 3px;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 6px;
+    margin: 2px;
+}
+
+.select2-selection__choice__remove {
+    color: #fff;
+    margin-right: 4px;
+    cursor: pointer;
+}
+
+.select2-selection__choice__remove:hover {
+    color: #f0f0f1;
+}
+
+/* Loading State */
+.select2-results__option.loading-results {
+    text-align: center;
+    color: #646970;
+    font-style: italic;
+    padding: 12px;
+}
+
+/* No Results */
+.select2-results__option[role="group"] {
+    padding: 0;
+}
+
+.select2-results__option--disabled[aria-selected] {
+    background: transparent;
+    color: #646970;
+    text-align: center;
+    font-style: italic;
+}
+
+/* Enhanced targeting section styling */
+.b2bsk-targeting-section {
+    margin-top: 16px;
+}
+
+.targeting-summary {
+    background: #f8f9fa;
+    border: 1px solid var(--wp-admin-border-color);
+    border-radius: 3px;
+    padding: 8px 12px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #646970;
+}
+
+.targeting-summary strong {
+    color: var(--wp-admin-text-color);
+}
+
+/* WordPress Notice Integration */
+.b2bsk-admin-notice {
+    margin: 16px 0;
+    padding: 12px;
+    border-left: 4px solid;
+    background: #fff;
+    border-radius: 0 4px 4px 0;
+}
+
+.b2bsk-admin-notice.notice-success {
+    border-left-color: var(--wp-admin-success-color);
+}
+
+.b2bsk-admin-notice.notice-error {
+    border-left-color: var(--wp-admin-error-color);
+}
+
+.b2bsk-admin-notice.notice-warning {
+    border-left-color: #dba617;
+}
+
+.b2bsk-admin-notice.notice-info {
+    border-left-color: var(--wp-admin-theme-color);
+}
+
+/* Loading States */
+.rule-type-grid.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.rule-type-card.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.rule-type-card.loading::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Responsive Design */
+@media (max-width: 960px) {
+    .rule-type-card {
+        min-width: 180px;
+        max-width: none;
+    }
+}
+
+@media (max-width: 782px) {
+    .rule-type-cards {
+        gap: 6px;
+        padding: 6px;
+    }
+    
+    .rule-type-card {
+        min-width: 100%;
+        max-width: none;
+        margin-bottom: 0;
+    }
+    
+    .b2bsk-enhanced-form-table .form-table th,
+    .b2bsk-enhanced-form-table .form-table td {
+        display: block;
+        width: auto;
+        padding: 8px 0;
+    }
+    
+    .selected-rule-type-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+    
+    .change-rule-type {
+        align-self: flex-start;
+    }
+    
+    .preset-button-group {
+        gap: 4px;
+    }
+    
+    .preset-button {
+        font-size: 10px;
+        padding: 3px 6px;
+    }
+}
+
+/* Admin Table Type Column Icons */
+.b2bsk-rule-type-display {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 500;
+}
+
+.b2bsk-rule-type-display .dashicons {
+    color: var(--wp-admin-theme-color);
+    opacity: 0.8;
+    margin-right: 6px;
+    font-size: 16px;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+.b2bsk-rule-type-display span:last-child {
+    color: var(--wp-admin-text-color);
+    vertical-align: middle;
+    line-height: 1.3;
+}
+
+/* Ensure admin table columns have proper spacing */
+.wp-list-table .column-rule_type {
+    width: 180px;
+}
+
+.wp-list-table .column-rule_type .b2bsk-rule-type-display {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .rule-type-card {
+        border: 2px solid var(--wp-admin-border-color);
+    }
+    
+    .rule-type-card.selected {
+        border: 2px solid var(--wp-admin-theme-color);
+        border-left-width: 4px;
+    }
+    
+    .preset-button {
+        border-width: 2px;
+    }
+    
+    .b2bsk-rule-type-display .dashicons {
+        opacity: 1;
+        color: var(--wp-admin-theme-color);
+    }
+}

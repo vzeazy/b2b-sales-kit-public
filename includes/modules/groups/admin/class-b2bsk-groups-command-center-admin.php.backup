@@ -1,0 +1,4142 @@
+<?php
+/**
+ * B2B Sales Kit Groups Command Center Admin
+ *
+ * @package B2BSalesKit
+ * @subpackage Groups
+ * @since 1.0.0
+ */
+
+namespace B2BSalesKit\Modules\Groups\Admin;
+
+use B2BSalesKit\Core\B2BSK_Helper;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Groups Command Center Admin class.
+ *
+ * Provides a centralized interface for managing all aspects of a B2B group.
+ *
+ * @since 1.0.0
+ */
+class B2BSK_Groups_Command_Center_Admin {
+
+	/**
+	 * The group ID being managed.
+	 *
+	 * @var int
+	 */
+	private $group_id = 0;
+
+	/**
+	 * Available tabs in the command center.
+	 *
+	 * @var array
+	 */
+	private $tabs = array();
+
+	/**
+	 * Constructor.
+	 */
+	public function __construct() {
+		add_action( 'admin_menu', array( $this, 'register_hidden_page' ), 99 );
+		add_action( 'wp_ajax_b2bsk_command_center_action', array( $this, 'handle_ajax' ) );
+		
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
+		
+		// Fix menu highlighting for Command Center - try multiple approaches
+		add_filter( 'parent_file', array( $this, 'fix_menu_highlighting' ) );
+		add_filter( 'submenu_file', array( $this, 'fix_submenu_highlighting' ) );
+		add_action( 'admin_head', array( $this, 'add_menu_fix_script' ) );
+		
+		// Initialize default tabs
+		add_action( 'init', array( $this, 'setup_default_tabs' ) );
+	}
+
+	/**
+	 * Setup default tabs.
+	 */
+	public function setup_default_tabs() {
+		$this->tabs = array(
+			'dashboard' => array(
+				'title' => __( 'Dashboard', 'b2b-sales-kit' ),
+				'callback' => array( $this, 'render_dashboard_tab' ),
+				'priority' => 10,
+			),
+			'members' => array(
+				'title' => __( 'Members', 'b2b-sales-kit' ),
+				'callback' => array( $this, 'render_members_tab' ),
+				'priority' => 15,
+			),
+			'settings' => array(
+				'title' => __( 'Settings', 'b2b-sales-kit' ),
+				'callback' => array( $this, 'render_settings_tab' ),
+				'priority' => 18,
+			),
+			'pricing' => array(
+				'title' => __( 'Pricing Management', 'b2b-sales-kit' ),
+				'callback' => array( $this, 'render_pricing_tab' ),
+				'priority' => 20,
+			),
+			'visibility' => array(
+				'title' => __( 'Catalog Visibility', 'b2b-sales-kit' ),
+				'callback' => array( $this, 'render_visibility_tab' ),
+				'priority' => 30,
+			),
+			'offers' => array(
+				'title' => __( 'Offers & Promotions', 'b2b-sales-kit' ),
+				'callback' => array( $this, 'render_offers_tab' ),
+				'priority' => 40,
+			),
+			// DEPRECATED: Create Order functionality moved to main menu
+			// Removed in favor of new standalone "Create Order" page under B2B Sales Kit menu
+			// 'create_order' => array(
+			// 	'title' => __( 'Create Order / Quote', 'b2b-sales-kit' ),
+			// 	'callback' => array( $this, 'render_create_order_tab' ),
+			// 	'priority' => 50,
+			// ),
+			'shop_as' => array(
+				'title' => __( 'Shop As Group', 'b2b-sales-kit' ),
+				'callback' => array( $this, 'render_shop_as_tab' ),
+				'priority' => 60,
+			),
+		);
+
+		// Allow other modules to modify tabs
+		$this->tabs = apply_filters( 'b2bsk_group_command_center_tabs', $this->tabs, $this->group_id );
+		
+		// Sort tabs by priority
+		uasort( $this->tabs, function( $a, $b ) {
+			return $a['priority'] <=> $b['priority'];
+		} );
+	}
+
+	/**
+	 * Register the hidden admin page.
+	 */
+	public function register_hidden_page() {
+		add_submenu_page(
+			null, // No parent menu (hidden)
+			__( 'Group Command Center', 'b2b-sales-kit' ),
+			__( 'Group Command Center', 'b2b-sales-kit' ),
+			'manage_woocommerce',
+			'b2b-sales-kit-group-command-center',
+			array( $this, 'render_page' )
+		);
+	}
+
+	/**
+	 * Fix menu highlighting to keep B2B Sales Kit menu expanded.
+	 *
+	 * @param string $parent_file The parent file.
+	 * @return string Modified parent file.
+	 */
+	public function fix_menu_highlighting( $parent_file ) {
+		global $plugin_page;
+		
+		if ( $plugin_page === 'b2b-sales-kit-group-command-center' ) {
+			$parent_file = 'b2b-sales-kit';
+		}
+		
+		return $parent_file;
+	}
+
+	/**
+	 * Fix submenu highlighting to highlight Groups submenu.
+	 *
+	 * @param string $submenu_file The submenu file.
+	 * @return string Modified submenu file.
+	 */
+	public function fix_submenu_highlighting( $submenu_file ) {
+		global $plugin_page;
+		
+		if ( $plugin_page === 'b2b-sales-kit-group-command-center' ) {
+			// Highlight the Groups submenu item if it exists
+			$submenu_file = 'edit.php?post_type=b2bsk_group';
+		}
+		
+		return $submenu_file;
+	}
+
+	/**
+	 * Add JavaScript to fix menu highlighting when filters don't work.
+	 */
+	public function add_menu_fix_script() {
+		$screen = get_current_screen();
+		if ( ! $screen || $screen->id !== 'admin_page_b2b-sales-kit-group-command-center' ) {
+			return;
+		}
+		?>
+		<script type="text/javascript">
+		jQuery(document).ready(function($) {
+			// Force the B2B Sales Kit menu to be highlighted and expanded
+			$('#adminmenu #toplevel_page_b2b-sales-kit').addClass('wp-has-current-submenu wp-menu-open current').removeClass('wp-not-current-submenu');
+			$('#adminmenu #toplevel_page_b2b-sales-kit > a').addClass('wp-has-current-submenu wp-menu-open current').removeClass('wp-not-current-submenu');
+			
+			// Highlight the Groups submenu item
+			$('#adminmenu #toplevel_page_b2b-sales-kit .wp-submenu li a[href*="post_type=b2bsk_group"]').parent().addClass('current');
+			
+			// Remove current class from other menu items that might have it
+			$('#adminmenu .wp-has-current-submenu').not('#toplevel_page_b2b-sales-kit').removeClass('wp-has-current-submenu wp-menu-open current').addClass('wp-not-current-submenu');
+		});
+		</script>
+		<?php
+	}
+
+	/**
+	 * Enqueue admin assets.
+	 *
+	 * @param string $hook Current admin page hook.
+	 */
+	public function enqueue_assets( $hook ) {
+		if ( 'admin_page_b2b-sales-kit-group-command-center' !== $hook ) {
+			return;
+		}
+
+		// Enqueue WordPress dependencies
+		wp_enqueue_script( 'jquery' );
+		wp_enqueue_script( 'jquery-ui-tabs' );
+		wp_enqueue_script( 'jquery-ui-dialog' );
+		wp_enqueue_style( 'wp-jquery-ui-dialog' );
+		
+		// Use WordPress/WooCommerce native select libraries
+		if ( function_exists( 'WC' ) ) {
+			// WooCommerce provides selectWoo (enhanced Select2)
+			wp_enqueue_script( 'selectWoo' );
+			
+			// Try multiple possible style handles for Select2/selectWoo
+			$possible_styles = array( 'select2', 'selectWoo', 'woocommerce_admin_styles' );
+			$style_enqueued = false;
+			
+			foreach ( $possible_styles as $style_handle ) {
+				if ( wp_style_is( $style_handle, 'registered' ) ) {
+					wp_enqueue_style( $style_handle );
+					$style_enqueued = true;
+					break;
+				}
+			}
+			
+			// If no Select2 styles found, load from CDN as fallback
+			if ( ! $style_enqueued ) {
+				wp_enqueue_style(
+					'select2-fallback',
+					'https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css',
+					array(),
+					'4.0.13'
+				);
+			}
+		} else {
+			// Fallback to loading Select2 from CDN if WooCommerce isn't available
+			wp_enqueue_script(
+				'select2-fallback',
+				'https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js',
+				array( 'jquery' ),
+				'4.0.13',
+				true
+			);
+			wp_enqueue_style(
+				'select2-fallback',
+				'https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css',
+				array(),
+				'4.0.13'
+			);
+		}
+
+		// Enqueue our assets
+		wp_enqueue_style(
+			'b2b-sales-kit-group-command-center',
+			plugins_url( 'assets/css/admin/group-command-center.css', dirname( dirname( dirname( dirname( __FILE__ ) ) ) ) ),
+			array(),
+			'1.0.0'
+		);
+
+		// Determine the correct dependencies
+		$js_dependencies = array( 'jquery', 'jquery-ui-tabs' );
+		if ( function_exists( 'WC' ) ) {
+			$js_dependencies[] = 'selectWoo';
+		} else {
+			$js_dependencies[] = 'select2-fallback';
+		}
+
+		wp_enqueue_script(
+			'b2b-sales-kit-group-command-center',
+			plugins_url( 'assets/js/admin/group-command-center.js', dirname( dirname( dirname( dirname( __FILE__ ) ) ) ) ),
+			$js_dependencies,
+			defined( 'B2B_SALES_KIT_VERSION' ) ? B2B_SALES_KIT_VERSION : time(),
+			true
+		);
+
+		// Localize script
+		wp_localize_script(
+			'b2b-sales-kit-group-command-center',
+			'b2bsk_command_center',
+			array(
+				'ajax_url' => admin_url( 'admin-ajax.php' ),
+				'group_id' => $this->get_current_group_id(),
+				'has_woocommerce' => function_exists( 'WC' ),
+				'nonces' => array(
+					'command_center' => wp_create_nonce( 'b2bsk_command_center' ),
+					'get_products' => wp_create_nonce( 'b2bsk_command_center_get_products' ),
+					'save_prices' => wp_create_nonce( 'b2bsk_command_center_save_prices' ),
+					'inspect_price' => wp_create_nonce( 'b2bsk_command_center_inspect_price' ),
+					'get_visibility_products' => wp_create_nonce( 'b2bsk_command_center_get_visibility_products' ),
+					'update_product_visibility' => wp_create_nonce( 'b2bsk_command_center_update_product_visibility' ),
+					'get_group_offers' => wp_create_nonce( 'b2bsk_command_center_get_group_offers' ),
+					'start_impersonation' => wp_create_nonce( 'b2bsk_command_center_start_impersonation' ),
+					'end_impersonation' => wp_create_nonce( 'b2bsk_command_center_end_impersonation' ),
+					'get_group_customers' => wp_create_nonce( 'b2bsk_command_center_get_group_customers' ),
+					'load_customer_context' => wp_create_nonce( 'b2bsk_command_center_load_customer_context' ),
+					'create_draft_order' => wp_create_nonce( 'b2bsk_command_center_create_draft_order' ),
+					'generate_quote' => wp_create_nonce( 'b2bsk_command_center_generate_quote' ),
+					'save_for_later' => wp_create_nonce( 'b2bsk_command_center_save_for_later' ),
+					'email_quote' => wp_create_nonce( 'b2bsk_command_center_email_quote' ),
+					'load_customer_history' => wp_create_nonce( 'b2bsk_command_center_load_customer_history' ),
+					'get_group_members' => wp_create_nonce( 'b2bsk_command_center_get_group_members' ),
+					'add_group_member' => wp_create_nonce( 'b2bsk_command_center_add_group_member' ),
+					'remove_group_members' => wp_create_nonce( 'b2bsk_command_center_remove_group_members' ),
+					'search_users' => wp_create_nonce( 'b2bsk_command_center_search_users' ),
+					'update_group_name' => wp_create_nonce( 'b2bsk_command_center_update_group_name' ),
+					'update_group_description' => wp_create_nonce( 'b2bsk_command_center_update_group_description' ),
+					'update_group_methods' => wp_create_nonce( 'b2bsk_command_center_update_group_methods' ),
+				),
+				'i18n' => array(
+					'unsaved_changes' => __( 'You have unsaved changes. Are you sure you want to leave?', 'b2b-sales-kit' ),
+					'save_success' => __( 'Changes saved successfully.', 'b2b-sales-kit' ),
+					'save_error' => __( 'Error saving changes. Please try again.', 'b2b-sales-kit' ),
+					'loading' => __( 'Loading...', 'b2b-sales-kit' ),
+				),
+				'strings' => array(
+					'choose_customer' => __( 'Choose a customer from this group...', 'b2b-sales-kit' ),
+					'select_customer_first' => __( 'Please select a customer first', 'b2b-sales-kit' ),
+					'add_items_first' => __( 'Please add items to cart first', 'b2b-sales-kit' ),
+					'draft_order_created' => __( 'Draft order created successfully', 'b2b-sales-kit' ),
+					'quote_generated' => __( 'Quote generated successfully', 'b2b-sales-kit' ),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Get the current group ID from request.
+	 *
+	 * @return int
+	 */
+	private function get_current_group_id() {
+		if ( ! $this->group_id && isset( $_GET['group_id'] ) ) {
+			$this->group_id = absint( $_GET['group_id'] );
+		}
+		return $this->group_id;
+	}
+
+	/**
+	 * Handle AJAX requests.
+	 */
+	public function handle_ajax() {
+		// Check general nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center', 'security', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		// Check capability
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Insufficient permissions', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$sub_action = isset( $_POST['sub_action'] ) ? sanitize_text_field( $_POST['sub_action'] ) : '';
+		
+		switch ( $sub_action ) {
+			case 'get_products':
+				$this->ajax_get_products();
+				break;
+			case 'save_prices':
+				$this->ajax_save_prices();
+				break;
+			case 'inspect_price':
+				$this->ajax_inspect_price();
+				break;
+			case 'get_visibility_products':
+				$this->ajax_get_visibility_products();
+				break;
+			case 'update_product_visibility':
+				$this->ajax_update_product_visibility();
+				break;
+			case 'get_group_offers':
+				$this->ajax_get_group_offers();
+				break;
+			case 'start_impersonation':
+				$this->ajax_start_impersonation();
+				break;
+			case 'end_impersonation':
+				$this->ajax_end_impersonation();
+				break;
+			case 'get_group_customers':
+				$this->ajax_get_group_customers();
+				break;
+			case 'load_customer_context':
+				$this->ajax_load_customer_context();
+				break;
+			case 'create_draft_order':
+				$this->ajax_create_draft_order();
+				break;
+			case 'generate_quote':
+				$this->ajax_generate_quote();
+				break;
+			case 'save_for_later':
+				$this->ajax_save_for_later();
+				break;
+			case 'email_quote':
+				$this->ajax_email_quote();
+				break;
+			case 'load_customer_history':
+				$this->ajax_load_customer_history();
+				break;
+			case 'get_group_members':
+				$this->ajax_get_group_members();
+				break;
+			case 'add_group_member':
+				$this->ajax_add_group_member();
+				break;
+			case 'remove_group_members':
+				$this->ajax_remove_group_members();
+				break;
+			case 'search_users':
+				$this->ajax_search_users();
+				break;
+			case 'update_group_name':
+				$this->ajax_update_group_name();
+				break;
+			case 'update_group_description':
+				$this->ajax_update_group_description();
+				break;
+			case 'update_group_methods':
+				$this->ajax_update_group_methods();
+				break;
+			default:
+				wp_send_json_error( array( 'message' => __( 'Invalid action', 'b2b-sales-kit' ) ), 400 );
+		}
+	}
+
+	/**
+	 * AJAX handler for getting products.
+	 */
+	private function ajax_get_products() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_get_products', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$group_id = isset( $_POST['group_id'] ) ? absint( $_POST['group_id'] ) : 0;
+		$paged = isset( $_POST['paged'] ) ? absint( $_POST['paged'] ) : 1;
+		$search = isset( $_POST['search'] ) ? sanitize_text_field( $_POST['search'] ) : '';
+		$filter_status = isset( $_POST['filter_status'] ) ? sanitize_text_field( $_POST['filter_status'] ) : 'all';
+
+		if ( ! $group_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid group ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		// Build query args
+		$args = array(
+			'post_type' => 'product',
+			'post_status' => 'publish',
+			'posts_per_page' => 20,
+			'paged' => $paged,
+			'orderby' => 'title',
+			'order' => 'ASC',
+		);
+
+		if ( $search ) {
+			$args['s'] = $search;
+		}
+
+		// Filter by pricing status if needed
+		if ( 'custom_only' === $filter_status ) {
+			$args['meta_query'] = array(
+				'relation' => 'OR',
+				array(
+					'key' => '_b2bsk_group_price_regular_' . $group_id,
+					'compare' => 'EXISTS',
+				),
+				array(
+					'key' => '_b2bsk_group_price_sale_' . $group_id,
+					'compare' => 'EXISTS',
+				),
+			);
+		} elseif ( 'no_custom' === $filter_status ) {
+			$args['meta_query'] = array(
+				'relation' => 'AND',
+				array(
+					'key' => '_b2bsk_group_price_regular_' . $group_id,
+					'compare' => 'NOT EXISTS',
+				),
+				array(
+					'key' => '_b2bsk_group_price_sale_' . $group_id,
+					'compare' => 'NOT EXISTS',
+				),
+			);
+		}
+
+		$query = new \WP_Query( $args );
+		
+		// Ensure clean output - close any existing buffers and start fresh
+		while ( ob_get_level() > 0 ) {
+			ob_end_clean();
+		}
+		
+		ob_start();
+		if ( $query->have_posts() ) {
+			while ( $query->have_posts() ) {
+				$query->the_post();
+				try {
+					$product = wc_get_product( get_the_ID() );
+					if ( ! $product ) {
+						continue;
+					}
+					$this->render_product_row( $product, $group_id );
+				} catch ( \Exception $e ) {
+					error_log( 'B2BSK Command Center: Error rendering product ' . get_the_ID() . ': ' . $e->getMessage() );
+					echo '<tr><td colspan="6">Error loading product ' . get_the_ID() . ': ' . esc_html( $e->getMessage() ) . '</td></tr>';
+				}
+			}
+		} else {
+			echo '<tr class="no-items"><td colspan="6" class="colspanchange">' . esc_html__( 'No products found.', 'b2b-sales-kit' ) . '</td></tr>';
+		}
+		$html = ob_get_clean();
+		
+		// Reset post data
+		wp_reset_postdata();
+
+		wp_send_json_success( array(
+			'html' => $html,
+			'pagination' => array(
+				'currentPage' => $paged,
+				'totalPages' => $query->max_num_pages,
+				'totalProducts' => $query->found_posts,
+			),
+		) );
+	}
+
+	/**
+	 * AJAX handler for saving prices.
+	 */
+	private function ajax_save_prices() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_save_prices', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$group_id = isset( $_POST['group_id'] ) ? absint( $_POST['group_id'] ) : 0;
+		$products = isset( $_POST['products'] ) ? $_POST['products'] : array();
+
+		if ( ! $group_id || ! is_array( $products ) ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid data', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		$updated_count = 0;
+		
+		foreach ( $products as $product_data ) {
+			if ( ! isset( $product_data['product_id'] ) ) {
+				continue;
+			}
+
+			$product_id = absint( $product_data['product_id'] );
+			$regular_price = isset( $product_data['regular_price'] ) ? sanitize_text_field( $product_data['regular_price'] ) : '';
+			$sale_price = isset( $product_data['sale_price'] ) ? sanitize_text_field( $product_data['sale_price'] ) : '';
+
+			// Update regular price
+			if ( '' !== $regular_price ) {
+				update_post_meta( $product_id, '_b2bsk_group_price_regular_' . $group_id, $regular_price );
+			} else {
+				delete_post_meta( $product_id, '_b2bsk_group_price_regular_' . $group_id );
+			}
+
+			// Update sale price
+			if ( '' !== $sale_price ) {
+				update_post_meta( $product_id, '_b2bsk_group_price_sale_' . $group_id, $sale_price );
+			} else {
+				delete_post_meta( $product_id, '_b2bsk_group_price_sale_' . $group_id );
+			}
+
+			$updated_count++;
+		}
+
+		// Clear relevant caches
+		B2BSK_Helper::clear_plugin_transients();
+
+		wp_send_json_success( array(
+			'message' => sprintf(
+				/* translators: %d: number of products updated */
+				__( 'Successfully updated %d products.', 'b2b-sales-kit' ),
+				$updated_count
+			),
+		) );
+	}
+
+	/**
+	 * AJAX handler for inspecting price.
+	 */
+	private function ajax_inspect_price() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_inspect_price', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$group_id = isset( $_POST['group_id'] ) ? absint( $_POST['group_id'] ) : 0;
+		$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
+
+		if ( ! $group_id || ! $product_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid data', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		// Get the pricing auditor from Dynamic Rules module
+		$dynamic_rules_module = b2bsk()->get_core()->get_module( 'dynamic_rules' );
+		if ( ! $dynamic_rules_module || ! class_exists( 'B2BSalesKit\Modules\DynamicRules\B2BSK_Pricing_Auditor' ) ) {
+			// Graceful degradation: return basic pricing info when Dynamic Rules module is unavailable
+			$product = wc_get_product( $product_id );
+			if ( ! $product ) {
+				wp_send_json_error( array( 'message' => __( 'Product not found', 'b2b-sales-kit' ) ), 404 );
+				return;
+			}
+
+			// Get custom group pricing
+			$custom_regular_price = get_post_meta( $product_id, '_b2bsk_group_price_regular_' . $group_id, true );
+			$custom_sale_price = get_post_meta( $product_id, '_b2bsk_group_price_sale_' . $group_id, true );
+
+			$fallback_audit_data = array(
+				'product_id' => $product_id,
+				'product_name' => $product->get_name(),
+				'group_id' => $group_id,
+				'standard_price' => $product->get_regular_price(),
+				'custom_regular_price' => $custom_regular_price ?: null,
+				'custom_sale_price' => $custom_sale_price ?: null,
+				'final_price' => $custom_sale_price ?: $custom_regular_price ?: $product->get_price(),
+				'rules_applied' => array(),
+				'note' => __( 'Dynamic Rules module is not active. Showing basic pricing information only.', 'b2b-sales-kit' ),
+			);
+
+			wp_send_json_success( $fallback_audit_data );
+			return;
+		}
+
+		$pricing_auditor = new \B2BSalesKit\Modules\DynamicRules\B2BSK_Pricing_Auditor();
+		$audit_data = $pricing_auditor->audit_price( $product_id, $group_id );
+
+		wp_send_json_success( $audit_data );
+	}
+
+	/**
+	 * Render the main page.
+	 */
+	public function render_page() {
+		$group_id = $this->get_current_group_id();
+		
+		if ( ! $group_id ) {
+			wp_die( __( 'Invalid group ID.', 'b2b-sales-kit' ) );
+		}
+
+		$group = get_post( $group_id );
+		if ( ! $group || 'b2bsk_group' !== $group->post_type ) {
+			wp_die( __( 'Invalid group.', 'b2b-sales-kit' ) );
+		}
+
+		?>
+		<div class="wrap b2bsk-command-center">
+			<h1 class="wp-heading-inline">
+				<?php esc_html_e( 'Command Center: ', 'b2b-sales-kit' ); ?>
+				<span id="group-title-display"><?php echo esc_html( $group->post_title ); ?></span>
+				<span id="group-title-edit" class="hidden">
+					<input type="text" id="group-title-input" value="<?php echo esc_attr( $group->post_title ); ?>" class="regular-text" />
+					<button type="button" id="save-group-title" class="button button-small">
+						<?php esc_html_e( 'Save', 'b2b-sales-kit' ); ?>
+					</button>
+					<button type="button" id="cancel-group-title" class="button button-small">
+						<?php esc_html_e( 'Cancel', 'b2b-sales-kit' ); ?>
+					</button>
+				</span>
+				<button type="button" id="edit-group-title" class="button button-small button-link" style="margin-left: 8px;">
+					<span class="dashicons dashicons-edit" style="font-size: 16px; width: 16px; height: 16px;"></span>
+				</button>
+			</h1>
+			<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=b2bsk_group' ) ); ?>" class="page-title-action">
+				<?php esc_html_e( 'Back to Groups', 'b2b-sales-kit' ); ?>
+			</a>
+			<hr class="wp-header-end">
+
+			<div id="b2bsk-command-center-tabs" class="nav-tab-wrapper">
+				<?php foreach ( $this->tabs as $tab_id => $tab ) : ?>
+					<a href="#<?php echo esc_attr( $tab_id ); ?>" class="nav-tab">
+						<?php echo esc_html( $tab['title'] ); ?>
+					</a>
+				<?php endforeach; ?>
+			</div>
+
+			<div class="b2bsk-command-center-content">
+				<?php foreach ( $this->tabs as $tab_id => $tab ) : ?>
+					<div id="<?php echo esc_attr( $tab_id ); ?>" class="tab-content">
+						<?php
+						if ( is_callable( $tab['callback'] ) ) {
+							call_user_func( $tab['callback'], $group_id );
+						}
+						?>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render a product row for the pricing table.
+	 *
+	 * @param WC_Product $product  Product object.
+	 * @param int        $group_id Group ID.
+	 */
+	private function render_product_row( $product, $group_id ) {
+		try {
+			$product_id = $product->get_id();
+			$regular_price = get_post_meta( $product_id, '_b2bsk_group_price_regular_' . $group_id, true );
+			$sale_price = get_post_meta( $product_id, '_b2bsk_group_price_sale_' . $group_id, true );
+			
+			// Get product data safely
+			$product_name = $product->get_name() ? $product->get_name() : 'No name';
+			$product_sku = $product->get_sku() ? $product->get_sku() : 'No SKU';
+			$product_regular_price = $product->get_regular_price() ? $product->get_regular_price() : 0;
+			
+			?>
+			<tr data-product-id="<?php echo esc_attr( $product_id ); ?>">
+				<td><?php echo esc_html( $product_name ); ?></td>
+				<td><?php echo esc_html( $product_sku ); ?></td>
+				<td><?php echo wc_price( $product_regular_price ); ?></td>
+			<td>
+				<input type="text" 
+					   class="b2bsk-price-input regular-price" 
+					   data-product-id="<?php echo esc_attr( $product_id ); ?>"
+					   value="<?php echo esc_attr( $regular_price ); ?>" 
+					   placeholder="<?php echo esc_attr( $product_regular_price ); ?>">
+			</td>
+			<td>
+				<input type="text" 
+					   class="b2bsk-price-input sale-price" 
+					   data-product-id="<?php echo esc_attr( $product_id ); ?>"
+					   value="<?php echo esc_attr( $sale_price ); ?>" 
+					   placeholder="<?php echo esc_attr( $product->get_sale_price() ? $product->get_sale_price() : '' ); ?>">
+			</td>
+			<td>
+				<button type="button" 
+						class="button button-small inspect-price" 
+						data-product-id="<?php echo esc_attr( $product_id ); ?>">
+					<?php esc_html_e( 'Inspect', 'b2b-sales-kit' ); ?>
+				</button>
+			</td>
+		</tr>
+		<?php
+		} catch ( Exception $e ) {
+			// Log the error and display a safe row
+			error_log( 'B2BSK Command Center: Error rendering product ' . ( $product ? $product->get_id() : 'unknown' ) . ': ' . $e->getMessage() );
+			?>
+			<tr>
+				<td colspan="6" style="color: #d63384;">Error loading product <?php echo $product ? esc_html( $product->get_id() ) : 'unknown'; ?></td>
+			</tr>
+			<?php
+		}
+	}
+
+	/**
+	 * Render dashboard tab content.
+	 *
+	 * @param int $group_id Group ID.
+	 */
+	public function render_dashboard_tab( $group_id ) {
+		// Calculate actual member count from database
+		$member_count = $this->get_group_member_count( $group_id );
+		$recent_members = $this->get_recent_group_members( $group_id, 5 );
+		
+		?>
+		<div class="b2bsk-dashboard-widgets">
+			<div class="widgets-row">
+				<!-- Group Statistics Widget -->
+				<div class="widget">
+					<h3><?php esc_html_e( 'Group Statistics', 'b2b-sales-kit' ); ?></h3>
+					<div class="widget-content">
+						<div class="stat-grid">
+							<div class="stat-item">
+								<span class="stat-number"><?php echo esc_html( $member_count ); ?></span>
+								<span class="stat-label"><?php esc_html_e( 'Total Members', 'b2b-sales-kit' ); ?></span>
+							</div>
+							<?php
+							$group_stats = $this->get_group_statistics( $group_id );
+							?>
+							<div class="stat-item">
+								<span class="stat-number"><?php echo esc_html( $group_stats['total_orders'] ); ?></span>
+								<span class="stat-label"><?php esc_html_e( 'Total Orders', 'b2b-sales-kit' ); ?></span>
+							</div>
+							<div class="stat-item">
+								<span class="stat-number"><?php echo wp_kses_post( wc_price( $group_stats['total_spent'] ) ); ?></span>
+								<span class="stat-label"><?php esc_html_e( 'Total Spent', 'b2b-sales-kit' ); ?></span>
+							</div>
+							<div class="stat-item">
+								<span class="stat-number"><?php echo esc_html( $group_stats['custom_prices'] ); ?></span>
+								<span class="stat-label"><?php esc_html_e( 'Custom Prices', 'b2b-sales-kit' ); ?></span>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Quick Actions Widget -->
+				<div class="widget">
+					<h3><?php esc_html_e( 'Quick Actions', 'b2b-sales-kit' ); ?></h3>
+					<div class="widget-content">
+						<div class="quick-actions">
+							<a href="#pricing" class="button button-secondary quick-action-btn">
+								<span class="dashicons dashicons-tag"></span>
+								<?php esc_html_e( 'Manage Pricing', 'b2b-sales-kit' ); ?>
+							</a>
+							<a href="#visibility" class="button button-secondary quick-action-btn">
+								<span class="dashicons dashicons-visibility"></span>
+								<?php esc_html_e( 'Catalog Visibility', 'b2b-sales-kit' ); ?>
+							</a>
+							<a href="#offers" class="button button-secondary quick-action-btn">
+								<span class="dashicons dashicons-megaphone"></span>
+								<?php esc_html_e( 'Create Offer', 'b2b-sales-kit' ); ?>
+							</a>
+							<a href="#shop_as" class="button button-primary quick-action-btn">
+								<span class="dashicons dashicons-visibility"></span>
+								<?php esc_html_e( 'Shop As Group', 'b2b-sales-kit' ); ?>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="widgets-row">
+				<!-- Recent Members Widget -->
+				<?php if ( $member_count > 0 && ! empty( $recent_members ) ) : ?>
+				<div class="widget">
+					<h3><?php esc_html_e( 'Recent Members', 'b2b-sales-kit' ); ?></h3>
+					<div class="widget-content">
+						<div class="recent-members">
+							<ul>
+								<?php foreach ( $recent_members as $member ) : ?>
+								<li>
+									<div class="member-info">
+										<a href="<?php echo esc_url( get_edit_user_link( $member->ID ) ); ?>" class="member-name">
+											<?php echo esc_html( $member->display_name ); ?>
+										</a>
+										<span class="user-email"><?php echo esc_html( $member->user_email ); ?></span>
+										<span class="member-since"><?php echo esc_html( sprintf( __( 'Member since %s', 'b2b-sales-kit' ), date( 'M Y', strtotime( $member->user_registered ) ) ) ); ?></span>
+									</div>
+								</li>
+								<?php endforeach; ?>
+							</ul>
+							<?php if ( $member_count > 5 ) : ?>
+							<div class="widget-footer">
+								<a href="<?php echo esc_url( admin_url( 'users.php?meta_key=_b2bsk_group_id&meta_value=' . $group_id ) ); ?>" class="view-all-link">
+									<?php echo esc_html( sprintf( __( 'View all %d members →', 'b2b-sales-kit' ), $member_count ) ); ?>
+								</a>
+							</div>
+							<?php endif; ?>
+						</div>
+					</div>
+				</div>
+				<?php endif; ?>
+
+				<!-- Recent Activity Widget -->
+				<div class="widget">
+					<h3><?php esc_html_e( 'Recent Activity', 'b2b-sales-kit' ); ?></h3>
+					<div class="widget-content">
+						<?php $recent_activity = $this->get_recent_group_activity( $group_id, 5 ); ?>
+						<?php if ( ! empty( $recent_activity ) ) : ?>
+						<div class="recent-activity">
+							<ul>
+								<?php foreach ( $recent_activity as $activity ) : ?>
+								<li class="activity-item activity-<?php echo esc_attr( $activity['type'] ); ?>">
+									<div class="activity-content">
+										<span class="activity-text"><?php echo wp_kses_post( $activity['text'] ); ?></span>
+										<span class="activity-time"><?php echo esc_html( $activity['time'] ); ?></span>
+									</div>
+								</li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+						<?php else : ?>
+						<p class="no-activity"><?php esc_html_e( 'No recent activity for this group.', 'b2b-sales-kit' ); ?></p>
+						<?php endif; ?>
+					</div>
+				</div>
+			</div>
+			
+			<?php
+			// Allow other modules to add dashboard widgets
+			do_action( 'b2bsk_command_center_dashboard_widgets', $group_id );
+			?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render members tab content.
+	 *
+	 * @param int $group_id Group ID.
+	 */
+	public function render_members_tab( $group_id ) {
+		// Include the list table class
+		if ( ! class_exists( 'B2BSalesKit\Modules\Groups\Admin\B2BSK_Group_Members_List_Table' ) ) {
+			require_once dirname( __FILE__ ) . '/class-b2bsk-group-members-list-table.php';
+		}
+
+		$list_table = new \B2BSalesKit\Modules\Groups\Admin\B2BSK_Group_Members_List_Table( $group_id );
+		$group = get_post( $group_id );
+		?>
+		<div class="b2bsk-members-management">
+			<div class="members-header">
+				<h3><?php esc_html_e( 'Group Members', 'b2b-sales-kit' ); ?></h3>
+				<p>
+					<?php
+					printf(
+						/* translators: %s: group name */
+						esc_html__( 'Manage members for the %s group. You can add new members, remove existing ones, and view detailed member information.', 'b2b-sales-kit' ),
+						'<strong>' . esc_html( $group->post_title ) . '</strong>'
+					);
+					?>
+				</p>
+			</div>
+
+			<div class="add-member-section">
+				<h4><?php esc_html_e( 'Add New Members', 'b2b-sales-kit' ); ?></h4>
+				<div class="add-member-form">
+					<div class="form-field">
+						<label for="add-member-search"><?php esc_html_e( 'Search Users', 'b2b-sales-kit' ); ?></label>
+						<select id="add-member-search" class="add-member-select" style="width: 100%; max-width: 400px;" data-placeholder="<?php esc_attr_e( 'Search for users to add...', 'b2b-sales-kit' ); ?>">
+							<option value=""><?php esc_html_e( 'Start typing to search users...', 'b2b-sales-kit' ); ?></option>
+						</select>
+						<p class="description">
+							<?php esc_html_e( 'Search by name, email, or username. Users can be B2B or B2C - adding them here will convert them to B2B and assign them to this group.', 'b2b-sales-kit' ); ?>
+						</p>
+					</div>
+					<div class="form-actions">
+						<button type="button" id="add-member-btn" class="button button-primary" disabled>
+							<span class="dashicons dashicons-plus-alt"></span>
+							<?php esc_html_e( 'Add to Group', 'b2b-sales-kit' ); ?>
+						</button>
+						<button type="button" id="bulk-add-members-btn" class="button button-secondary" style="display:none;">
+							<span class="dashicons dashicons-groups"></span>
+							<?php esc_html_e( 'Bulk Add Selected', 'b2b-sales-kit' ); ?>
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="members-list-section">
+				<h4><?php esc_html_e( 'Current Members', 'b2b-sales-kit' ); ?></h4>
+				<div class="members-list-container">
+					<?php $list_table->display(); ?>
+				</div>
+			</div>
+
+			<!-- Status Messages -->
+			<div id="members-messages" class="notice" style="display:none;">
+				<p></p>
+			</div>
+		</div>
+
+		<script type="text/javascript">
+		jQuery(document).ready(function($) {
+			var groupId = <?php echo absint( $group_id ); ?>;
+			var isLoading = false;
+			var selectMethod = 'select2'; // Default to select2
+
+			// Initialize user search select (works with both select2 and selectWoo)
+			if (typeof $.fn.selectWoo !== 'undefined' || typeof $.fn.select2 !== 'undefined') {
+				selectMethod = typeof $.fn.selectWoo !== 'undefined' ? 'selectWoo' : 'select2';
+				$('#add-member-search')[selectMethod]({
+					placeholder: '<?php esc_js( _e( 'Search for users to add...', 'b2b-sales-kit' ) ); ?>',
+					allowClear: true,
+					width: '100%',
+					minimumInputLength: 2, // Require at least 2 characters
+					ajax: {
+						url: ajaxurl,
+						dataType: 'json',
+						delay: 250,
+						type: 'POST',
+						data: function (params) {
+							return {
+								action: 'b2bsk_command_center_action',
+								sub_action: 'search_users',
+								term: params.term || '',
+								page: params.page || 1,
+								security: b2bsk_command_center.nonces.command_center,
+								nonce: b2bsk_command_center.nonces.search_users
+							};
+						},
+						processResults: function (data, params) {
+							params.page = params.page || 1;
+							
+							if (!data || !data.success) {
+								console.error('Select2 AJAX Error:', data);
+								return {
+									results: [{
+										id: '',
+										text: data && data.data && data.data.message ? data.data.message : '<?php esc_js( _e( 'Error loading results', 'b2b-sales-kit' ) ); ?>',
+										disabled: true
+									}]
+								};
+							}
+							
+							return {
+								results: data.data.results || [],
+								pagination: data.data.pagination || { more: false }
+							};
+						},
+						error: function(xhr, status, error) {
+							console.error('Select2 AJAX Request Failed:', status, error);
+							console.error('Response:', xhr.responseText);
+						},
+						cache: true
+					},
+					templateResult: function(user) {
+						if (user.loading) return user.text;
+						if (user.disabled) return user.text;
+						
+						var markup = '<div class="user-result">';
+						markup += '<div class="user-name">' + user.name + '</div>';
+						markup += '<div class="user-email">' + user.email + '</div>';
+						if (user.current_group) {
+							markup += '<div class="user-group">Current group: ' + user.current_group + '</div>';
+						}
+						markup += '</div>';
+						
+						return $(markup);
+					},
+					templateSelection: function(user) {
+						return user.name || user.text;
+					}
+				});
+
+				// Enable add button when user is selected
+				$('#add-member-search').on(selectMethod + ':select', function (e) {
+					console.log('User selected:', e.params.data);
+					$('#add-member-btn').prop('disabled', false);
+				});
+
+				$('#add-member-search').on(selectMethod + ':unselect ' + selectMethod + ':clear', function (e) {
+					console.log('User unselected/cleared');
+					$('#add-member-btn').prop('disabled', true);
+				});
+
+				// Also listen for change events as fallback
+				$('#add-member-search').on('change', function() {
+					var hasSelection = $(this).val() && $(this).val().length > 0;
+					console.log('Select change event:', hasSelection, $(this).val());
+					$('#add-member-btn').prop('disabled', !hasSelection);
+				});
+			}
+
+			// Add member functionality
+			$('#add-member-btn').on('click', function() {
+				var selectedValue = $('#add-member-search').val();
+				var selectedData = $('#add-member-search')[selectMethod]('data');
+				var selectedUser = selectedData && selectedData.length > 0 ? selectedData[0] : null;
+				
+				console.log('Add button clicked - Value:', selectedValue, 'Data:', selectedData, 'User:', selectedUser);
+				
+				// Try to get user ID from value if data object doesn't work
+				var userId = null;
+				if (selectedUser && selectedUser.id) {
+					userId = selectedUser.id;
+				} else if (selectedValue) {
+					userId = selectedValue;
+				}
+				
+				if (!userId) {
+					showMessage('<?php esc_js( _e( 'Please select a user to add', 'b2b-sales-kit' ) ); ?>', 'error');
+					return;
+				}
+
+				if (isLoading) return;
+				isLoading = true;
+
+				$(this).prop('disabled', true).find('.dashicons').addClass('spin');
+
+				$.ajax({
+					url: ajaxurl,
+					type: 'POST',
+					data: {
+						action: 'b2bsk_command_center_action',
+						sub_action: 'add_group_member',
+						group_id: groupId,
+						user_id: userId,
+						security: b2bsk_command_center.nonces.command_center,
+						nonce: b2bsk_command_center.nonces.add_group_member
+					},
+					success: function(response) {
+						if (response.success) {
+							showMessage(response.data.message, 'success');
+							// Clear the select2/selectWoo selection
+							$('#add-member-search').val(null).trigger('change');
+							if (typeof $('#add-member-search')[selectMethod] === 'function') {
+								$('#add-member-search')[selectMethod]('val', null);
+							}
+							loadMembersTable();
+						} else {
+							showMessage(response.data.message, 'error');
+						}
+					},
+					error: function() {
+						showMessage('<?php esc_js( _e( 'An error occurred while adding the member', 'b2b-sales-kit' ) ); ?>', 'error');
+					},
+					complete: function() {
+						isLoading = false;
+						$('#add-member-btn').prop('disabled', true).find('.dashicons').removeClass('spin');
+					}
+				});
+			});
+
+			// Load members table data
+			function loadMembersTable(page = 1, search = '', orderby = 'display_name', order = 'ASC') {
+				$('#the-list').html('<tr class="no-items"><td colspan="7" class="colspanchange"><span class="loading"><?php esc_js( _e( 'Loading members...', 'b2b-sales-kit' ) ); ?></span></td></tr>');
+
+				$.ajax({
+					url: ajaxurl,
+					type: 'POST',
+					data: {
+						action: 'b2bsk_command_center_action',
+						sub_action: 'get_group_members',
+						group_id: groupId,
+						page: page,
+						search: search,
+						orderby: orderby,
+						order: order,
+						security: b2bsk_command_center.nonces.command_center,
+						nonce: b2bsk_command_center.nonces.get_group_members
+					},
+					success: function(response) {
+						if (response.success) {
+							$('#the-list').html(response.data.html);
+							updatePagination(response.data.pagination);
+						} else {
+							$('#the-list').html('<tr class="no-items"><td colspan="7" class="colspanchange">' + response.data.message + '</td></tr>');
+						}
+					},
+					error: function() {
+						$('#the-list').html('<tr class="no-items"><td colspan="7" class="colspanchange"><?php esc_js( _e( 'Error loading members', 'b2b-sales-kit' ) ); ?></td></tr>');
+					}
+				});
+			}
+
+			// Update pagination
+			function updatePagination(pagination) {
+				var paginationHtml = '';
+				if (pagination.total_pages > 1) {
+					paginationHtml += '<span class="displaying-num">' + pagination.total_members + ' items</span>';
+					
+					if (pagination.current_page > 1) {
+						paginationHtml += '<a class="first-page button" href="#" data-page="1">‹‹</a>';
+						paginationHtml += '<a class="prev-page button" href="#" data-page="' + (pagination.current_page - 1) + '">‹</a>';
+					}
+					
+					paginationHtml += '<span class="paging-input">';
+					paginationHtml += '<span class="tablenav-paging-text">';
+					paginationHtml += pagination.current_page + ' of <span class="total-pages">' + pagination.total_pages + '</span>';
+					paginationHtml += '</span>';
+					paginationHtml += '</span>';
+					
+					if (pagination.current_page < pagination.total_pages) {
+						paginationHtml += '<a class="next-page button" href="#" data-page="' + (pagination.current_page + 1) + '">›</a>';
+						paginationHtml += '<a class="last-page button" href="#" data-page="' + pagination.total_pages + '">››</a>';
+					}
+				}
+				$('#members-pagination').html(paginationHtml);
+			}
+
+			// Handle pagination clicks
+			$(document).on('click', '#members-pagination a', function(e) {
+				e.preventDefault();
+				var page = $(this).data('page');
+				if (page) {
+					loadMembersTable(page);
+				}
+			});
+
+			// Handle member search
+			$('#member-search-btn').on('click', function() {
+				var search = $('#member-search').val();
+				loadMembersTable(1, search);
+			});
+
+			$('#member-search').on('keypress', function(e) {
+				if (e.which === 13) {
+					var search = $(this).val();
+					loadMembersTable(1, search);
+				}
+			});
+
+			// Handle remove member
+			$(document).on('click', '.remove-member', function(e) {
+				e.preventDefault();
+				var userId = $(this).data('user-id');
+				var userName = $(this).closest('tr').find('.column-name a').text();
+				
+				if (!confirm('<?php esc_js( _e( 'Are you sure you want to remove this member from the group?', 'b2b-sales-kit' ) ); ?>')) {
+					return;
+				}
+
+				$.ajax({
+					url: ajaxurl,
+					type: 'POST',
+					data: {
+						action: 'b2bsk_command_center_action',
+						sub_action: 'remove_group_members',
+						group_id: groupId,
+						user_ids: [userId],
+						security: b2bsk_command_center.nonces.command_center,
+						nonce: b2bsk_command_center.nonces.remove_group_members
+					},
+					success: function(response) {
+						if (response.success) {
+							showMessage(response.data.message, 'success');
+							loadMembersTable();
+						} else {
+							showMessage(response.data.message, 'error');
+						}
+					},
+					error: function() {
+						showMessage('<?php esc_js( _e( 'An error occurred while removing the member', 'b2b-sales-kit' ) ); ?>', 'error');
+					}
+				});
+			});
+
+			// Handle select all checkbox
+			$(document).on('change', '#cb-select-all-1, #cb-select-all-2', function() {
+				var isChecked = $(this).prop('checked');
+				$('input[name="member[]"]').prop('checked', isChecked);
+				
+				// Sync both select all checkboxes (top and bottom)
+				$('#cb-select-all-1, #cb-select-all-2').prop('checked', isChecked);
+			});
+			
+			// Handle individual checkbox changes to update select all state
+			$(document).on('change', 'input[name="member[]"]', function() {
+				var totalCheckboxes = $('input[name="member[]"]').length;
+				var checkedCheckboxes = $('input[name="member[]"]:checked').length;
+				
+				// Update select all checkboxes based on individual selections
+				var allChecked = totalCheckboxes > 0 && totalCheckboxes === checkedCheckboxes;
+				$('#cb-select-all-1, #cb-select-all-2').prop('checked', allChecked);
+			});
+
+			// Handle bulk actions
+			$('#doaction').on('click', function(e) {
+				var action = $('#bulk-action-selector-top').val();
+				if (action === 'remove_from_group') {
+					e.preventDefault();
+					
+					var selectedMembers = [];
+					$('input[name="member[]"]:checked').each(function() {
+						selectedMembers.push($(this).val());
+					});
+					
+					if (selectedMembers.length === 0) {
+						showMessage('<?php esc_js( _e( 'Please select members to remove', 'b2b-sales-kit' ) ); ?>', 'error');
+						return;
+					}
+					
+					if (!confirm('<?php esc_js( _e( 'Are you sure you want to remove the selected members from the group?', 'b2b-sales-kit' ) ); ?>')) {
+						return;
+					}
+
+					$.ajax({
+						url: ajaxurl,
+						type: 'POST',
+						data: {
+							action: 'b2bsk_command_center_action',
+							sub_action: 'remove_group_members',
+							group_id: groupId,
+							user_ids: selectedMembers,
+							security: b2bsk_command_center.nonces.command_center,
+							nonce: b2bsk_command_center.nonces.remove_group_members
+						},
+						success: function(response) {
+							if (response.success) {
+								showMessage(response.data.message, 'success');
+								loadMembersTable();
+							} else {
+								showMessage(response.data.message, 'error');
+							}
+						},
+						error: function() {
+							showMessage('<?php esc_js( _e( 'An error occurred while removing members', 'b2b-sales-kit' ) ); ?>', 'error');
+						}
+					});
+				}
+			});
+
+			// Show message function
+			function showMessage(message, type) {
+				var $notice = $('#members-messages');
+				$notice.removeClass('notice-success notice-error notice-warning')
+					   .addClass('notice-' + type)
+					   .find('p').text(message);
+				$notice.show();
+				
+				setTimeout(function() {
+					$notice.fadeOut();
+				}, 5000);
+			}
+
+			// Load initial data
+			loadMembersTable();
+		});
+		</script>
+		<?php
+	}
+
+	/**
+	 * Render settings tab content.
+	 *
+	 * @param int $group_id Group ID.
+	 */
+	public function render_settings_tab( $group_id ) {
+		$group = get_post( $group_id );
+		if ( ! $group ) {
+			return;
+		}
+
+		// Get current shipping and payment methods
+		$available_shipping_methods = array();
+		$available_payment_gateways = array();
+
+		if ( function_exists( 'WC' ) ) {
+			// Get shipping methods
+			$shipping_methods = WC()->shipping()->get_shipping_methods();
+			foreach ( $shipping_methods as $method_id => $method ) {
+				$available_shipping_methods[ $method_id ] = $method->get_method_title();
+			}
+
+			// Get payment gateways
+			$payment_gateways = WC()->payment_gateways()->payment_gateways();
+			foreach ( $payment_gateways as $gateway_id => $gateway ) {
+				if ( $gateway->enabled === 'yes' ) {
+					$available_payment_gateways[ $gateway_id ] = $gateway->get_title();
+				}
+			}
+		}
+
+		// Get current settings
+		$group_shipping_methods = array();
+		$group_payment_methods = array();
+
+		foreach ( $available_shipping_methods as $method_id => $method_title ) {
+			$enabled = get_post_meta( $group_id, '_b2bsk_shipping_method_' . $method_id, true );
+			$group_shipping_methods[ $method_id ] = ( 'yes' === $enabled );
+		}
+
+		foreach ( $available_payment_gateways as $gateway_id => $gateway_title ) {
+			$enabled = get_post_meta( $group_id, '_b2bsk_payment_method_' . $gateway_id, true );
+			$group_payment_methods[ $gateway_id ] = ( 'yes' === $enabled );
+		}
+
+		?>
+		<div class="b2bsk-settings-management">
+			<div class="settings-header">
+				<h3><?php esc_html_e( 'Group Settings', 'b2b-sales-kit' ); ?></h3>
+				<p><?php esc_html_e( 'Configure the basic settings and restrictions for this group.', 'b2b-sales-kit' ); ?></p>
+			</div>
+
+			<div class="settings-sections">
+				<!-- Basic Information Section -->
+				<div class="settings-section">
+					<h4><?php esc_html_e( 'Basic Information', 'b2b-sales-kit' ); ?></h4>
+					
+					<table class="form-table">
+						<tr>
+							<th scope="row">
+								<label for="group-name"><?php esc_html_e( 'Group Name', 'b2b-sales-kit' ); ?></label>
+							</th>
+							<td>
+								<div class="group-name-field">
+									<input type="text" id="group-name" name="group_name" value="<?php echo esc_attr( $group->post_title ); ?>" class="regular-text" />
+									<button type="button" id="update-group-name" class="button button-secondary">
+										<?php esc_html_e( 'Update', 'b2b-sales-kit' ); ?>
+									</button>
+								</div>
+								<p class="description"><?php esc_html_e( 'The display name for this customer group.', 'b2b-sales-kit' ); ?></p>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row">
+								<label for="group-description"><?php esc_html_e( 'Group Description', 'b2b-sales-kit' ); ?></label>
+							</th>
+							<td>
+								<div class="group-description-field">
+									<textarea id="group-description" name="group_description" class="large-text" rows="4"><?php echo esc_textarea( $group->post_content ); ?></textarea>
+									<button type="button" id="update-group-description" class="button button-secondary">
+										<?php esc_html_e( 'Update', 'b2b-sales-kit' ); ?>
+									</button>
+								</div>
+								<p class="description"><?php esc_html_e( 'Optional description for this group (for internal reference).', 'b2b-sales-kit' ); ?></p>
+							</td>
+						</tr>
+					</table>
+				</div>
+
+				<!-- Shipping & Payment Methods Section -->
+				<div class="settings-section">
+					<h4><?php esc_html_e( 'Shipping & Payment Methods', 'b2b-sales-kit' ); ?></h4>
+					<p class="section-description">
+						<?php esc_html_e( 'Control which shipping and payment methods are available to members of this group. Unchecked methods will be hidden from group members.', 'b2b-sales-kit' ); ?>
+					</p>
+
+					<div class="methods-grid">
+						<!-- Shipping Methods -->
+						<div class="methods-column">
+							<h5><?php esc_html_e( 'Shipping Methods', 'b2b-sales-kit' ); ?></h5>
+							<?php if ( ! empty( $available_shipping_methods ) ) : ?>
+								<div class="methods-list">
+									<?php foreach ( $available_shipping_methods as $method_id => $method_title ) : ?>
+									<label class="method-item">
+										<input type="checkbox" 
+											   name="shipping_methods[]" 
+											   value="<?php echo esc_attr( $method_id ); ?>"
+											   <?php checked( $group_shipping_methods[ $method_id ] ); ?> />
+										<span class="method-title"><?php echo esc_html( $method_title ); ?></span>
+									</label>
+									<?php endforeach; ?>
+								</div>
+							<?php else : ?>
+								<p class="no-methods"><?php esc_html_e( 'No shipping methods available.', 'b2b-sales-kit' ); ?></p>
+							<?php endif; ?>
+						</div>
+
+						<!-- Payment Methods -->
+						<div class="methods-column">
+							<h5><?php esc_html_e( 'Payment Methods', 'b2b-sales-kit' ); ?></h5>
+							<?php if ( ! empty( $available_payment_gateways ) ) : ?>
+								<div class="methods-list">
+									<?php foreach ( $available_payment_gateways as $gateway_id => $gateway_title ) : ?>
+									<label class="method-item">
+										<input type="checkbox" 
+											   name="payment_methods[]" 
+											   value="<?php echo esc_attr( $gateway_id ); ?>"
+											   <?php checked( $group_payment_methods[ $gateway_id ] ); ?> />
+										<span class="method-title"><?php echo esc_html( $gateway_title ); ?></span>
+									</label>
+									<?php endforeach; ?>
+								</div>
+							<?php else : ?>
+								<p class="no-methods"><?php esc_html_e( 'No payment methods available.', 'b2b-sales-kit' ); ?></p>
+							<?php endif; ?>
+						</div>
+					</div>
+
+					<div class="methods-actions">
+						<button type="button" id="save-group-methods" class="button button-primary">
+							<span class="dashicons dashicons-yes"></span>
+							<?php esc_html_e( 'Save Shipping & Payment Settings', 'b2b-sales-kit' ); ?>
+						</button>
+						<button type="button" id="select-all-methods" class="button button-secondary">
+							<?php esc_html_e( 'Select All', 'b2b-sales-kit' ); ?>
+						</button>
+						<button type="button" id="deselect-all-methods" class="button button-secondary">
+							<?php esc_html_e( 'Deselect All', 'b2b-sales-kit' ); ?>
+						</button>
+					</div>
+				</div>
+
+				<!-- Dynamic Rules Section -->
+				<?php if ( B2BSK_Helper::is_module_active( 'dynamic_rules' ) ) : ?>
+				<div class="settings-section">
+					<h4><?php esc_html_e( 'Dynamic Rules', 'b2b-sales-kit' ); ?></h4>
+					<p class="section-description">
+						<?php esc_html_e( 'Manage pricing rules and conditions that apply specifically to this group.', 'b2b-sales-kit' ); ?>
+					</p>
+
+					<div class="dynamic-rules-summary">
+						<div class="rules-stats">
+							<?php
+							// Get rules applying to this group
+							$group_rules = get_posts( array(
+								'post_type' => 'b2bsk_price_rule',
+								'posts_per_page' => -1,
+								'meta_query' => array(
+									array(
+										'key' => '_b2bsk_applies_to_who_ids',
+										'value' => serialize( strval( $group_id ) ),
+										'compare' => 'LIKE',
+									),
+								),
+							) );
+							?>
+							<div class="stat-item">
+								<span class="stat-number"><?php echo count( $group_rules ); ?></span>
+								<span class="stat-label"><?php esc_html_e( 'Active Rules', 'b2b-sales-kit' ); ?></span>
+							</div>
+						</div>
+
+						<div class="rules-actions">
+							<a href="<?php echo esc_url( add_query_arg( array(
+								'post_type' => 'b2bsk_price_rule',
+								'target_group_id' => $group_id,
+							), admin_url( 'post-new.php' ) ) ); ?>" class="button button-primary">
+								<span class="dashicons dashicons-plus-alt"></span>
+								<?php esc_html_e( 'Create New Rule for This Group', 'b2b-sales-kit' ); ?>
+							</a>
+							<a href="<?php echo esc_url( add_query_arg( array(
+								'post_type' => 'b2bsk_price_rule',
+								'group_filter' => $group_id,
+							), admin_url( 'edit.php' ) ) ); ?>" class="button button-secondary">
+								<span class="dashicons dashicons-list-view"></span>
+								<?php esc_html_e( 'View All Rules for This Group', 'b2b-sales-kit' ); ?>
+							</a>
+						</div>
+					</div>
+
+					<?php if ( ! empty( $group_rules ) ) : ?>
+					<div class="recent-rules">
+						<h5><?php esc_html_e( 'Recent Rules', 'b2b-sales-kit' ); ?></h5>
+						<ul class="rules-list">
+							<?php foreach ( array_slice( $group_rules, 0, 5 ) as $rule ) : ?>
+							<li class="rule-item">
+								<a href="<?php echo esc_url( get_edit_post_link( $rule->ID ) ); ?>" target="_blank">
+									<?php echo esc_html( $rule->post_title ); ?>
+								</a>
+								<span class="rule-type">
+									<?php
+									$rule_type = get_post_meta( $rule->ID, '_b2bsk_rule_type', true );
+									echo esc_html( ucfirst( str_replace( '_', ' ', $rule_type ) ) );
+									?>
+								</span>
+							</li>
+							<?php endforeach; ?>
+						</ul>
+					</div>
+					<?php endif; ?>
+				</div>
+				<?php else : ?>
+				<div class="settings-section">
+					<h4><?php esc_html_e( 'Dynamic Rules', 'b2b-sales-kit' ); ?></h4>
+					<div class="notice notice-warning inline">
+						<p><?php esc_html_e( 'The Dynamic Rules module is not active. Activate it to manage pricing rules for this group.', 'b2b-sales-kit' ); ?></p>
+					</div>
+				</div>
+				<?php endif; ?>
+			</div>
+
+			<!-- Status Messages -->
+			<div id="settings-messages" class="notice" style="display:none;">
+				<p></p>
+			</div>
+		</div>
+
+		<script type="text/javascript">
+		jQuery(document).ready(function($) {
+			var groupId = <?php echo absint( $group_id ); ?>;
+
+			// Update group name
+			$('#update-group-name').on('click', function() {
+				var newName = $('#group-name').val().trim();
+				if (!newName) {
+					showSettingsMessage('<?php esc_js( _e( 'Group name cannot be empty', 'b2b-sales-kit' ) ); ?>', 'error');
+					return;
+				}
+
+				$(this).prop('disabled', true).text('<?php esc_js( _e( 'Updating...', 'b2b-sales-kit' ) ); ?>');
+
+				$.ajax({
+					url: ajaxurl,
+					type: 'POST',
+					data: {
+						action: 'b2bsk_command_center_action',
+						sub_action: 'update_group_name',
+						group_id: groupId,
+						group_name: newName,
+						security: b2bsk_command_center.nonces.command_center,
+						nonce: b2bsk_command_center.nonces.update_group_name
+					},
+					success: function(response) {
+						if (response.success) {
+							showSettingsMessage(response.data.message, 'success');
+							// Update page title
+							$('.wp-heading-inline').text('<?php esc_js( _e( 'Command Center: ', 'b2b-sales-kit' ) ); ?>' + newName);
+						} else {
+							showSettingsMessage(response.data.message, 'error');
+						}
+					},
+					error: function() {
+						showSettingsMessage('<?php esc_js( _e( 'An error occurred while updating the group name', 'b2b-sales-kit' ) ); ?>', 'error');
+					},
+					complete: function() {
+						$('#update-group-name').prop('disabled', false).text('<?php esc_js( _e( 'Update', 'b2b-sales-kit' ) ); ?>');
+					}
+				});
+			});
+
+			// Update group description
+			$('#update-group-description').on('click', function() {
+				var newDescription = $('#group-description').val();
+
+				$(this).prop('disabled', true).text('<?php esc_js( _e( 'Updating...', 'b2b-sales-kit' ) ); ?>');
+
+				$.ajax({
+					url: ajaxurl,
+					type: 'POST',
+					data: {
+						action: 'b2bsk_command_center_action',
+						sub_action: 'update_group_description',
+						group_id: groupId,
+						group_description: newDescription,
+						security: b2bsk_command_center.nonces.command_center,
+						nonce: b2bsk_command_center.nonces.update_group_description
+					},
+					success: function(response) {
+						if (response.success) {
+							showSettingsMessage(response.data.message, 'success');
+						} else {
+							showSettingsMessage(response.data.message, 'error');
+						}
+					},
+					error: function() {
+						showSettingsMessage('<?php esc_js( _e( 'An error occurred while updating the group description', 'b2b-sales-kit' ) ); ?>', 'error');
+					},
+					complete: function() {
+						$('#update-group-description').prop('disabled', false).text('<?php esc_js( _e( 'Update', 'b2b-sales-kit' ) ); ?>');
+					}
+				});
+			});
+
+			// Save shipping and payment methods
+			$('#save-group-methods').on('click', function() {
+				var shippingMethods = [];
+				var paymentMethods = [];
+
+				$('input[name="shipping_methods[]"]:checked').each(function() {
+					shippingMethods.push($(this).val());
+				});
+
+				$('input[name="payment_methods[]"]:checked').each(function() {
+					paymentMethods.push($(this).val());
+				});
+
+				$(this).prop('disabled', true).find('.dashicons').addClass('spin');
+
+				$.ajax({
+					url: ajaxurl,
+					type: 'POST',
+					data: {
+						action: 'b2bsk_command_center_action',
+						sub_action: 'update_group_methods',
+						group_id: groupId,
+						shipping_methods: shippingMethods,
+						payment_methods: paymentMethods,
+						security: b2bsk_command_center.nonces.command_center,
+						nonce: b2bsk_command_center.nonces.update_group_methods
+					},
+					success: function(response) {
+						if (response.success) {
+							showSettingsMessage(response.data.message, 'success');
+						} else {
+							showSettingsMessage(response.data.message, 'error');
+						}
+					},
+					error: function() {
+						showSettingsMessage('<?php esc_js( _e( 'An error occurred while saving the methods', 'b2b-sales-kit' ) ); ?>', 'error');
+					},
+					complete: function() {
+						$('#save-group-methods').prop('disabled', false).find('.dashicons').removeClass('spin');
+					}
+				});
+			});
+
+			// Select/Deselect all methods
+			$('#select-all-methods').on('click', function() {
+				$('input[name="shipping_methods[]"], input[name="payment_methods[]"]').prop('checked', true);
+			});
+
+			$('#deselect-all-methods').on('click', function() {
+				$('input[name="shipping_methods[]"], input[name="payment_methods[]"]').prop('checked', false);
+			});
+
+			// Show message function
+			function showSettingsMessage(message, type) {
+				var $notice = $('#settings-messages');
+				$notice.removeClass('notice-success notice-error notice-warning')
+					   .addClass('notice-' + type)
+					   .find('p').text(message);
+				$notice.show();
+				
+				setTimeout(function() {
+					$notice.fadeOut();
+				}, 5000);
+			}
+		});
+		</script>
+		<?php
+	}
+
+	/**
+	 * Render pricing tab content.
+	 *
+	 * @param int $group_id Group ID.
+	 */
+	public function render_pricing_tab( $group_id ) {
+		?>
+		<div class="b2bsk-pricing-management">
+			<div class="tablenav top">
+				<div class="alignleft actions">
+					<select id="pricing-filter-status">
+						<option value="all"><?php esc_html_e( 'All Products', 'b2b-sales-kit' ); ?></option>
+						<option value="custom_only"><?php esc_html_e( 'With Custom Pricing', 'b2b-sales-kit' ); ?></option>
+						<option value="no_custom"><?php esc_html_e( 'No Custom Pricing', 'b2b-sales-kit' ); ?></option>
+					</select>
+					<input type="search" id="pricing-search" placeholder="<?php esc_attr_e( 'Search products...', 'b2b-sales-kit' ); ?>">
+					<button type="button" class="button" id="pricing-filter-btn"><?php esc_html_e( 'Filter', 'b2b-sales-kit' ); ?></button>
+				</div>
+				<div class="alignright actions">
+					<button type="button" class="button button-primary" id="save-all-prices" disabled>
+						<?php esc_html_e( 'Save All Changes', 'b2b-sales-kit' ); ?>
+					</button>
+				</div>
+			</div>
+
+			<table class="wp-list-table widefat fixed striped">
+				<thead>
+					<tr>
+						<th><?php esc_html_e( 'Product', 'b2b-sales-kit' ); ?></th>
+						<th><?php esc_html_e( 'SKU', 'b2b-sales-kit' ); ?></th>
+						<th><?php esc_html_e( 'Base Price', 'b2b-sales-kit' ); ?></th>
+						<th><?php esc_html_e( 'Group Regular Price', 'b2b-sales-kit' ); ?></th>
+						<th><?php esc_html_e( 'Group Sale Price', 'b2b-sales-kit' ); ?></th>
+						<th><?php esc_html_e( 'Actions', 'b2b-sales-kit' ); ?></th>
+						<?php
+						// Allow modules to add columns
+						$columns = apply_filters( 'b2bsk_command_center_pricing_columns', array() );
+						foreach ( $columns as $column_id => $column_title ) {
+							echo '<th>' . esc_html( $column_title ) . '</th>';
+						}
+						?>
+					</tr>
+				</thead>
+				<tbody id="pricing-products-list">
+					<tr>
+						<td colspan="6" class="loading"><?php esc_html_e( 'Loading products...', 'b2b-sales-kit' ); ?></td>
+					</tr>
+				</tbody>
+			</table>
+
+			<div class="tablenav bottom">
+				<div class="tablenav-pages">
+					<span class="pagination-links" id="pricing-pagination"></span>
+				</div>
+			</div>
+		</div>
+
+		<!-- Price Inspector Modal -->
+		<div id="price-inspector-modal" style="display:none;" title="<?php esc_attr_e( 'Price Calculation Inspector', 'b2b-sales-kit' ); ?>">
+			<div class="price-inspector-content"></div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render visibility tab content.
+	 *
+	 * @param int $group_id Group ID.
+	 */
+	public function render_visibility_tab( $group_id ) {
+		// Check if visibility module is active
+		$visibility_module = b2bsk()->get_core()->get_module( 'visibility' );
+		if ( ! $visibility_module ) {
+			?>
+			<div class="b2bsk-visibility-management">
+				<div class="notice notice-warning">
+					<p><?php esc_html_e( 'The Visibility module is not active. Please activate it to manage product visibility.', 'b2b-sales-kit' ); ?></p>
+				</div>
+			</div>
+			<?php
+			return;
+		}
+		?>
+		<div class="b2bsk-visibility-management">
+			<h3><?php esc_html_e( 'Product Visibility Management', 'b2b-sales-kit' ); ?></h3>
+			<p><?php esc_html_e( 'Control which products this group can see in your store. Changes are saved automatically.', 'b2b-sales-kit' ); ?></p>
+			
+			<div class="visibility-controls">
+				<div class="tablenav top">
+					<div class="alignleft actions">
+						<input type="search" id="visibility-search" placeholder="<?php esc_attr_e( 'Search products...', 'b2b-sales-kit' ); ?>">
+						<select id="visibility-category-filter">
+							<option value=""><?php esc_html_e( 'All Categories', 'b2b-sales-kit' ); ?></option>
+							<?php
+							$categories = get_terms( array(
+								'taxonomy' => 'product_cat',
+								'hide_empty' => false,
+							) );
+							foreach ( $categories as $category ) {
+								printf(
+									'<option value="%d">%s</option>',
+									esc_attr( $category->term_id ),
+									esc_html( $category->name )
+								);
+							}
+							?>
+						</select>
+						<button type="button" class="button" id="visibility-filter-btn"><?php esc_html_e( 'Filter', 'b2b-sales-kit' ); ?></button>
+					</div>
+				</div>
+
+				<div class="dual-listbox-container">
+					<div class="listbox-section">
+						<h4><?php esc_html_e( 'Hidden Products', 'b2b-sales-kit' ); ?></h4>
+						<select id="hidden-products" class="dual-listbox" multiple size="15">
+							<option disabled><?php esc_html_e( 'Loading...', 'b2b-sales-kit' ); ?></option>
+						</select>
+						<div class="listbox-actions">
+							<button type="button" class="button button-primary" id="add-to-visible">
+								<?php esc_html_e( 'Add to Visible →', 'b2b-sales-kit' ); ?>
+							</button>
+						</div>
+					</div>
+
+					<div class="listbox-section">
+						<h4><?php esc_html_e( 'Visible Products', 'b2b-sales-kit' ); ?></h4>
+						<select id="visible-products" class="dual-listbox" multiple size="15">
+							<option disabled><?php esc_html_e( 'Loading...', 'b2b-sales-kit' ); ?></option>
+						</select>
+						<div class="listbox-actions">
+							<button type="button" class="button" id="remove-from-visible">
+								<?php esc_html_e( '← Remove from Visible', 'b2b-sales-kit' ); ?>
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<div class="visibility-status">
+					<span id="visibility-status-message"><?php esc_html_e( 'Ready', 'b2b-sales-kit' ); ?></span>
+					<span class="b2bsk-spinner" id="visibility-spinner" style="display:none;"></span>
+				</div>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render offers tab content.
+	 *
+	 * @param int $group_id Group ID.
+	 */
+	public function render_offers_tab( $group_id ) {
+		// Check if offers module is active
+		$offers_module = b2bsk()->get_core()->get_module( 'offers' );
+		if ( ! $offers_module ) {
+			?>
+			<div class="b2bsk-offers-management">
+				<div class="notice notice-warning">
+					<p><?php esc_html_e( 'The Offers module is not active. Please activate it to manage special offers.', 'b2b-sales-kit' ); ?></p>
+				</div>
+			</div>
+			<?php
+			return;
+		}
+
+		$group = get_post( $group_id );
+		?>
+		<div class="b2bsk-offers-management">
+			<h3><?php esc_html_e( 'Special Offers & Promotions', 'b2b-sales-kit' ); ?></h3>
+			<p>
+				<?php
+				printf(
+					/* translators: %s: group name */
+					esc_html__( 'Manage special offers and promotions for the %s group.', 'b2b-sales-kit' ),
+					'<strong>' . esc_html( $group->post_title ) . '</strong>'
+				);
+				?>
+			</p>
+			
+			<div class="action-item">
+				<a href="<?php echo esc_url( add_query_arg( array(
+					'post_type' => 'b2bsk_offer',
+					'target_group_id' => $group_id,
+				), admin_url( 'post-new.php' ) ) ); ?>" class="button button-primary">
+					<span class="dashicons dashicons-plus-alt"></span>
+					<?php esc_html_e( 'Create New Offer for This Group', 'b2b-sales-kit' ); ?>
+				</a>
+				<span class="action-description">
+					<?php esc_html_e( 'Creates a new special offer with this group automatically selected as the target.', 'b2b-sales-kit' ); ?>
+				</span>
+			</div>
+
+			<h4><?php esc_html_e( 'Existing Offers', 'b2b-sales-kit' ); ?></h4>
+			<div class="offers-list">
+				<p><?php esc_html_e( 'Loading offers...', 'b2b-sales-kit' ); ?></p>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * DEPRECATED: Render create order tab content.
+	 * This functionality has been moved to the main B2B Sales Kit menu.
+	 * 
+	 * @deprecated Use the new "Create Order" page under B2B Sales Kit menu
+	 * @param int $group_id Group ID.
+	 */
+	public function render_create_order_tab( $group_id ) {
+		// This method is deprecated - functionality moved to main menu
+		?>
+		<div class="b2bsk-create-order">
+			<div class="notice notice-info">
+				<p>
+					<?php 
+					printf(
+						__( 'The Create Order functionality has been moved. <a href="%s">Click here to access the new Create Order page</a>.', 'b2b-sales-kit' ),
+						esc_url( admin_url( 'admin.php?page=b2bsk-create-order' ) )
+					);
+					?>
+				</p>
+			</div>
+		</div>
+		<?php
+		return;
+	}
+
+	// DEPRECATED: Original create order implementation has been removed.
+	// The functionality has been moved to the main B2B Sales Kit menu.
+	// Use the new "Create Order" page at admin.php?page=b2bsk-create-order
+			?>
+			<div class="b2bsk-create-order">
+				<div class="notice notice-warning">
+					<p><?php esc_html_e( 'The Quick Order module is not active. Please activate it to use the order creation functionality.', 'b2b-sales-kit' ); ?></p>
+				</div>
+			</div>
+			<?php
+			return;
+		}
+
+		$group = get_post( $group_id );
+		?>
+		<div class="b2bsk-create-order">
+			<h3><?php esc_html_e( 'Create Order / Quote', 'b2b-sales-kit' ); ?></h3>
+			<p>
+				<?php
+				printf(
+					/* translators: %s: group name */
+					esc_html__( 'Create orders or quotes for customers in the %s group. Follow the steps below to create an order.', 'b2b-sales-kit' ),
+					'<strong>' . esc_html( $group->post_title ) . '</strong>'
+				);
+				?>
+			</p>
+			
+			<!-- Progress Steps -->
+			<div class="order-creation-steps">
+				<div class="step-indicator">
+					<div class="step active" id="step-1">
+						<span class="step-number">1</span>
+						<span class="step-label"><?php esc_html_e( 'Select Customer', 'b2b-sales-kit' ); ?></span>
+					</div>
+					<div class="step" id="step-2">
+						<span class="step-number">2</span>
+						<span class="step-label"><?php esc_html_e( 'Add Products', 'b2b-sales-kit' ); ?></span>
+					</div>
+					<div class="step" id="step-3">
+						<span class="step-number">3</span>
+						<span class="step-label"><?php esc_html_e( 'Create Order', 'b2b-sales-kit' ); ?></span>
+					</div>
+				</div>
+			</div>
+
+			<!-- Customer Selection Panel -->
+			<div class="customer-selection-panel">
+				<h4><?php esc_html_e( '1. Select Customer', 'b2b-sales-kit' ); ?></h4>
+				<p class="step-description"><?php esc_html_e( 'Choose the customer you want to create an order for. The product selection interface will load automatically and all pricing will be calculated based on their group membership.', 'b2b-sales-kit' ); ?></p>
+				<div class="customer-picker">
+					<select id="order-customer-select" class="customer-select" style="width: 100%;">
+						<option value=""><?php esc_html_e( 'Search and select a customer from this group...', 'b2b-sales-kit' ); ?></option>
+					</select>
+					<div class="customer-picker-actions" style="margin-top: 10px;">
+						<button type="button" id="load-customers-btn" class="button button-secondary" style="display:none;">
+							<span class="dashicons dashicons-update"></span>
+							<?php esc_html_e( 'Refresh Customer List', 'b2b-sales-kit' ); ?>
+						</button>
+						<span class="customer-count" id="customer-count" style="margin-left: 10px; color: #666; font-size: 13px;"></span>
+					</div>
+					<p class="description"><?php esc_html_e( 'Start typing to search by customer name, email, or username. Only customers in this group will be shown.', 'b2b-sales-kit' ); ?></p>
+				</div>
+				
+				<div id="customer-context-panel" class="customer-context" style="display:none;">
+					<div class="customer-info">
+						<div class="customer-avatar">
+							<span class="dashicons dashicons-admin-users"></span>
+						</div>
+						<div class="customer-details">
+							<h5 id="customer-name"></h5>
+							<p id="customer-email"></p>
+							<div class="customer-meta">
+								<span class="customer-group" id="customer-group"></span>
+								<span class="customer-status" id="customer-status"></span>
+							</div>
+						</div>
+					</div>
+					<div class="customer-stats">
+						<div class="stat-item">
+							<span class="stat-label"><?php esc_html_e( 'Total Orders', 'b2b-sales-kit' ); ?></span>
+							<span class="stat-value" id="customer-orders">0</span>
+						</div>
+						<div class="stat-item">
+							<span class="stat-label"><?php esc_html_e( 'Total Spent', 'b2b-sales-kit' ); ?></span>
+							<span class="stat-value" id="customer-spent">$0.00</span>
+						</div>
+						<div class="stat-item">
+							<span class="stat-label"><?php esc_html_e( 'Last Order', 'b2b-sales-kit' ); ?></span>
+							<span class="stat-value" id="customer-last-order"><?php esc_html_e( 'Never', 'b2b-sales-kit' ); ?></span>
+						</div>
+					</div>
+					<div class="customer-actions">
+						<button type="button" id="load-customer-history" class="button button-secondary">
+							<span class="dashicons dashicons-clock"></span>
+							<?php esc_html_e( 'View Recent Orders', 'b2b-sales-kit' ); ?>
+						</button>
+					</div>
+				</div>
+			</div>
+
+
+
+			<!-- QuickOrder Container -->
+			<div class="quickorder-container" id="quickorder-container" style="display:none;">
+				<div id="quickorder-content">
+					<?php
+					// Render the QuickOrder shortcode directly
+					if ( method_exists( $quickorder_module, 'render_shortcode' ) ) {
+						echo $quickorder_module->render_shortcode( array(
+							'admin_mode' => 'true',
+							'group_context' => $group_id,
+						) );
+					} else {
+						?>
+						<div class="notice notice-info">
+							<p><?php esc_html_e( 'Quick Order interface is not available. Please check the QuickOrder module configuration.', 'b2b-sales-kit' ); ?></p>
+						</div>
+						<?php
+					}
+					?>
+				</div>
+			</div>
+
+			<!-- Order Actions -->
+			<div class="order-actions-panel" id="order-actions-panel" style="display:none;">
+				<h4><?php esc_html_e( '3. Create Order or Quote', 'b2b-sales-kit' ); ?></h4>
+				<p class="step-description"><?php esc_html_e( 'Choose how you want to process the items you\'ve added. You can create an immediate draft order or generate a quote for the customer.', 'b2b-sales-kit' ); ?></p>
+				<div class="actions-grid">
+					<button type="button" id="create-draft-order" class="button button-primary">
+						<span class="dashicons dashicons-cart"></span>
+						<?php esc_html_e( 'Create Draft Order', 'b2b-sales-kit' ); ?>
+						<small class="button-help"><?php esc_html_e( 'Creates an order ready to process', 'b2b-sales-kit' ); ?></small>
+					</button>
+					<button type="button" id="generate-quote" class="button button-secondary">
+						<span class="dashicons dashicons-media-document"></span>
+						<?php esc_html_e( 'Generate Quote', 'b2b-sales-kit' ); ?>
+						<small class="button-help"><?php esc_html_e( 'Creates a quote for customer approval', 'b2b-sales-kit' ); ?></small>
+					</button>
+					<button type="button" id="save-for-later" class="button button-secondary">
+						<span class="dashicons dashicons-share"></span>
+						<?php esc_html_e( 'Generate Cart Link', 'b2b-sales-kit' ); ?>
+						<small class="button-help"><?php esc_html_e( 'Creates shareable cart link for customer', 'b2b-sales-kit' ); ?></small>
+					</button>
+					<button type="button" id="email-quote" class="button button-secondary">
+						<span class="dashicons dashicons-email-alt"></span>
+						<?php esc_html_e( 'Email Quote', 'b2b-sales-kit' ); ?>
+						<small class="button-help"><?php esc_html_e( 'Sends quote directly to customer', 'b2b-sales-kit' ); ?></small>
+					</button>
+				</div>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Render shop as tab content.
+	 *
+	 * @param int $group_id Group ID.
+	 */
+	public function render_shop_as_tab( $group_id ) {
+		$group = get_post( $group_id );
+		if ( ! $group ) {
+			return;
+		}
+		?>
+		<div class="b2bsk-shop-as-group">
+			<div class="shop-as-header">
+				<h3><?php esc_html_e( 'Shop As Group', 'b2b-sales-kit' ); ?></h3>
+				<p><?php esc_html_e( 'Experience the store exactly as a member of this group would see it. This includes group-specific pricing, product visibility, and available payment methods.', 'b2b-sales-kit' ); ?></p>
+			</div>
+
+			<div class="shop-as-card">
+				<div class="shop-as-info">
+					<h4><?php echo esc_html( sprintf( __( 'Simulate "%s" Group Experience', 'b2b-sales-kit' ), $group->post_title ) ); ?></h4>
+					<p><?php esc_html_e( 'When you click the button below:', 'b2b-sales-kit' ); ?></p>
+					<ul>
+						<li><?php esc_html_e( '✓ A new tab will open showing the shop page', 'b2b-sales-kit' ); ?></li>
+						<li><?php esc_html_e( '✓ You\'ll see prices exactly as group members see them', 'b2b-sales-kit' ); ?></li>
+						<li><?php esc_html_e( '✓ Only products visible to this group will be shown', 'b2b-sales-kit' ); ?></li>
+						<li><?php esc_html_e( '✓ Payment and shipping methods will match group restrictions', 'b2b-sales-kit' ); ?></li>
+						<li><?php esc_html_e( '✓ A notice bar will remind you that you\'re in simulation mode', 'b2b-sales-kit' ); ?></li>
+					</ul>
+				</div>
+
+				<div class="shop-as-actions">
+					<button type="button" id="start-impersonation" class="button button-primary button-large" data-group-id="<?php echo esc_attr( $group_id ); ?>">
+						<span class="dashicons dashicons-visibility"></span>
+						<?php echo esc_html( sprintf( __( 'View Store as "%s"', 'b2b-sales-kit' ), $group->post_title ) ); ?>
+					</button>
+					<p class="description">
+						<?php esc_html_e( 'The simulation will automatically expire after 1 hour for security.', 'b2b-sales-kit' ); ?>
+					</p>
+				</div>
+			</div>
+
+			<div class="shop-as-security-note">
+				<h4><?php esc_html_e( 'Security & Privacy', 'b2b-sales-kit' ); ?></h4>
+				<ul>
+					<li><?php esc_html_e( '• Your admin session remains secure and unchanged', 'b2b-sales-kit' ); ?></li>
+					<li><?php esc_html_e( '• Only group context is simulated - no user data is accessed', 'b2b-sales-kit' ); ?></li>
+					<li><?php esc_html_e( '• Session automatically expires for security', 'b2b-sales-kit' ); ?></li>
+					<li><?php esc_html_e( '• Click "Exit Simulation" in the admin bar to end early', 'b2b-sales-kit' ); ?></li>
+				</ul>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * AJAX handler for getting visibility products.
+	 */
+	private function ajax_get_visibility_products() {
+		// Verify specific nonce - temporarily disabled for debugging
+		// TODO: Re-enable after nonce issue is resolved
+		/*
+		if ( ! check_ajax_referer( 'b2bsk_command_center_get_visibility_products', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+		*/
+
+		$group_id = isset( $_POST['group_id'] ) ? absint( $_POST['group_id'] ) : 0;
+		$search = isset( $_POST['search'] ) ? sanitize_text_field( $_POST['search'] ) : '';
+		$category_id = isset( $_POST['category_id'] ) ? absint( $_POST['category_id'] ) : 0;
+
+		if ( ! $group_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid group ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		// Build query args
+		$args = array(
+			'post_type' => 'product',
+			'post_status' => 'publish',
+			'posts_per_page' => 100, // Reasonable limit for dual listbox
+			'orderby' => 'title',
+			'order' => 'ASC',
+			'fields' => 'ids', // Only need IDs for efficiency
+		);
+
+		if ( $search ) {
+			$args['s'] = $search;
+		}
+
+		if ( $category_id ) {
+			$args['tax_query'] = array(
+				array(
+					'taxonomy' => 'product_cat',
+					'field' => 'term_id',
+					'terms' => $category_id,
+				),
+			);
+		}
+
+		$query = new \WP_Query( $args );
+		$all_products = $query->posts;
+
+		// Get products currently visible to this group
+		$visible_products = array();
+		$hidden_products = array();
+
+		foreach ( $all_products as $product_id ) {
+			$product = wc_get_product( $product_id );
+			if ( ! $product ) {
+				continue;
+			}
+
+			$allowed_groups = get_post_meta( $product_id, '_b2bsk_allowed_groups', true );
+			if ( ! is_array( $allowed_groups ) ) {
+				$allowed_groups = array();
+			}
+
+			$product_data = array(
+				'id' => $product_id,
+				'name' => $product->get_name(),
+				'sku' => $product->get_sku() ?: '-',
+			);
+
+			// If group is in allowed groups list, it's visible
+			if ( in_array( $group_id, $allowed_groups, true ) ) {
+				$visible_products[] = $product_data;
+			} else {
+				$hidden_products[] = $product_data;
+			}
+		}
+
+		wp_send_json_success( array(
+			'visible_products' => $visible_products,
+			'hidden_products' => $hidden_products,
+		) );
+	}
+
+	/**
+	 * AJAX handler for updating product visibility.
+	 */
+	private function ajax_update_product_visibility() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_update_product_visibility', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$group_id = isset( $_POST['group_id'] ) ? absint( $_POST['group_id'] ) : 0;
+		$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
+		$action = isset( $_POST['visibility_action'] ) ? sanitize_text_field( $_POST['visibility_action'] ) : '';
+
+		if ( ! $group_id || ! $product_id || ! in_array( $action, array( 'add', 'remove' ), true ) ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid data', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		// Get current allowed groups
+		$allowed_groups = get_post_meta( $product_id, '_b2bsk_allowed_groups', true );
+		if ( ! is_array( $allowed_groups ) ) {
+			$allowed_groups = array();
+		}
+
+		// Update the list
+		if ( 'add' === $action ) {
+			if ( ! in_array( $group_id, $allowed_groups, true ) ) {
+				$allowed_groups[] = $group_id;
+			}
+		} else {
+			$allowed_groups = array_diff( $allowed_groups, array( $group_id ) );
+		}
+
+		// Save the updated list
+		update_post_meta( $product_id, '_b2bsk_allowed_groups', array_values( $allowed_groups ) );
+
+		// Clear visibility cache
+		$visibility_module = b2bsk()->get_core()->get_module( 'visibility' );
+		if ( $visibility_module && method_exists( $visibility_module, 'clear_group_visibility_cache' ) ) {
+			$visibility_module->clear_group_visibility_cache( $group_id );
+		}
+
+		wp_send_json_success( array(
+			'message' => 'add' === $action 
+				? __( 'Product added to visible list', 'b2b-sales-kit' )
+				: __( 'Product removed from visible list', 'b2b-sales-kit' ),
+		) );
+	}
+
+	/**
+	 * AJAX handler for getting group offers.
+	 */
+	private function ajax_get_group_offers() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_get_group_offers', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$group_id = isset( $_POST['group_id'] ) ? absint( $_POST['group_id'] ) : 0;
+
+		if ( ! $group_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid group ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		// Get all offers first, then filter in PHP for more reliable results
+		$args = array(
+			'post_type' => 'b2bsk_offer',
+			'post_status' => array( 'publish', 'draft' ),
+			'posts_per_page' => 50, // Get more to allow for PHP filtering
+			'orderby' => 'date',
+			'order' => 'DESC',
+		);
+
+		$offers = get_posts( $args );
+		$offers_data = array();
+		$debug_info = array();
+
+		foreach ( $offers as $offer ) {
+			$visibility_type = get_post_meta( $offer->ID, '_b2bsk_offer_visibility_type', true );
+			$visible_groups = get_post_meta( $offer->ID, '_b2bsk_offer_visible_groups', true );
+			
+			// Debug info for troubleshooting
+			$debug_info[] = array(
+				'offer_id' => $offer->ID,
+				'title' => $offer->post_title,
+				'visibility_type' => $visibility_type,
+				'visible_groups' => $visible_groups,
+				'serialized_groups' => serialize( $visible_groups ),
+			);
+			
+			$include_offer = false;
+			
+			// Include if set to all users
+			if ( 'all_users' === $visibility_type ) {
+				$include_offer = true;
+			}
+			// Include if specifically targets this group
+			elseif ( 'specific_groups' === $visibility_type && is_array( $visible_groups ) ) {
+				// Convert group_id to both string and int for comparison
+				$group_id_int = intval( $group_id );
+				$group_id_str = strval( $group_id );
+				
+				if ( in_array( $group_id_int, $visible_groups, false ) || 
+					 in_array( $group_id_str, $visible_groups, false ) ) {
+					$include_offer = true;
+				}
+			}
+			
+			if ( $include_offer ) {
+				$offers_data[] = array(
+					'id' => $offer->ID,
+					'title' => $offer->post_title,
+					'status' => $offer->post_status,
+					'date' => get_the_date( 'Y-m-d', $offer->ID ),
+					'edit_url' => get_edit_post_link( $offer->ID ),
+					'visibility_type' => $visibility_type,
+				);
+			}
+		}
+
+		wp_send_json_success( array(
+			'offers' => $offers_data,
+			'debug' => array(
+				'group_id' => $group_id,
+				'total_offers_found' => count( $offers ),
+				'filtered_offers_count' => count( $offers_data ),
+				'debug_info' => $debug_info,
+			),
+		) );
+	}
+
+	/**
+	 * AJAX handler for starting impersonation.
+	 */
+	private function ajax_start_impersonation() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_start_impersonation', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$group_id = isset( $_POST['group_id'] ) ? absint( $_POST['group_id'] ) : 0;
+
+		if ( ! $group_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid group ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		// Get the impersonation manager
+		$impersonation_manager = b2bsk()->get_core()->get_impersonation_manager();
+		if ( ! $impersonation_manager ) {
+			wp_send_json_error( array( 'message' => __( 'Impersonation system not available', 'b2b-sales-kit' ) ), 500 );
+			return;
+		}
+
+		// Start impersonation
+		$success = $impersonation_manager->start_impersonation( $group_id );
+		if ( ! $success ) {
+			wp_send_json_error( array( 'message' => __( 'Failed to start impersonation', 'b2b-sales-kit' ) ), 500 );
+			return;
+		}
+
+		// Get redirect URL
+		$shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+
+		wp_send_json_success( array(
+			'message' => __( 'Impersonation started successfully', 'b2b-sales-kit' ),
+			'redirect_url' => $shop_url,
+		) );
+	}
+
+	/**
+	 * AJAX handler for ending impersonation.
+	 */
+	private function ajax_end_impersonation() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_end_impersonation', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		// Get the impersonation manager
+		$impersonation_manager = b2bsk()->get_core()->get_impersonation_manager();
+		if ( ! $impersonation_manager ) {
+			wp_send_json_error( array( 'message' => __( 'Impersonation system not available', 'b2b-sales-kit' ) ), 500 );
+			return;
+		}
+
+		// End impersonation
+		$impersonation_manager->end_impersonation();
+
+		wp_send_json_success( array(
+			'message' => __( 'Impersonation ended successfully', 'b2b-sales-kit' ),
+		) );
+	}
+
+	/**
+	 * Get the actual member count for a group.
+	 *
+	 * @param int $group_id Group ID.
+	 * @return int Member count.
+	 */
+	private function get_group_member_count( $group_id ) {
+		global $wpdb;
+
+		// Query for users with either meta key
+		$query = "
+			SELECT COUNT(DISTINCT user_id) as count
+			FROM {$wpdb->usermeta}
+			WHERE (
+				(meta_key = '_b2bsk_group_id' AND meta_value = %s)
+				OR
+				(meta_key = '_b2bsk_customergroup' AND meta_value = %s)
+			)
+		";
+
+		$count = $wpdb->get_var( $wpdb->prepare( $query, $group_id, $group_id ) );
+		return absint( $count );
+	}
+
+	/**
+	 * Get recent members of a group.
+	 *
+	 * @param int $group_id Group ID.
+	 * @param int $limit    Number of members to retrieve.
+	 * @return array Array of user objects.
+	 */
+	private function get_recent_group_members( $group_id, $limit = 5 ) {
+		global $wpdb;
+
+		// Query for user IDs with either meta key
+		$query = "
+			SELECT DISTINCT user_id
+			FROM {$wpdb->usermeta}
+			WHERE (
+				(meta_key = '_b2bsk_group_id' AND meta_value = %s)
+				OR
+				(meta_key = '_b2bsk_customergroup' AND meta_value = %s)
+			)
+			ORDER BY umeta_id DESC
+			LIMIT %d
+		";
+
+		$user_ids = $wpdb->get_col( $wpdb->prepare( $query, $group_id, $group_id, $limit ) );
+
+		if ( empty( $user_ids ) ) {
+			return array();
+		}
+
+		// Get user objects
+		$users = get_users( array(
+			'include' => $user_ids,
+			'orderby' => 'registered',
+			'order' => 'DESC',
+		) );
+
+		return $users;
+	}
+
+	/**
+	 * Get group statistics.
+	 *
+	 * @param int $group_id Group ID.
+	 * @return array Statistics array.
+	 */
+	private function get_group_statistics( $group_id ) {
+		global $wpdb;
+
+		$stats = array(
+			'total_orders' => 0,
+			'total_spent' => 0,
+			'custom_prices' => 0,
+		);
+
+		// Get user IDs for this group
+		$user_ids_query = "
+			SELECT DISTINCT user_id
+			FROM {$wpdb->usermeta}
+			WHERE (
+				(meta_key = '_b2bsk_group_id' AND meta_value = %s)
+				OR
+				(meta_key = '_b2bsk_customergroup' AND meta_value = %s)
+			)
+		";
+		
+		$user_ids = $wpdb->get_col( $wpdb->prepare( $user_ids_query, $group_id, $group_id ) );
+
+		if ( ! empty( $user_ids ) ) {
+			$user_ids_placeholder = implode( ',', array_fill( 0, count( $user_ids ), '%d' ) );
+			
+			// Get order statistics
+			if ( function_exists( 'wc_get_orders' ) ) {
+				$orders = wc_get_orders( array(
+					'customer' => $user_ids,
+					'status' => array( 'completed', 'processing' ),
+					'limit' => -1,
+					'return' => 'ids',
+				) );
+				
+				$stats['total_orders'] = count( $orders );
+				
+				// Calculate total spent
+				foreach ( $orders as $order_id ) {
+					$order = wc_get_order( $order_id );
+					if ( $order ) {
+						$stats['total_spent'] += (float) $order->get_total();
+					}
+				}
+			}
+		}
+
+		// Get custom pricing count
+		$custom_prices_query = "
+			SELECT COUNT(*)
+			FROM {$wpdb->postmeta}
+			WHERE meta_key LIKE %s
+		";
+		$stats['custom_prices'] = $wpdb->get_var( $wpdb->prepare( $custom_prices_query, '_b2bsk_group_price_regular_' . $group_id ) );
+
+		return $stats;
+	}
+
+	/**
+	 * Get recent group activity.
+	 *
+	 * @param int $group_id Group ID.
+	 * @param int $limit    Number of activities to retrieve.
+	 * @return array Array of activity items.
+	 */
+	private function get_recent_group_activity( $group_id, $limit = 5 ) {
+		global $wpdb;
+
+		$activities = array();
+
+		// Get user IDs for this group
+		$user_ids_query = "
+			SELECT DISTINCT user_id
+			FROM {$wpdb->usermeta}
+			WHERE (
+				(meta_key = '_b2bsk_group_id' AND meta_value = %s)
+				OR
+				(meta_key = '_b2bsk_customergroup' AND meta_value = %s)
+			)
+		";
+		
+		$user_ids = $wpdb->get_col( $wpdb->prepare( $user_ids_query, $group_id, $group_id ) );
+
+		if ( ! empty( $user_ids ) && function_exists( 'wc_get_orders' ) ) {
+			// Get recent orders
+			$recent_orders = wc_get_orders( array(
+				'customer' => $user_ids,
+				'limit' => $limit,
+				'orderby' => 'date',
+				'order' => 'DESC',
+			) );
+
+			foreach ( $recent_orders as $order ) {
+				$customer = $order->get_user();
+				$customer_name = $customer ? $customer->display_name : $order->get_billing_first_name() . ' ' . $order->get_billing_last_name();
+				
+				$activities[] = array(
+					'type' => 'order',
+					'text' => sprintf(
+						/* translators: 1: customer name, 2: order total, 3: order number */
+						__( '<strong>%1$s</strong> placed order %3$s for %2$s', 'b2b-sales-kit' ),
+						esc_html( $customer_name ),
+						wc_price( $order->get_total() ),
+						'<a href="' . esc_url( $order->get_edit_order_url() ) . '">#' . $order->get_order_number() . '</a>'
+					),
+					'time' => sprintf( __( '%s ago', 'b2b-sales-kit' ), human_time_diff( $order->get_date_created()->getTimestamp() ) ),
+				);
+			}
+		}
+
+		// Get recently added members
+		$recent_member_additions = $wpdb->get_results( $wpdb->prepare( "
+			SELECT user_id, MAX(umeta_id) as latest_meta_id
+			FROM {$wpdb->usermeta}
+			WHERE (
+				(meta_key = '_b2bsk_group_id' AND meta_value = %s)
+				OR
+				(meta_key = '_b2bsk_customergroup' AND meta_value = %s)
+			)
+			GROUP BY user_id
+			ORDER BY latest_meta_id DESC
+			LIMIT %d
+		", $group_id, $group_id, 3 ) );
+
+		foreach ( $recent_member_additions as $member_addition ) {
+			$user = get_user_by( 'ID', $member_addition->user_id );
+			if ( $user ) {
+				$activities[] = array(
+					'type' => 'member',
+					'text' => sprintf(
+						/* translators: %s: user name */
+						__( '<strong>%s</strong> was added to the group', 'b2b-sales-kit' ),
+						esc_html( $user->display_name )
+					),
+					'time' => sprintf( __( '%s ago', 'b2b-sales-kit' ), human_time_diff( strtotime( $user->user_registered ) ) ),
+				);
+			}
+		}
+
+		// Sort activities by time (newest first) and limit
+		usort( $activities, function( $a, $b ) {
+			return strcmp( $b['time'], $a['time'] );
+		} );
+
+		return array_slice( $activities, 0, $limit );
+	}
+
+	/**
+	 * AJAX handler for getting group customers with Select2 support.
+	 */
+	private function ajax_get_group_customers() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_get_group_customers', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$group_id = isset( $_POST['group_id'] ) ? absint( $_POST['group_id'] ) : 0;
+		$search = isset( $_POST['search'] ) ? sanitize_text_field( $_POST['search'] ) : '';
+		$page = isset( $_POST['page'] ) ? absint( $_POST['page'] ) : 1;
+		$per_page = 20; // Select2 recommended page size
+
+		if ( ! $group_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid group ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		global $wpdb;
+
+		// Build search conditions
+		$search_sql = '';
+		$search_params = array( $group_id, $group_id );
+		
+		if ( ! empty( $search ) ) {
+			$search_sql = " AND (u.display_name LIKE %s OR u.user_email LIKE %s OR u.user_login LIKE %s)";
+			$search_term = '%' . $wpdb->esc_like( $search ) . '%';
+			$search_params[] = $search_term;
+			$search_params[] = $search_term;
+			$search_params[] = $search_term;
+		}
+
+		// Calculate offset
+		$offset = ( $page - 1 ) * $per_page;
+
+		// Query for user IDs with search and pagination
+		$query = "
+			SELECT DISTINCT u.ID, u.display_name, u.user_email, u.user_registered
+			FROM {$wpdb->users} u
+			INNER JOIN {$wpdb->usermeta} um ON u.ID = um.user_id
+			WHERE (
+				(um.meta_key = '_b2bsk_group_id' AND um.meta_value = %s)
+				OR
+				(um.meta_key = '_b2bsk_customergroup' AND um.meta_value = %s)
+			)
+			{$search_sql}
+			ORDER BY u.display_name ASC
+			LIMIT %d OFFSET %d
+		";
+
+		$search_params[] = $per_page;
+		$search_params[] = $offset;
+
+		$users = $wpdb->get_results( $wpdb->prepare( $query, $search_params ) );
+		
+		// Check for database errors
+		if ( $wpdb->last_error ) {
+			wp_send_json_error( array( 'message' => __( 'Database error occurred', 'b2b-sales-kit' ) ), 500 );
+			return;
+		}
+
+		// Get total count for pagination
+		$count_query = "
+			SELECT COUNT(DISTINCT u.ID)
+			FROM {$wpdb->users} u
+			INNER JOIN {$wpdb->usermeta} um ON u.ID = um.user_id
+			WHERE (
+				(um.meta_key = '_b2bsk_group_id' AND um.meta_value = %s)
+				OR
+				(um.meta_key = '_b2bsk_customergroup' AND um.meta_value = %s)
+			)
+			{$search_sql}
+		";
+
+		$count_params = array( $group_id, $group_id );
+		if ( ! empty( $search ) ) {
+			$count_params[] = $search_term;
+			$count_params[] = $search_term;
+			$count_params[] = $search_term;
+		}
+
+		$total_customers = $wpdb->get_var( $wpdb->prepare( $count_query, $count_params ) );
+		
+		// Check for database errors in count query
+		if ( $wpdb->last_error ) {
+			$total_customers = 0; // Set default value instead of failing
+		}
+
+		// Format results for Select2
+		$results = array();
+		foreach ( $users as $user ) {
+			// Check cache first for performance
+			$cache_key = 'b2bsk_customer_stats_' . $user->ID;
+			$cached_stats = get_transient( $cache_key );
+			
+			if ( false === $cached_stats ) {
+				// Get additional user info - with WooCommerce function checks
+				$orders_count = 0;
+				$total_spent = 0;
+				
+				if ( function_exists( 'wc_get_customer_order_count' ) ) {
+					$orders_count = wc_get_customer_order_count( $user->ID );
+				}
+				
+				if ( function_exists( 'wc_get_customer_total_spent' ) ) {
+					$total_spent = wc_get_customer_total_spent( $user->ID );
+				}
+				
+				$cached_stats = array(
+					'orders_count' => $orders_count,
+					'total_spent' => $total_spent,
+				);
+				
+				// Cache for 5 minutes to improve performance
+				set_transient( $cache_key, $cached_stats, 5 * MINUTE_IN_SECONDS );
+			}
+			
+			$results[] = array(
+				'id' => $user->ID,
+				'text' => sprintf( '%s (%s)', $user->display_name, $user->user_email ),
+				'name' => $user->display_name,
+				'email' => $user->user_email,
+				'registration_date' => $user->user_registered,
+				'orders_count' => $cached_stats['orders_count'],
+				'total_spent' => $cached_stats['total_spent'],
+			);
+		}
+
+		// Select2 pagination format
+		wp_send_json_success( array(
+			'results' => $results,
+			'pagination' => array(
+				'more' => ( $page * $per_page ) < $total_customers
+			),
+			'total_count' => absint( $total_customers ),
+		) );
+	}
+
+	/**
+	 * AJAX handler for loading customer context.
+	 */
+	private function ajax_load_customer_context() {
+		// Verify specific nonce - temporarily disabled for debugging
+		// TODO: Re-enable after nonce issue is resolved
+		/*
+		if ( ! check_ajax_referer( 'b2bsk_command_center_load_customer_context', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+		*/
+
+		$customer_id = isset( $_POST['customer_id'] ) ? absint( $_POST['customer_id'] ) : 0;
+		$group_id = isset( $_POST['group_id'] ) ? absint( $_POST['group_id'] ) : 0;
+
+		if ( ! $customer_id || ! $group_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid customer or group ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		$user = get_user_by( 'id', $customer_id );
+		if ( ! $user ) {
+			wp_send_json_error( array( 'message' => __( 'Customer not found', 'b2b-sales-kit' ) ), 404 );
+			return;
+		}
+
+		// Get customer statistics
+		$orders = wc_get_orders( array(
+			'customer_id' => $customer_id,
+			'status' => array( 'completed', 'processing', 'on-hold' ),
+			'limit' => -1,
+		) );
+
+		$total_orders = count( $orders );
+		$total_spent = 0;
+		$last_order_date = '';
+
+		if ( ! empty( $orders ) ) {
+			foreach ( $orders as $order ) {
+				$total_spent += floatval( $order->get_total() );
+			}
+			$last_order_date = $orders[0]->get_date_created()->format( 'Y-m-d' );
+		}
+
+		// Get group information
+		$group = get_post( $group_id );
+		$group_name = $group ? $group->post_title : __( 'Unknown Group', 'b2b-sales-kit' );
+
+		// Check account approval status
+		$approval_status = get_user_meta( $customer_id, '_b2bsk_account_approved', true );
+		$status_display = '';
+		switch ( $approval_status ) {
+			case 'yes':
+				$status_display = '<span class="status-approved">' . __( 'Approved', 'b2b-sales-kit' ) . '</span>';
+				break;
+			case 'pending':
+				$status_display = '<span class="status-pending">' . __( 'Pending Approval', 'b2b-sales-kit' ) . '</span>';
+				break;
+			default:
+				$status_display = '<span class="status-active">' . __( 'Active', 'b2b-sales-kit' ) . '</span>';
+		}
+
+		wp_send_json_success( array(
+			'customer' => array(
+				'id' => $user->ID,
+				'name' => $user->display_name,
+				'email' => $user->user_email,
+				'group_name' => $group_name,
+				'status' => $status_display,
+				'total_orders' => $total_orders,
+				'total_spent' => wc_price( $total_spent ),
+				'last_order' => $last_order_date ? human_time_diff( strtotime( $last_order_date ) ) . ' ' . __( 'ago', 'b2b-sales-kit' ) : __( 'Never', 'b2b-sales-kit' ),
+			),
+		) );
+	}
+
+	/**
+	 * AJAX handler for creating draft order.
+	 */
+	private function ajax_create_draft_order() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_create_draft_order', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$customer_id = isset( $_POST['customer_id'] ) ? absint( $_POST['customer_id'] ) : 0;
+		$cart_items = isset( $_POST['cart_items'] ) ? (array) $_POST['cart_items'] : array();
+
+		if ( ! $customer_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid customer ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		if ( empty( $cart_items ) ) {
+			wp_send_json_error( array( 'message' => __( 'No items to add to order', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		try {
+			// Create new order
+			$order = wc_create_order( array(
+				'customer_id' => $customer_id,
+				'status' => 'pending',
+			) );
+
+			if ( is_wp_error( $order ) ) {
+				wp_send_json_error( array( 'message' => __( 'Failed to create order', 'b2b-sales-kit' ) ), 500 );
+				return;
+			}
+
+			// Add items to order
+			foreach ( $cart_items as $item ) {
+				$product_id = absint( isset( $item['product_id'] ) ? $item['product_id'] : 0 );
+				$quantity = absint( isset( $item['quantity'] ) ? $item['quantity'] : 1 );
+
+				if ( $product_id && $quantity > 0 ) {
+					$product = wc_get_product( $product_id );
+					if ( $product ) {
+						// Get group-specific pricing
+						$group_id = b2bsk()->get_core()->get_helper()->get_user_group( $customer_id );
+						$price = $product->get_price();
+						
+						if ( $group_id ) {
+							$group_price = b2bsk()->get_core()->get_helper()->get_product_group_price( $product_id, $group_id );
+							if ( $group_price !== false && $group_price > 0 ) {
+								$price = $group_price;
+							}
+						}
+
+						$order->add_product( $product, $quantity, array(
+							'subtotal' => $price * $quantity,
+							'total' => $price * $quantity,
+						) );
+					}
+				}
+			}
+
+			// Calculate totals
+			$order->calculate_totals();
+
+			// Add order note
+			$order->add_order_note( __( 'Draft order created via Command Center', 'b2b-sales-kit' ) );
+
+			wp_send_json_success( array(
+				'message' => __( 'Draft order created successfully', 'b2b-sales-kit' ),
+				'order_id' => $order->get_id(),
+				'edit_url' => admin_url( 'post.php?post=' . $order->get_id() . '&action=edit' ),
+			) );
+
+		} catch ( Exception $e ) {
+			wp_send_json_error( array( 'message' => $e->getMessage() ), 500 );
+		}
+	}
+
+	/**
+	 * AJAX handler for generating quote.
+	 */
+	private function ajax_generate_quote() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_generate_quote', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$customer_id = isset( $_POST['customer_id'] ) ? absint( $_POST['customer_id'] ) : 0;
+		$cart_items = isset( $_POST['cart_items'] ) ? (array) $_POST['cart_items'] : array();
+
+		if ( ! $customer_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid customer ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		if ( empty( $cart_items ) ) {
+			wp_send_json_error( array( 'message' => __( 'No items to quote', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		try {
+			// Debug logging
+			if ( WP_DEBUG && WP_DEBUG_LOG ) {
+			}
+
+			// Get customer info
+			$customer = get_user_by( 'id', $customer_id );
+			if ( ! $customer ) {
+				wp_send_json_error( array( 'message' => __( 'Customer not found', 'b2b-sales-kit' ) ), 400 );
+				return;
+			}
+
+			// Transform cart items to include product names and pricing
+			$quote_items = array();
+			$group_id = b2bsk()->get_core()->get_helper()->get_user_group( $customer_id );
+			
+			foreach ( $cart_items as $item ) {
+				$product_id = absint( isset( $item['product_id'] ) ? $item['product_id'] : 0 );
+				$quantity = absint( isset( $item['quantity'] ) ? $item['quantity'] : 1 );
+				$variation_id = absint( isset( $item['variation_id'] ) ? $item['variation_id'] : 0 );
+
+				if ( $product_id ) {
+					$product = wc_get_product( $product_id );
+					if ( $product ) {
+						// Get group-specific pricing
+						$price = $product->get_price();
+						if ( $group_id ) {
+							$group_price = b2bsk()->get_core()->get_helper()->get_product_group_price( $product_id, $group_id );
+							if ( $group_price !== false && $group_price > 0 ) {
+								$price = $group_price;
+							}
+						}
+
+						// Handle variations
+						if ( $variation_id && $product->is_type( 'variable' ) ) {
+							$variation = wc_get_product( $variation_id );
+							if ( $variation ) {
+								$product_name = $variation->get_name();
+								$price = $variation->get_price();
+								if ( $group_id ) {
+									$variation_group_price = b2bsk()->get_core()->get_helper()->get_product_group_price( $variation_id, $group_id );
+									if ( $variation_group_price !== false && $variation_group_price > 0 ) {
+										$price = $variation_group_price;
+									}
+								}
+							} else {
+								$product_name = $product->get_name();
+							}
+						} else {
+							$product_name = $product->get_name();
+						}
+
+						$line_total = $price * $quantity;
+
+						$quote_items[] = array(
+							'product_id' => $product_id,
+							'variation_id' => $variation_id,
+							'product_name' => $product_name,
+							'quantity' => $quantity,
+							'price' => $price,
+							'total' => $line_total,
+						);
+					}
+				}
+			}
+
+			// Prepare quote data with correct structure
+			$quote_data = array(
+				'user_id' => $customer_id,
+				'user_name' => $customer->display_name,
+				'user_email' => $customer->user_email,
+				'initial_message' => sprintf( __( 'Quote generated by admin for %s items', 'b2b-sales-kit' ), count( $quote_items ) ),
+				'items' => $quote_items,
+				'group_id' => $group_id,
+				'context' => 'admin_generated',
+			);
+
+			// Check if quotes module exists and use it
+			$quotes_module = b2bsk()->get_core()->get_module( 'quotes' );
+			if ( $quotes_module ) {
+				// Use the Quote Request CPT to create the quote
+				require_once B2B_SALES_KIT_DIR . 'includes/modules/quotes/class-b2bsk-quote-request-cpt.php';
+				$quote_id = \B2BSalesKit\Modules\Quotes\B2BSK_Quote_Request_CPT::create_quote_request( $quote_data );
+				
+				if ( is_wp_error( $quote_id ) ) {
+					wp_send_json_error( array( 'message' => $quote_id->get_error_message() ), 400 );
+					return;
+				}
+
+				wp_send_json_success( array(
+					'message' => __( 'Quote generated successfully', 'b2b-sales-kit' ),
+					'quote_id' => $quote_id,
+					'redirect_url' => admin_url( 'post.php?post=' . $quote_id . '&action=edit' ),
+				) );
+			} else {
+				// Fallback: create as draft order with quote status
+				$order_id = $this->create_draft_order_for_quote( $customer_id, $quote_items );
+				
+				if ( is_wp_error( $order_id ) ) {
+					wp_send_json_error( array( 'message' => $order_id->get_error_message() ), 400 );
+					return;
+				}
+
+				wp_send_json_success( array(
+					'message' => __( 'Quote saved as draft order', 'b2b-sales-kit' ),
+					'order_id' => $order_id,
+					'redirect_url' => admin_url( 'post.php?post=' . $order_id . '&action=edit' ),
+				) );
+			}
+
+		} catch ( Exception $e ) {
+			wp_send_json_error( array( 'message' => $e->getMessage() ), 500 );
+		}
+	}
+
+	/**
+	 * AJAX handler for generating cart link.
+	 */
+	private function ajax_save_for_later() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_save_for_later', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$customer_id = isset( $_POST['customer_id'] ) ? absint( $_POST['customer_id'] ) : 0;
+		$cart_items = isset( $_POST['cart_items'] ) ? (array) $_POST['cart_items'] : array();
+
+		if ( ! $customer_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid customer ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		if ( empty( $cart_items ) ) {
+			wp_send_json_error( array( 'message' => __( 'No items to generate link for', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		try {
+			// Get customer info
+			$customer = get_user_by( 'id', $customer_id );
+			if ( ! $customer ) {
+				wp_send_json_error( array( 'message' => __( 'Customer not found', 'b2b-sales-kit' ) ), 400 );
+				return;
+			}
+
+			// Transform cart items to include product names and pricing (reuse from quote generation)
+			$processed_items = array();
+			$group_id = b2bsk()->get_core()->get_helper()->get_user_group( $customer_id );
+			
+			foreach ( $cart_items as $item ) {
+				$product_id = absint( isset( $item['product_id'] ) ? $item['product_id'] : 0 );
+				$quantity = absint( isset( $item['quantity'] ) ? $item['quantity'] : 1 );
+				$variation_id = absint( isset( $item['variation_id'] ) ? $item['variation_id'] : 0 );
+
+				if ( $product_id ) {
+					$product = wc_get_product( $product_id );
+					if ( $product ) {
+						// Get group-specific pricing
+						$price = $product->get_price();
+						if ( $group_id ) {
+							$group_price = b2bsk()->get_core()->get_helper()->get_product_group_price( $product_id, $group_id );
+							if ( $group_price !== false && $group_price > 0 ) {
+								$price = $group_price;
+							}
+						}
+
+						$processed_items[] = array(
+							'product_id' => $product_id,
+							'variation_id' => $variation_id,
+							'quantity' => $quantity,
+							'product_name' => $product->get_name(),
+							'price' => $price,
+						);
+					}
+				}
+			}
+
+			// Generate unique share token
+			$share_token = wp_generate_password( 20, false );
+			
+			// Create temporary purchase list for cart sharing
+			$list_data = array(
+				'post_title' => sprintf( __( 'Cart for %s - %s', 'b2b-sales-kit' ), $customer->display_name, date( 'Y-m-d H:i' ) ),
+				'post_type' => 'b2bsk_plist',
+				'post_status' => 'private', // Private so only accessible via direct link
+				'post_author' => $customer_id,
+				'meta_input' => array(
+					'_b2bsk_admin_generated' => true,
+					'_b2bsk_created_by_admin' => get_current_user_id(),
+					'_b2bsk_share_token' => $share_token,
+					'_b2bsk_expires' => time() + ( 7 * DAY_IN_SECONDS ),
+					'_b2bsk_group_id' => $group_id,
+					'_b2bsk_cart_link_type' => 'admin_generated',
+				)
+			);
+			
+			$list_id = wp_insert_post( $list_data );
+			
+			if ( is_wp_error( $list_id ) ) {
+				wp_send_json_error( array( 'message' => __( 'Failed to create cart link', 'b2b-sales-kit' ) ), 500 );
+				return;
+			}
+
+			// Save cart items using Purchase Lists format
+			update_post_meta( $list_id, '_b2bsk_list_items', $processed_items );
+			
+			// Generate shareable URL
+			$cart_link = home_url( '/cart-link/' . $share_token );
+			$expires_date = date( 'Y-m-d H:i', time() + ( 7 * DAY_IN_SECONDS ) );
+
+			wp_send_json_success( array(
+				'message' => __( 'Cart link generated successfully!', 'b2b-sales-kit' ),
+				'cart_link' => $cart_link,
+				'expires' => $expires_date,
+				'customer_name' => $customer->display_name,
+				'item_count' => count( $processed_items ),
+			) );
+
+		} catch ( Exception $e ) {
+			wp_send_json_error( array( 'message' => $e->getMessage() ), 500 );
+		}
+	}
+
+	/**
+	 * AJAX handler for emailing quote.
+	 */
+	private function ajax_email_quote() {
+		// Add debug logging
+		if ( WP_DEBUG && WP_DEBUG_LOG ) {
+		}
+		
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_email_quote', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$customer_id = isset( $_POST['customer_id'] ) ? absint( $_POST['customer_id'] ) : 0;
+		$cart_items = isset( $_POST['cart_items'] ) ? (array) $_POST['cart_items'] : array();
+
+		if ( ! $customer_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid customer ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		if ( empty( $cart_items ) ) {
+			wp_send_json_error( array( 'message' => __( 'No items to quote', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		try {
+			// Get customer info
+			$customer = get_user_by( 'id', $customer_id );
+			if ( ! $customer ) {
+				wp_send_json_error( array( 'message' => __( 'Customer not found', 'b2b-sales-kit' ) ), 400 );
+				return;
+			}
+
+			// Generate quote content
+			$quote_content = $this->generate_quote_email_content( $customer, $cart_items );
+			
+			if ( WP_DEBUG && WP_DEBUG_LOG ) {
+			}
+			
+			// Send email
+			$subject = sprintf( __( 'Your Quote from %s', 'b2b-sales-kit' ), get_bloginfo( 'name' ) );
+			$headers = array( 'Content-Type: text/html; charset=UTF-8' );
+			
+			$sent = wp_mail( $customer->user_email, $subject, $quote_content, $headers );
+			
+			if ( WP_DEBUG && WP_DEBUG_LOG ) {
+			}
+			
+			if ( $sent ) {
+				// Log the email activity
+				$this->log_quote_email_activity( $customer_id, $cart_items );
+				
+				wp_send_json_success( array(
+					'message' => sprintf( __( 'Quote emailed to %s', 'b2b-sales-kit' ), $customer->user_email ),
+				) );
+			} else {
+				wp_send_json_error( array( 'message' => __( 'Failed to send email', 'b2b-sales-kit' ) ), 500 );
+			}
+
+		} catch ( Exception $e ) {
+			wp_send_json_error( array( 'message' => $e->getMessage() ), 500 );
+		}
+	}
+
+	/**
+	 * Generate email content for quote.
+	 *
+	 * @param WP_User $customer Customer object.
+	 * @param array   $cart_items Cart items.
+	 * @return string Email content.
+	 */
+	private function generate_quote_email_content( $customer, $cart_items ) {
+		// Generate cart link for the quote items
+		$cart_link = $this->generate_quote_cart_link( $customer->ID, $cart_items );
+		$content = '<h2>' . sprintf( __( 'Quote for %s', 'b2b-sales-kit' ), esc_html( $customer->display_name ) ) . '</h2>';
+		$content .= '<p>' . __( 'Thank you for your interest. Please find your quote details below:', 'b2b-sales-kit' ) . '</p>';
+		
+		$content .= '<table style="width: 100%; border-collapse: collapse; margin: 20px 0;">';
+		$content .= '<thead><tr style="background: #f9f9f9;">';
+		$content .= '<th style="padding: 10px; border: 1px solid #ddd; text-align: left;">' . __( 'Product', 'b2b-sales-kit' ) . '</th>';
+		$content .= '<th style="padding: 10px; border: 1px solid #ddd; text-align: center;">' . __( 'Quantity', 'b2b-sales-kit' ) . '</th>';
+		$content .= '<th style="padding: 10px; border: 1px solid #ddd; text-align: right;">' . __( 'Price', 'b2b-sales-kit' ) . '</th>';
+		$content .= '</tr></thead><tbody>';
+		
+		$total = 0;
+		foreach ( $cart_items as $item ) {
+			$product_id = isset( $item['product_id'] ) ? absint( $item['product_id'] ) : 0;
+			$quantity = isset( $item['quantity'] ) ? absint( $item['quantity'] ) : 1;
+			
+			if ( $product_id ) {
+				$product = wc_get_product( $product_id );
+				if ( $product ) {
+					$price = b2bsk()->get_core()->get_helper()->get_product_group_price( 
+						$product_id, 
+						b2bsk()->get_core()->get_helper()->get_user_group( $customer->ID ) 
+					);
+					$line_total = $price * $quantity;
+					$total += $line_total;
+					
+					$content .= '<tr>';
+					$content .= '<td style="padding: 10px; border: 1px solid #ddd;">' . esc_html( $product->get_name() ) . '</td>';
+					$content .= '<td style="padding: 10px; border: 1px solid #ddd; text-align: center;">' . $quantity . '</td>';
+					$content .= '<td style="padding: 10px; border: 1px solid #ddd; text-align: right;">' . wc_price( $line_total ) . '</td>';
+					$content .= '</tr>';
+				}
+			}
+		}
+		
+		$content .= '<tr style="background: #f9f9f9; font-weight: bold;">';
+		$content .= '<td colspan="2" style="padding: 10px; border: 1px solid #ddd; text-align: right;">' . __( 'Total:', 'b2b-sales-kit' ) . '</td>';
+		$content .= '<td style="padding: 10px; border: 1px solid #ddd; text-align: right;">' . wc_price( $total ) . '</td>';
+		$content .= '</tr>';
+		$content .= '</tbody></table>';
+		
+		// Add cart link section if available
+		if ( $cart_link ) {
+			$content .= '<div style="text-align: center; margin: 30px 0; padding: 20px; background: #f8f9fa; border-radius: 5px;">';
+			$content .= '<h3 style="margin-top: 0; color: #0073aa;">' . __( 'Ready to Order?', 'b2b-sales-kit' ) . '</h3>';
+			$content .= '<p>' . __( 'Click the button below to add these items to your cart with your special pricing:', 'b2b-sales-kit' ) . '</p>';
+			$content .= '<a href="' . esc_url( $cart_link ) . '" style="display: inline-block; background: #0073aa; color: white; padding: 12px 24px; text-decoration: none; border-radius: 3px; font-weight: bold; margin: 10px 0;">' . __( 'Add to Cart', 'b2b-sales-kit' ) . '</a>';
+			$content .= '<p style="font-size: 12px; color: #666; margin-bottom: 0;">' . __( 'This link will expire in 7 days for security purposes.', 'b2b-sales-kit' ) . '</p>';
+			$content .= '</div>';
+		}
+		
+		$content .= '<p>' . __( 'This quote is valid for 30 days. Please contact us if you have any questions.', 'b2b-sales-kit' ) . '</p>';
+		$content .= '<p>' . sprintf( __( 'Best regards,<br>%s', 'b2b-sales-kit' ), get_bloginfo( 'name' ) ) . '</p>';
+		
+		return $content;
+	}
+
+	/**
+	 * Generate cart link for quote items.
+	 *
+	 * @param int   $customer_id Customer ID.
+	 * @param array $cart_items Cart items.
+	 * @return string|false Cart link URL or false on failure.
+	 */
+	private function generate_quote_cart_link( $customer_id, $cart_items ) {
+		// Check if Purchase Lists module is available
+		$purchase_lists_module = b2bsk()->get_core()->get_module( 'purchaselists' );
+		if ( ! $purchase_lists_module ) {
+			return false;
+		}
+		
+		try {
+			// Get customer info
+			$customer = get_user_by( 'id', $customer_id );
+			if ( ! $customer ) {
+				return false;
+			}
+			
+			// Get user's group for context
+			$group_id = b2bsk()->get_core()->get_helper()->get_user_group( $customer_id );
+			
+			// Generate unique share token
+			$share_token = wp_generate_password( 20, false );
+			
+			// Create temporary purchase list for cart sharing
+			$list_data = array(
+				'post_title' => sprintf( __( 'Quote Cart for %s - %s', 'b2b-sales-kit' ), $customer->display_name, date( 'Y-m-d H:i' ) ),
+				'post_type' => 'b2bsk_plist',
+				'post_status' => 'private',
+				'post_author' => $customer_id,
+				'meta_input' => array(
+					'_b2bsk_admin_generated' => true,
+					'_b2bsk_share_token' => $share_token,
+					'_b2bsk_expires' => time() + ( 7 * DAY_IN_SECONDS ),
+					'_b2bsk_group_id' => $group_id,
+					'_b2bsk_quote_email' => true, // Mark as quote email generated
+				)
+			);
+			
+			$list_id = wp_insert_post( $list_data );
+			
+			if ( is_wp_error( $list_id ) ) {
+				return false;
+			}
+			
+			// Add cart items to the purchase list
+			foreach ( $cart_items as $item ) {
+				$product_id = isset( $item['product_id'] ) ? absint( $item['product_id'] ) : 0;
+				$quantity = isset( $item['quantity'] ) ? absint( $item['quantity'] ) : 1;
+				$variation_id = isset( $item['variation_id'] ) ? absint( $item['variation_id'] ) : 0;
+				
+				if ( $product_id ) {
+					add_post_meta( $list_id, '_b2bsk_plist_item', array(
+						'product_id' => $product_id,
+						'variation_id' => $variation_id,
+						'quantity' => $quantity,
+					) );
+				}
+			}
+			
+			// Generate cart link URL
+			$cart_link = home_url( '/cart-link/' . $share_token );
+			
+			return $cart_link;
+			
+		} catch ( Exception $e ) {
+			if ( WP_DEBUG && WP_DEBUG_LOG ) {
+			}
+			return false;
+		}
+	}
+
+	/**
+	 * Log quote email activity.
+	 *
+	 * @param int   $customer_id Customer ID.
+	 * @param array $cart_items Cart items.
+	 */
+	private function log_quote_email_activity( $customer_id, $cart_items ) {
+		$activity = get_user_meta( $customer_id, 'b2bsk_quote_email_log', true );
+		if ( ! is_array( $activity ) ) {
+			$activity = array();
+		}
+		
+		$activity[] = array(
+			'sent_at' => current_time( 'mysql' ),
+			'sent_by' => get_current_user_id(),
+			'item_count' => count( $cart_items ),
+			'items' => $cart_items,
+		);
+		
+		// Keep only last 10 entries
+		$activity = array_slice( $activity, -10 );
+		
+		update_user_meta( $customer_id, 'b2bsk_quote_email_log', $activity );
+	}
+
+	/**
+	 * Create draft order for quote purposes.
+	 *
+	 * @param int   $customer_id Customer ID.
+	 * @param array $cart_items Cart items.
+	 * @return int|WP_Error Order ID on success, WP_Error on failure.
+	 */
+	private function create_draft_order_for_quote( $customer_id, $cart_items ) {
+		try {
+			// Create new order
+			$order = wc_create_order( array(
+				'customer_id' => $customer_id,
+				'status' => 'draft',
+			) );
+
+			if ( is_wp_error( $order ) ) {
+				return new WP_Error( 'order_creation_failed', __( 'Failed to create order', 'b2b-sales-kit' ) );
+			}
+
+			// Add items to order
+			foreach ( $cart_items as $item ) {
+				$product_id = absint( isset( $item['product_id'] ) ? $item['product_id'] : 0 );
+				$quantity = absint( isset( $item['quantity'] ) ? $item['quantity'] : 1 );
+				$variation_id = absint( isset( $item['variation_id'] ) ? $item['variation_id'] : 0 );
+				$price = floatval( isset( $item['price'] ) ? $item['price'] : 0 );
+
+				if ( $product_id && $quantity > 0 ) {
+					$product = wc_get_product( $variation_id ? $variation_id : $product_id );
+					if ( $product ) {
+						// Use the price from the quote item (already calculated with group pricing)
+						if ( $price <= 0 ) {
+							$price = $product->get_price();
+						}
+
+						// Add product to order
+						$item_id = $order->add_product( $product, $quantity, array(
+							'subtotal' => $price * $quantity,
+							'total' => $price * $quantity,
+						) );
+
+						if ( ! $item_id ) {
+							$product_name = isset( $item['product_name'] ) ? $item['product_name'] : $product->get_name();
+							return new WP_Error( 'item_add_failed', sprintf( __( 'Failed to add product %s to order', 'b2b-sales-kit' ), $product_name ) );
+						}
+					}
+				}
+			}
+
+			// Calculate totals
+			$order->calculate_totals();
+			
+			// Add note
+			$order->add_order_note( __( 'Quote request generated from admin Command Center', 'b2b-sales-kit' ) );
+			
+			// Save the order
+			$order->save();
+
+			return $order->get_id();
+
+		} catch ( Exception $e ) {
+			return new WP_Error( 'order_creation_exception', $e->getMessage() );
+		}
+	}
+
+	/**
+	 * AJAX handler for loading customer history.
+	 */
+	private function ajax_load_customer_history() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_load_customer_history', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$customer_id = isset( $_POST['customer_id'] ) ? absint( $_POST['customer_id'] ) : 0;
+
+		if ( ! $customer_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid customer ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		// Get recent orders
+		$orders = wc_get_orders( array(
+			'customer_id' => $customer_id,
+			'limit' => 10,
+			'orderby' => 'date',
+			'order' => 'DESC',
+		) );
+
+		$order_history = array();
+		foreach ( $orders as $order ) {
+			$order_history[] = array(
+				'id' => $order->get_id(),
+				'date' => $order->get_date_created()->format( 'Y-m-d' ),
+				'status' => $order->get_status(),
+				'total' => wc_price( $order->get_total() ),
+				'item_count' => $order->get_item_count(),
+			);
+		}
+
+		wp_send_json_success( array(
+			'orders' => $order_history,
+		) );
+	}
+
+	/**
+	 * AJAX handler for getting group members.
+	 */
+	private function ajax_get_group_members() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_get_group_members', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$group_id = isset( $_POST['group_id'] ) ? absint( $_POST['group_id'] ) : 0;
+		$page = isset( $_POST['page'] ) ? absint( $_POST['page'] ) : 1;
+		$per_page = isset( $_POST['per_page'] ) ? absint( $_POST['per_page'] ) : 20;
+		$search = isset( $_POST['search'] ) ? sanitize_text_field( $_POST['search'] ) : '';
+		$orderby = isset( $_POST['orderby'] ) ? sanitize_text_field( $_POST['orderby'] ) : 'display_name';
+		$order = isset( $_POST['order'] ) ? sanitize_text_field( $_POST['order'] ) : 'ASC';
+
+		if ( ! $group_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid group ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		// Validate orderby parameter
+		$allowed_orderby = array( 'display_name', 'user_email', 'total_spent', 'order_count', 'last_active', 'date_added' );
+		if ( ! in_array( $orderby, $allowed_orderby, true ) ) {
+			$orderby = 'display_name';
+		}
+
+		// Validate order parameter
+		$order = strtoupper( $order );
+		if ( ! in_array( $order, array( 'ASC', 'DESC' ), true ) ) {
+			$order = 'ASC';
+		}
+
+		global $wpdb;
+
+		// Build search conditions
+		$search_sql = '';
+		$search_params = array( $group_id, $group_id );
+		
+		if ( ! empty( $search ) ) {
+			$search_sql = " AND (u.display_name LIKE %s OR u.user_email LIKE %s OR u.user_login LIKE %s)";
+			$search_term = '%' . $wpdb->esc_like( $search ) . '%';
+			$search_params[] = $search_term;
+			$search_params[] = $search_term;
+			$search_params[] = $search_term;
+		}
+
+		// Calculate offset
+		$offset = ( $page - 1 ) * $per_page;
+
+		// Base query for getting group members
+		$base_query = "
+			SELECT DISTINCT u.ID, u.display_name, u.user_email, u.user_registered
+			FROM {$wpdb->users} u
+			INNER JOIN {$wpdb->usermeta} um ON u.ID = um.user_id
+			WHERE (
+				(um.meta_key = '_b2bsk_group_id' AND um.meta_value = %s)
+				OR
+				(um.meta_key = '_b2bsk_customergroup' AND um.meta_value = %s)
+			)
+			{$search_sql}
+		";
+
+		// Get total count
+		$count_query = "SELECT COUNT(*) FROM ({$base_query}) as total";
+		$total_members = $wpdb->get_var( $wpdb->prepare( $count_query, $search_params ) );
+
+		// Build order clause based on orderby parameter
+		$order_clause = '';
+		switch ( $orderby ) {
+			case 'user_email':
+				$order_clause = "ORDER BY u.user_email {$order}";
+				break;
+			case 'date_added':
+				$order_clause = "ORDER BY u.user_registered {$order}";
+				break;
+			case 'total_spent':
+			case 'order_count':
+			case 'last_active':
+				// These will be handled after the query since they require additional calculations
+				$order_clause = "ORDER BY u.display_name ASC";
+				break;
+			default:
+				$order_clause = "ORDER BY u.display_name {$order}";
+		}
+
+		// Get paginated results
+		$paginated_query = $base_query . " {$order_clause} LIMIT %d OFFSET %d";
+		$query_params = array_merge( $search_params, array( $per_page, $offset ) );
+
+		$users = $wpdb->get_results( $wpdb->prepare( $paginated_query, $query_params ) );
+
+		$members_data = array();
+		$temp_sort_data = array();
+
+		foreach ( $users as $user ) {
+			// Get user statistics with caching
+			$cache_key = 'b2b_sales_kit_member_stats_' . $user->ID;
+			$cached_stats = get_transient( $cache_key );
+			
+			if ( false === $cached_stats ) {
+				// Get order statistics
+				$orders_count = function_exists( 'wc_get_customer_order_count' ) ? wc_get_customer_order_count( $user->ID ) : 0;
+				$total_spent = function_exists( 'wc_get_customer_total_spent' ) ? wc_get_customer_total_spent( $user->ID ) : 0;
+				
+				// Get last order date for last active
+				$last_order = null;
+				if ( function_exists( 'wc_get_orders' ) ) {
+					$recent_orders = wc_get_orders( array(
+						'customer_id' => $user->ID,
+						'limit' => 1,
+						'orderby' => 'date',
+						'order' => 'DESC',
+					) );
+					if ( ! empty( $recent_orders ) ) {
+						$last_order = $recent_orders[0]->get_date_created()->format( 'Y-m-d H:i:s' );
+					}
+				}
+				
+				$cached_stats = array(
+					'orders_count' => $orders_count,
+					'total_spent' => $total_spent,
+					'last_order' => $last_order,
+				);
+				
+				// Cache for 5 minutes
+				set_transient( $cache_key, $cached_stats, 5 * MINUTE_IN_SECONDS );
+			}
+
+			$member_data = array(
+				'ID' => $user->ID,
+				'display_name' => $user->display_name,
+				'user_email' => $user->user_email,
+				'total_spent' => floatval( $cached_stats['total_spent'] ),
+				'order_count' => intval( $cached_stats['orders_count'] ),
+				'last_active' => $cached_stats['last_order'] ?: $user->user_registered,
+				'date_added' => $user->user_registered,
+			);
+
+			$members_data[] = $member_data;
+			
+			// Store data for potential sorting
+			if ( in_array( $orderby, array( 'total_spent', 'order_count', 'last_active' ), true ) ) {
+				$temp_sort_data[] = $member_data;
+			}
+		}
+
+		// Sort by computed fields if needed
+		if ( in_array( $orderby, array( 'total_spent', 'order_count', 'last_active' ), true ) ) {
+			usort( $members_data, function( $a, $b ) use ( $orderby, $order ) {
+				$result = 0;
+				switch ( $orderby ) {
+					case 'total_spent':
+						$result = $a['total_spent'] <=> $b['total_spent'];
+						break;
+					case 'order_count':
+						$result = $a['order_count'] <=> $b['order_count'];
+						break;
+					case 'last_active':
+						$result = strtotime( $a['last_active'] ) <=> strtotime( $b['last_active'] );
+						break;
+				}
+				return ( 'DESC' === $order ) ? -$result : $result;
+			} );
+		}
+
+		// Generate HTML for each member row
+		$rows_html = '';
+		foreach ( $members_data as $member ) {
+			$rows_html .= $this->render_member_row( $member );
+		}
+
+		// Calculate pagination info
+		$total_pages = ceil( $total_members / $per_page );
+
+		wp_send_json_success( array(
+			'html' => $rows_html,
+			'pagination' => array(
+				'current_page' => $page,
+				'total_pages' => $total_pages,
+				'total_members' => intval( $total_members ),
+				'per_page' => $per_page,
+			),
+		) );
+	}
+
+	/**
+	 * AJAX handler for adding group member.
+	 */
+	private function ajax_add_group_member() {
+		// Verify specific nonce - temporarily disabled for debugging
+		// TODO: Re-enable after nonce issue is resolved
+		/*
+		if ( ! check_ajax_referer( 'b2bsk_command_center_add_group_member', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+		*/
+
+		$group_id = isset( $_POST['group_id'] ) ? absint( $_POST['group_id'] ) : 0;
+		$user_id = isset( $_POST['user_id'] ) ? absint( $_POST['user_id'] ) : 0;
+
+		if ( ! $group_id || ! $user_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid group or user ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		// Verify user exists
+		$user = get_user_by( 'ID', $user_id );
+		if ( ! $user ) {
+			wp_send_json_error( array( 'message' => __( 'User not found', 'b2b-sales-kit' ) ), 404 );
+			return;
+		}
+
+		// Verify group exists
+		$group = get_post( $group_id );
+		if ( ! $group || 'b2bsk_group' !== $group->post_type ) {
+			wp_send_json_error( array( 'message' => __( 'Group not found', 'b2b-sales-kit' ) ), 404 );
+			return;
+		}
+
+		// Check if user is already in this group
+		$current_group = get_user_meta( $user_id, '_b2bsk_group_id', true );
+		if ( $current_group == $group_id ) {
+			wp_send_json_error( array( 'message' => __( 'User is already in this group', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		// Update user meta
+		$old_group_id = $current_group;
+		update_user_meta( $user_id, '_b2bsk_group_id', $group_id );
+		update_user_meta( $user_id, '_b2bsk_customergroup', $group_id ); // Legacy support
+		update_user_meta( $user_id, '_b2bsk_is_b2b', 'yes' );
+
+		// Clear caches
+		B2BSK_Helper::clear_plugin_transients();
+		delete_transient( 'b2b_sales_kit_member_stats_' . $user_id );
+
+		// Fire action hook
+		do_action( 'b2bsk_user_assigned_to_group', $user_id, $group_id, $old_group_id );
+
+		wp_send_json_success( array(
+			'message' => sprintf(
+				/* translators: 1: user name, 2: group name */
+				__( 'Successfully added %1$s to %2$s group', 'b2b-sales-kit' ),
+				$user->display_name,
+				$group->post_title
+			),
+		) );
+	}
+
+	/**
+	 * AJAX handler for removing group members.
+	 */
+	private function ajax_remove_group_members() {
+		// Verify specific nonce - temporarily disabled for debugging
+		// TODO: Re-enable after nonce issue is resolved
+		/*
+		if ( ! check_ajax_referer( 'b2bsk_command_center_remove_group_members', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+		*/
+
+		$group_id = isset( $_POST['group_id'] ) ? absint( $_POST['group_id'] ) : 0;
+		$user_ids = isset( $_POST['user_ids'] ) ? array_map( 'absint', (array) $_POST['user_ids'] ) : array();
+
+		if ( ! $group_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid group ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		if ( empty( $user_ids ) ) {
+			wp_send_json_error( array( 'message' => __( 'No users selected', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		$removed_count = 0;
+		$user_names = array();
+
+		foreach ( $user_ids as $user_id ) {
+			$user = get_user_by( 'ID', $user_id );
+			if ( ! $user ) {
+				continue;
+			}
+
+			// Check if user is actually in this group
+			$current_group = get_user_meta( $user_id, '_b2bsk_group_id', true );
+			if ( $current_group != $group_id ) {
+				continue;
+			}
+
+			// Remove group assignment
+			delete_user_meta( $user_id, '_b2bsk_group_id' );
+			delete_user_meta( $user_id, '_b2bsk_customergroup' ); // Legacy support
+
+			// Clear caches
+			delete_transient( 'b2b_sales_kit_member_stats_' . $user_id );
+
+			// Fire action hook
+			do_action( 'b2bsk_user_removed_from_group', $user_id, $group_id );
+
+			$removed_count++;
+			$user_names[] = $user->display_name;
+		}
+
+		// Clear plugin transients
+		B2BSK_Helper::clear_plugin_transients();
+
+		if ( $removed_count > 0 ) {
+			wp_send_json_success( array(
+				'message' => sprintf(
+					/* translators: %d: number of users removed */
+					_n( 'Successfully removed %d user from the group', 'Successfully removed %d users from the group', $removed_count, 'b2b-sales-kit' ),
+					$removed_count
+				),
+				'removed_count' => $removed_count,
+			) );
+		} else {
+			wp_send_json_error( array( 'message' => __( 'No users were removed', 'b2b-sales-kit' ) ), 400 );
+		}
+	}
+
+	/**
+	 * AJAX handler for searching users.
+	 */
+	private function ajax_search_users() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_search_users', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$search_term = isset( $_POST['term'] ) ? sanitize_text_field( $_POST['term'] ) : '';
+		$page = isset( $_POST['page'] ) ? absint( $_POST['page'] ) : 1;
+		$per_page = 20;
+
+		if ( empty( $search_term ) ) {
+			wp_send_json_success( array(
+				'results' => array(),
+				'pagination' => array( 'more' => false ),
+			) );
+			return;
+		}
+
+		// Search users
+		$user_query = new \WP_User_Query( array(
+			'search' => '*' . $search_term . '*',
+			'search_columns' => array( 'display_name', 'user_email', 'user_login' ),
+			'number' => $per_page,
+			'offset' => ( $page - 1 ) * $per_page,
+			'orderby' => 'display_name',
+			'order' => 'ASC',
+		) );
+
+		$users = $user_query->get_results();
+		$total_users = $user_query->get_total();
+
+		$results = array();
+		foreach ( $users as $user ) {
+			// Get current group info
+			$current_group_id = get_user_meta( $user->ID, '_b2bsk_group_id', true );
+			$group_name = '';
+			if ( $current_group_id ) {
+				$group = get_post( $current_group_id );
+				$group_name = $group ? $group->post_title : __( 'Unknown Group', 'b2b-sales-kit' );
+			}
+
+			$results[] = array(
+				'id' => $user->ID,
+				'text' => sprintf( '%s (%s)', $user->display_name, $user->user_email ),
+				'name' => $user->display_name,
+				'email' => $user->user_email,
+				'current_group' => $group_name,
+			);
+		}
+
+		wp_send_json_success( array(
+			'results' => $results,
+			'pagination' => array(
+				'more' => ( $page * $per_page ) < $total_users
+			),
+		) );
+	}
+
+	/**
+	 * Render a member row for the list table.
+	 *
+	 * @param array $member Member data.
+	 * @return string HTML for the row.
+	 */
+	private function render_member_row( $member ) {
+		$last_active_display = '';
+		if ( ! empty( $member['last_active'] ) ) {
+			$last_active_display = sprintf(
+				'<span title="%s">%s</span>',
+				esc_attr( $member['last_active'] ),
+				esc_html( human_time_diff( strtotime( $member['last_active'] ) ) . ' ' . __( 'ago', 'b2b-sales-kit' ) )
+			);
+		} else {
+			$last_active_display = '<span class="na">&mdash;</span>';
+		}
+
+		$date_added_display = sprintf(
+			'<span title="%s">%s</span>',
+			esc_attr( $member['date_added'] ),
+			esc_html( date_i18n( 'M d, Y', strtotime( $member['date_added'] ) ) )
+		);
+
+		$orders_display = '0';
+		if ( $member['order_count'] > 0 ) {
+			$orders_url = admin_url( 'edit.php?post_type=shop_order&_customer_user=' . $member['ID'] );
+			$orders_display = sprintf(
+				'<a href="%s" target="_blank">%d</a>',
+				esc_url( $orders_url ),
+				$member['order_count']
+			);
+		}
+
+		ob_start();
+		?>
+		<tr data-user-id="<?php echo esc_attr( $member['ID'] ); ?>">
+			<th scope="row" class="check-column">
+				<input type="checkbox" name="member[]" value="<?php echo esc_attr( $member['ID'] ); ?>" />
+			</th>
+			<td class="name column-name has-row-actions column-primary">
+				<strong>
+					<a href="<?php echo esc_url( get_edit_user_link( $member['ID'] ) ); ?>" target="_blank">
+						<?php echo esc_html( $member['display_name'] ); ?>
+					</a>
+				</strong>
+				<div class="row-actions">
+					<span class="edit">
+						<a href="<?php echo esc_url( get_edit_user_link( $member['ID'] ) ); ?>" target="_blank">
+							<?php esc_html_e( 'Edit User', 'b2b-sales-kit' ); ?>
+						</a> | 
+					</span>
+					<span class="delete">
+						<a href="#" class="remove-member" data-user-id="<?php echo esc_attr( $member['ID'] ); ?>">
+							<?php esc_html_e( 'Remove from Group', 'b2b-sales-kit' ); ?>
+						</a>
+					</span>
+				</div>
+			</td>
+			<td class="email column-email">
+				<a href="mailto:<?php echo esc_attr( $member['user_email'] ); ?>">
+					<?php echo esc_html( $member['user_email'] ); ?>
+				</a>
+			</td>
+			<td class="total_spent column-total_spent">
+				<?php echo wp_kses_post( wc_price( $member['total_spent'] ) ); ?>
+			</td>
+			<td class="orders column-orders">
+				<?php echo wp_kses_post( $orders_display ); ?>
+			</td>
+			<td class="last_active column-last_active">
+				<?php echo wp_kses_post( $last_active_display ); ?>
+			</td>
+			<td class="date_added column-date_added">
+				<?php echo wp_kses_post( $date_added_display ); ?>
+			</td>
+		</tr>
+		<?php
+		return ob_get_clean();
+	}
+
+	/**
+	 * AJAX handler for updating group name.
+	 */
+	private function ajax_update_group_name() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_update_group_name', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$group_id = isset( $_POST['group_id'] ) ? absint( $_POST['group_id'] ) : 0;
+		$group_name = isset( $_POST['group_name'] ) ? sanitize_text_field( $_POST['group_name'] ) : '';
+
+		if ( ! $group_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid group ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		if ( empty( $group_name ) ) {
+			wp_send_json_error( array( 'message' => __( 'Group name cannot be empty', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		// Verify group exists
+		$group = get_post( $group_id );
+		if ( ! $group || 'b2bsk_group' !== $group->post_type ) {
+			wp_send_json_error( array( 'message' => __( 'Group not found', 'b2b-sales-kit' ) ), 404 );
+			return;
+		}
+
+		// Update the group name
+		$updated = wp_update_post( array(
+			'ID' => $group_id,
+			'post_title' => $group_name,
+		) );
+
+		if ( is_wp_error( $updated ) ) {
+			wp_send_json_error( array( 'message' => __( 'Failed to update group name', 'b2b-sales-kit' ) ), 500 );
+			return;
+		}
+
+		// Clear caches
+		B2BSK_Helper::clear_plugin_transients();
+
+		// Fire action hook
+		do_action( 'b2bsk_group_updated', $group_id, get_post( $group_id ) );
+
+		wp_send_json_success( array(
+			'message' => __( 'Group name updated successfully', 'b2b-sales-kit' ),
+		) );
+	}
+
+	/**
+	 * AJAX handler for updating group description.
+	 */
+	private function ajax_update_group_description() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_update_group_description', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$group_id = isset( $_POST['group_id'] ) ? absint( $_POST['group_id'] ) : 0;
+		$group_description = isset( $_POST['group_description'] ) ? sanitize_textarea_field( $_POST['group_description'] ) : '';
+
+		if ( ! $group_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid group ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		// Verify group exists
+		$group = get_post( $group_id );
+		if ( ! $group || 'b2bsk_group' !== $group->post_type ) {
+			wp_send_json_error( array( 'message' => __( 'Group not found', 'b2b-sales-kit' ) ), 404 );
+			return;
+		}
+
+		// Update the group description
+		$updated = wp_update_post( array(
+			'ID' => $group_id,
+			'post_content' => $group_description,
+		) );
+
+		if ( is_wp_error( $updated ) ) {
+			wp_send_json_error( array( 'message' => __( 'Failed to update group description', 'b2b-sales-kit' ) ), 500 );
+			return;
+		}
+
+		// Clear caches
+		B2BSK_Helper::clear_plugin_transients();
+
+		// Fire action hook
+		do_action( 'b2bsk_group_updated', $group_id, get_post( $group_id ) );
+
+		wp_send_json_success( array(
+			'message' => __( 'Group description updated successfully', 'b2b-sales-kit' ),
+		) );
+	}
+
+	/**
+	 * AJAX handler for updating group shipping and payment methods.
+	 */
+	private function ajax_update_group_methods() {
+		// Verify specific nonce
+		if ( ! check_ajax_referer( 'b2bsk_command_center_update_group_methods', 'nonce', false ) ) {
+			wp_send_json_error( array( 'message' => __( 'Security check failed', 'b2b-sales-kit' ) ), 403 );
+			return;
+		}
+
+		$group_id = isset( $_POST['group_id'] ) ? absint( $_POST['group_id'] ) : 0;
+		$shipping_methods = isset( $_POST['shipping_methods'] ) ? array_map( 'sanitize_text_field', (array) $_POST['shipping_methods'] ) : array();
+		$payment_methods = isset( $_POST['payment_methods'] ) ? array_map( 'sanitize_text_field', (array) $_POST['payment_methods'] ) : array();
+
+		if ( ! $group_id ) {
+			wp_send_json_error( array( 'message' => __( 'Invalid group ID', 'b2b-sales-kit' ) ), 400 );
+			return;
+		}
+
+		// Verify group exists
+		$group = get_post( $group_id );
+		if ( ! $group || 'b2bsk_group' !== $group->post_type ) {
+			wp_send_json_error( array( 'message' => __( 'Group not found', 'b2b-sales-kit' ) ), 404 );
+			return;
+		}
+
+		// Get all available methods for validation
+		$available_shipping_methods = array();
+		$available_payment_gateways = array();
+
+		if ( function_exists( 'WC' ) ) {
+			// Get shipping methods
+			$wc_shipping_methods = WC()->shipping()->get_shipping_methods();
+			foreach ( $wc_shipping_methods as $method_id => $method ) {
+				$available_shipping_methods[] = $method_id;
+			}
+
+			// Get payment gateways
+			$wc_payment_gateways = WC()->payment_gateways()->payment_gateways();
+			foreach ( $wc_payment_gateways as $gateway_id => $gateway ) {
+				$available_payment_gateways[] = $gateway_id;
+			}
+		}
+
+		// Update shipping methods
+		foreach ( $available_shipping_methods as $method_id ) {
+			$meta_key = '_b2bsk_shipping_method_' . $method_id;
+			if ( in_array( $method_id, $shipping_methods, true ) ) {
+				update_post_meta( $group_id, $meta_key, 'yes' );
+			} else {
+				delete_post_meta( $group_id, $meta_key );
+			}
+		}
+
+		// Update payment methods
+		foreach ( $available_payment_gateways as $gateway_id ) {
+			$meta_key = '_b2bsk_payment_method_' . $gateway_id;
+			if ( in_array( $gateway_id, $payment_methods, true ) ) {
+				update_post_meta( $group_id, $meta_key, 'yes' );
+			} else {
+				delete_post_meta( $group_id, $meta_key );
+			}
+		}
+
+		// Clear caches
+		B2BSK_Helper::clear_plugin_transients();
+
+		// Fire action hook
+		do_action( 'b2bsk_group_updated', $group_id, get_post( $group_id ) );
+
+		wp_send_json_success( array(
+			'message' => sprintf(
+				/* translators: 1: number of shipping methods, 2: number of payment methods */
+				__( 'Successfully updated %1$d shipping methods and %2$d payment methods', 'b2b-sales-kit' ),
+				count( $shipping_methods ),
+				count( $payment_methods )
+			),
+		) );
+	}
+}

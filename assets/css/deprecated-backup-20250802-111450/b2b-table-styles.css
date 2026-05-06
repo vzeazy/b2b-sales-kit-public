@@ -1,0 +1,427 @@
+/**
+ * B2B Sales Kit - Unified Table Styles
+ * 
+ * Consistent table styling across all B2B Portal tabs
+ * Based on Quick Order Pad's professional design patterns
+ * 
+ * @package B2B Sales Kit
+ * @version 1.0.0
+ */
+
+/* ===== TABLE FOUNDATION ===== */
+.b2bsk-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.b2bsk-table thead {
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.b2bsk-table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+    color: #374151;
+    white-space: nowrap;
+}
+
+.b2bsk-table tbody tr {
+    border-bottom: 1px solid #f3f4f6;
+    transition: background-color 0.15s ease;
+}
+
+.b2bsk-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.b2bsk-table tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+.b2bsk-table td {
+    padding: 16px;
+    font-size: 14px;
+    color: #1f2937;
+}
+
+/* ===== SPECIFIC COLUMN STYLES ===== */
+
+/* Product Name Column */
+.b2bsk-table .product-name {
+    font-weight: 500;
+    color: #0073aa;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.b2bsk-table .product-name:hover {
+    color: #005a87;
+    text-decoration: underline;
+}
+
+/* SKU Column */
+.b2bsk-table .sku-column {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    color: #6b7280;
+    text-align: center;
+}
+
+/* Price Columns */
+.b2bsk-table .price-column {
+    font-weight: 600;
+    color: #059669;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Quantity Columns */
+.b2bsk-table .quantity-column {
+    text-align: center;
+    width: 120px;
+}
+
+/* Status Column */
+.b2bsk-table .status-column {
+    text-align: center;
+}
+
+.b2bsk-table .order-status {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.b2bsk-table .order-status.status-completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.b2bsk-table .order-status.status-processing {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.b2bsk-table .order-status.status-on-hold {
+    background: #fff3cd;
+    color: #856404;
+}
+
+/* Actions Column */
+.b2bsk-table .actions-column {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* ===== FORM ELEMENTS IN TABLES ===== */
+
+/* Quantity Input */
+.b2bsk-table .quantity-input {
+    width: 80px;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    text-align: center;
+    transition: all 0.15s ease;
+    background: #fff;
+}
+
+.b2bsk-table .quantity-input:focus {
+    border-color: #0073aa;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 115, 170, 0.1);
+}
+
+.b2bsk-table .quantity-input:disabled {
+    background: #f3f4f6;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* Buttons in Tables */
+.b2bsk-table .button {
+    font-size: 13px;
+    padding: 6px 12px;
+    min-height: auto;
+    line-height: 1.4;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.b2bsk-table .button-small {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+.b2bsk-table .button-primary {
+    background: #0073aa;
+    border: 1px solid #0073aa;
+    color: #fff;
+}
+
+.b2bsk-table .button-primary:hover {
+    background: #005a87;
+    border-color: #005a87;
+}
+
+.b2bsk-table .button-secondary {
+    background: #fff;
+    border: 1px solid #d1d5db;
+    color: #374151;
+}
+
+.b2bsk-table .button-secondary:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+    color: #111827;
+}
+
+/* Button Group */
+.b2bsk-table .button-group {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+/* ===== SPECIAL TABLE VARIATIONS ===== */
+
+/* Compact Table */
+.b2bsk-table.table-compact th,
+.b2bsk-table.table-compact td {
+    padding: 8px 12px;
+}
+
+/* Striped Table */
+.b2bsk-table.table-striped tbody tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+.b2bsk-table.table-striped tbody tr:nth-child(even):hover {
+    background-color: #f3f4f6;
+}
+
+/* ===== RECENT ORDERS TABLE ===== */
+.recent-orders-table {
+    margin: 0;
+}
+
+.recent-orders-table th:first-child,
+.recent-orders-table td:first-child {
+    padding-left: 24px;
+}
+
+.recent-orders-table th:last-child,
+.recent-orders-table td:last-child {
+    padding-right: 24px;
+}
+
+.recent-orders-table .order-number {
+    font-weight: 600;
+    color: #0073aa;
+    text-decoration: none;
+}
+
+.recent-orders-table .order-number:hover {
+    color: #005a87;
+    text-decoration: underline;
+}
+
+.recent-orders-table .order-date {
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.recent-orders-table .order-total {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+/* ===== REORDER PAD TABLE ===== */
+.reorder-table .product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.reorder-table .product-meta {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.reorder-table .last-ordered {
+    font-size: 12px;
+    color: #6b7280;
+    font-style: italic;
+}
+
+/* ===== QUICK ORDER PAD TABLE ===== */
+.quickorder-table .product-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.quickorder-table .original-price {
+    font-size: 12px;
+    color: #9ca3af;
+    text-decoration: line-through;
+}
+
+.quickorder-table .sale-price {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+/* ===== EMPTY STATE ===== */
+.b2bsk-table-empty {
+    text-align: center;
+    padding: 48px 24px;
+    color: #6b7280;
+}
+
+.b2bsk-table-empty .dashicons {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #d1d5db;
+    margin-bottom: 16px;
+}
+
+.b2bsk-table-empty p {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+/* ===== LOADING STATE ===== */
+.b2bsk-table-loading {
+    position: relative;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.b2bsk-table-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+    border: 2px solid #f3f4f6;
+    border-top-color: #0073aa;
+    border-radius: 50%;
+    animation: b2bsk-table-spin 0.8s linear infinite;
+}
+
+@keyframes b2bsk-table-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .b2bsk-table {
+        font-size: 13px;
+    }
+    
+    .b2bsk-table th,
+    .b2bsk-table td {
+        padding: 8px 12px;
+    }
+    
+    /* Hide less important columns on mobile */
+    .b2bsk-table .sku-column,
+    .b2bsk-table .hide-mobile {
+        display: none;
+    }
+    
+    /* Stack buttons vertically */
+    .b2bsk-table .button-group {
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .b2bsk-table .button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* Reduce input width */
+    .b2bsk-table .quantity-input {
+        width: 60px;
+        padding: 6px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Convert to card layout on very small screens */
+    .b2bsk-table thead {
+        display: none;
+    }
+    
+    .b2bsk-table tbody tr {
+        display: block;
+        margin-bottom: 16px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 16px;
+    }
+    
+    .b2bsk-table tbody tr:hover {
+        background-color: #f9fafb;
+    }
+    
+    .b2bsk-table td {
+        display: block;
+        padding: 4px 0;
+        border: none;
+        text-align: left !important;
+    }
+    
+    .b2bsk-table td:before {
+        content: attr(data-label);
+        font-weight: 600;
+        margin-right: 8px;
+        color: #6b7280;
+    }
+    
+    .b2bsk-table .button-group {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #e5e7eb;
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    .b2bsk-table {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+    
+    .b2bsk-table .button,
+    .b2bsk-table .quantity-input {
+        display: none;
+    }
+    
+    .b2bsk-table .actions-column {
+        display: none;
+    }
+}

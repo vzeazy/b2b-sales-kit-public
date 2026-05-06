@@ -1,0 +1,1363 @@
+/**
+ * Group Management Admin CSS - Table-Based Interface
+ * 
+ * Professional B2B interface for field groups management using WordPress list table standards
+ * Follows WordPress admin design patterns with modern UI enhancements
+ * 
+ * Design Principles:
+ * - 8px grid system for consistent spacing
+ * - WCAG AA compliant color contrast
+ * - Modern table-based layouts with expandable rows
+ * - Enhanced interactive feedback and micro-interactions
+ */
+
+/* ===========================================================================
+   CONTAINER AND LAYOUT
+   =========================================================================== */
+
+.b2bsk-group-management-container {
+    margin-top: 0px;
+    padding-bottom: 64px;
+    min-height: 400px;
+}
+
+/* Page Actions Container */
+.b2bsk-page-actions {
+    margin: 15px 0;
+}
+
+/* Button styling handled by global admin.css */
+
+/* Fix WordPress admin footer overlap - apply to all our custom fields pages */
+.b2b-sales-kit_page_b2bsk-field-groups .wrap,
+.b2b-sales-kit_page_b2bsk-custom-fields .wrap,
+.b2b-sales-kit_page_b2bsk-all-fields .wrap,
+.toplevel_page_b2b-sales-kit .wrap {
+    padding-bottom: 80px !important;
+    min-height: calc(100vh - 160px);
+}
+
+/* Apply footer fix to our containers as well */
+.b2bsk-group-management-container,
+.b2bsk-group-management-embedded,
+.b2bsk-group-management-wrapper,
+.b2bsk-unified-admin-container {
+    padding-bottom: 60px !important;
+    margin-bottom: 40px !important;
+}
+
+/* Ensure the main content area has enough space */
+.b2bsk-groups-table-container {
+    margin-bottom: 60px;
+}
+
+/* Force footer positioning on our admin pages */
+body.b2b-sales-kit_page_b2bsk-custom-fields,
+body.b2b-sales-kit_page_b2bsk-field-groups,
+body.toplevel_page_b2b-sales-kit {
+    position: relative;
+    min-height: 100vh;
+}
+
+body.b2b-sales-kit_page_b2bsk-custom-fields #wpfooter,
+body.b2b-sales-kit_page_b2bsk-field-groups #wpfooter,
+body.toplevel_page_b2b-sales-kit #wpfooter {
+    position: relative !important;
+    bottom: 0 !important;
+    margin-top: 60px !important;
+    clear: both !important;
+}
+
+/* ===========================================================================
+   GROUP LIST TABLE STYLING FIXES
+   =========================================================================== */
+
+/* Field Group Header Rows - Enhanced but not excessive */
+.wp-list-table.b2bsk-groups-table tr.field-group-row,
+.wp-list-table.b2bsk-groups-table tr.ungrouped-row {
+    background-color: #f1f1f1;
+}
+
+.wp-list-table.b2bsk-groups-table tr.ungrouped-row {
+    border-left: 3px solid #999;
+}
+
+.wp-list-table.b2bsk-groups-table tr.field-group-row .column-title strong,
+.wp-list-table.b2bsk-groups-table tr.ungrouped-row .column-title strong {
+    font-weight: 600;
+    color: #23282d;
+}
+
+.wp-list-table.b2bsk-groups-table tr.field-group-row td,
+.wp-list-table.b2bsk-groups-table tr.ungrouped-row td {
+    border-top: 1px solid #ddd;
+    padding: 10px 8px;
+}
+
+/* Simple field row indentation for hierarchy - removed since we're using nested tables now */
+/* Fields are now in nested tables, so no need for manual indentation */
+
+/* Fix column widths for group list table */
+.wp-list-table.b2bsk-groups-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* No more checkbox column - removed completely */
+
+/* Group checkbox styling (now inline with title) */
+.wp-list-table.b2bsk-groups-table .b2bsk-group-checkbox {
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* Legacy drag handle styling - replaced with .b2bsk-sort-handle */
+.wp-list-table.b2bsk-groups-table .field-handle {
+    color: #666;
+    cursor: move;
+    transition: color 0.2s ease;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.wp-list-table.b2bsk-groups-table .field-item:hover .field-handle {
+    color: #2271b1;
+    transform: scale(1.1);
+}
+
+.wp-list-table.b2bsk-groups-table .column-title {
+    width: 40%;
+    min-width: 280px;
+}
+
+.wp-list-table.b2bsk-groups-table .column-field_type {
+    width: 15%;
+    min-width: 120px;
+}
+
+.wp-list-table.b2bsk-groups-table .column-required {
+    width: 80px;
+    text-align: center;
+}
+
+.wp-list-table.b2bsk-groups-table .column-status {
+    width: 100px;
+    text-align: center;
+}
+
+.wp-list-table.b2bsk-groups-table .column-sort_order {
+    width: 80px;
+    text-align: center;
+}
+
+.wp-list-table.b2bsk-groups-table .column-fields_count {
+    width: 15%;
+    min-width: 100px;
+}
+
+/* Fix field prefix spacing - inline with field name */
+.wp-list-table.b2bsk-groups-table .field-title-prefix {
+    display: inline !important;
+    color: #8c8f94;
+    margin-right: 4px;
+    font-weight: normal;
+    white-space: nowrap;
+    float: none !important;
+    clear: none !important;
+    width: auto !important;
+    vertical-align: baseline;
+}
+
+/* Ensure the strong element after the prefix also stays inline */
+.wp-list-table.b2bsk-groups-table .field-title-prefix + strong {
+    display: inline !important;
+    vertical-align: baseline;
+}
+
+/* Field row styling */
+.wp-list-table.b2bsk-groups-table tr.field-item {
+    border-left: 3px solid #dcdcde;
+}
+
+.wp-list-table.b2bsk-groups-table tr.field-item:hover {
+    border-left-color: #2271b1;
+}
+
+/* Group row styling */
+.wp-list-table.b2bsk-groups-table tr.field-group-row,
+.wp-list-table.b2bsk-groups-table tr.ungrouped-row {
+    background: #f6f7f7;
+    font-weight: 600;
+}
+
+.wp-list-table.b2bsk-groups-table tr.field-group-row:hover,
+.wp-list-table.b2bsk-groups-table tr.ungrouped-row:hover {
+    background: #f0f0f0;
+}
+
+/* Ensure all field row cells have consistent padding - match group headers exactly */
+.wp-list-table.b2bsk-groups-table tr.field-item td,
+.wp-list-table.b2bsk-groups-table tr.b2bsk-field-item td {
+    padding: 10px 8px; /* Match group header padding exactly */
+}
+
+/* Legacy field handle styling - now using .b2bsk-sort-handle */
+.wp-list-table.b2bsk-groups-table .field-handle {
+    color: #a0a5aa;
+    cursor: move;
+}
+
+.wp-list-table.b2bsk-groups-table .field-handle:hover {
+    color: #2271b1;
+}
+
+/* Status toggle buttons */
+.wp-list-table.b2bsk-groups-table .b2bsk-status-toggle {
+    padding: 2px 6px;
+    font-size: 11px;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.wp-list-table.b2bsk-groups-table .b2bsk-status-enabled {
+    background: #00a32a;
+    color: #fff;
+}
+
+.wp-list-table.b2bsk-groups-table .b2bsk-status-disabled {
+    background: #dcdcde;
+    color: #646970;
+}
+
+/* Field type styling */
+.wp-list-table.b2bsk-groups-table .b2bsk-field-type {
+    display: inline-block;
+    padding: 2px 6px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 12px;
+    color: #666;
+}
+
+/* Required/Optional icons */
+.wp-list-table.b2bsk-groups-table .b2bsk-required-icon {
+    color: #d32f2f;
+}
+
+.wp-list-table.b2bsk-groups-table .b2bsk-optional-icon {
+    color: #757575;
+}
+
+/* Sort Handle - Unified styling from All Fields page */
+.wp-list-table.b2bsk-groups-table .b2bsk-sort-handle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: move;
+    padding: 2px 4px;
+    border-radius: 3px;
+    transition: background 0.15s ease-in-out;
+}
+
+.wp-list-table.b2bsk-groups-table .b2bsk-sort-handle:hover {
+    background: #f0f0f0;
+}
+
+.wp-list-table.b2bsk-groups-table .b2bsk-sort-handle .dashicons {
+    color: #666;
+    font-size: 16px;
+}
+
+.wp-list-table.b2bsk-groups-table .b2bsk-order-number {
+    font-size: 12px;
+    font-weight: 500;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.wp-list-table.b2bsk-groups-table .b2bsk-order-number.b2bsk-order-updated {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    padding: 2px 4px;
+    border-radius: 3px;
+    transform: scale(1.1);
+}
+
+/* Simple drag and drop styles for field tbody elements */
+tbody.field-list {
+    display: table-row-group;
+}
+
+/* Drag and Drop Styles */
+.b2bsk-field-placeholder {
+    background-color: #f0f6fc !important;
+    visibility: visible !important;
+    width: 100% !important;
+}
+
+.b2bsk-field-placeholder td {
+    border: 2px dashed #2271b1 !important;
+    background-color: #f0f6fc !important;
+    height: 40px !important;
+    padding: 8px 10px !important;
+}
+
+/* Enhanced drag and drop for collapsed groups */
+.field-group-row.drag-temp-expanded {
+    background: linear-gradient(135deg, #e8f4f8 0%, #d1ecf1 100%) !important;
+    border-left-color: #17a2b8 !important;
+    animation: pulseDropZone 1s infinite alternate;
+}
+
+@keyframes pulseDropZone {
+    0% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+.field-group-row.drag-temp-expanded::after {
+    content: 'Drop fields here';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(23, 162, 184, 0.9);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 500;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* Dragging state for table rows */
+tr.b2bsk-field-dragging {
+    background: #fff !important;
+    box-shadow: 0 4px 12px rgba(34, 113, 177, 0.25) !important;
+    opacity: 0.95;
+    cursor: move !important;
+    width: 100% !important;
+}
+
+.b2bsk-field-dragging td {
+    background-color: #fff !important;
+    border-top: 1px solid #2271b1 !important;
+    border-bottom: 1px solid #2271b1 !important;
+}
+
+.b2bsk-field-dragging td:first-child {
+    border-left: 1px solid #2271b1 !important;
+}
+
+.b2bsk-field-dragging td:last-child {
+    border-right: 1px solid #2271b1 !important;
+}
+
+/* Sortable active states */
+tbody.field-list.sortable-active {
+    background-color: rgba(240, 246, 252, 0.3);
+}
+
+tbody.field-list.sortable-hover {
+    background-color: rgba(34, 113, 177, 0.05);
+}
+
+/* Field handle hover state - updated for unified design */
+.b2bsk-sort-handle:hover,
+.field-handle:hover,
+.dashicons-move:hover {
+    color: #2271b1 !important;
+    transform: scale(1.1);
+    transition: all 0.2s ease;
+}
+
+/* Ensure handles are always visible and clickable - updated for unified design */
+.b2bsk-sort-handle,
+.field-handle,
+.dashicons-move {
+    cursor: move !important;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    color: #666 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Make drag handles more prominent on hover - updated for unified design */
+tr.field-item:hover .b2bsk-sort-handle,
+tr.b2bsk-field-item:hover .b2bsk-sort-handle,
+tr.field-item:hover .field-handle,
+tr.b2bsk-field-item:hover .field-handle,
+tr.field-item:hover .dashicons-move,
+tr.b2bsk-field-item:hover .dashicons-move {
+    color: #2271b1 !important;
+    background-color: rgba(34, 113, 177, 0.1);
+    border-radius: 3px;
+}
+
+/* Visual feedback during drag */
+.ui-sortable-helper {
+    opacity: 0.8;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    background-color: #fff;
+    border: 1px solid #2271b1 !important;
+}
+
+.b2bsk-field-placeholder {
+    height: 40px;
+    background-color: rgba(34, 113, 177, 0.1);
+    border: 2px dashed #2271b1;
+    border-radius: 4px;
+}
+
+.b2bsk-field-placeholder td {
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
+
+/* Empty group drop zones - simple WordPress style */
+.b2bsk-empty-drop-zone {
+    background-color: #fafafa;
+    border: 1px dashed #ccd0d4;
+    opacity: 0.8;
+}
+
+.b2bsk-empty-drop-zone:hover {
+    background-color: #f0f6fc;
+    border-color: #2271b1;
+}
+
+.b2bsk-empty-drop-zone .b2bsk-drop-zone-text {
+    color: #646970;
+    font-style: italic;
+}
+
+/* Clearfix for layout issues */
+.b2bsk-group-management-container::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* ===========================================================================
+   UNIFIED TABLE-BASED GROUP MANAGEMENT - COLLAPSIBLE FOLDER DESIGN
+   =========================================================================== */
+
+.b2bsk-groups-table {
+    margin: 0;
+}
+
+/* Table row styling */
+.b2bsk-groups-table .field-group-row,
+.b2bsk-groups-table .ungrouped-row {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.b2bsk-groups-table .field-group-row:hover,
+.b2bsk-groups-table .ungrouped-row:hover {
+    background-color: #f8f9fa;
+}
+
+.b2bsk-groups-table .ungrouped-row {
+    background-color: #fafafa;
+    border-left: 3px solid #d0d0d0;
+}
+
+/* Collapsible Folder Design for Groups */
+.b2bsk-groups-table .field-group-row {
+    position: relative;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-left: 3px solid #0073aa;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.b2bsk-groups-table .field-group-row.is-collapsed {
+    border-left-color: #666;
+    background: linear-gradient(135deg, #fafafa 0%, #f1f3f4 100%);
+}
+
+/* Remove the ::before pseudo-element that was causing double borders */
+
+/* Group name container styling - Folder-like design */
+.b2bsk-group-name-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: move;
+    position: relative;
+}
+
+.b2bsk-group-name-container .b2bsk-group-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: #0073aa;
+    transition: all 0.2s ease;
+}
+
+.b2bsk-group-name-container strong {
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+/* Folder icon styling */
+.b2bsk-group-name-container .b2bsk-folder-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: #f39c12;
+    margin-right: 4px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.field-group-row.is-collapsed .b2bsk-folder-icon {
+    color: #95a5a6;
+}
+
+/* Collapse/Expand toggle */
+.b2bsk-group-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-right: 4px;
+    background: rgba(0, 115, 170, 0.1);
+    border: 1px solid rgba(0, 115, 170, 0.2);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.b2bsk-group-toggle:hover {
+    background: rgba(0, 115, 170, 0.2);
+    border-color: #0073aa;
+    transform: scale(1.05);
+}
+
+.b2bsk-group-toggle .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    color: #0073aa;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.field-group-row.is-collapsed .b2bsk-group-toggle .dashicons {
+    transform: rotate(-90deg);
+    color: #666;
+}
+
+.field-group-row.is-collapsed .b2bsk-group-toggle {
+    background: rgba(102, 102, 102, 0.1);
+    border-color: rgba(102, 102, 102, 0.2);
+}
+
+/* Fields count column styling - Enhanced folder style */
+.b2bsk-fields-count {
+    font-weight: 500;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.b2bsk-fields-count::before {
+    content: '📁';
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+.field-group-row.is-collapsed .b2bsk-fields-count::before {
+    content: '📂';
+}
+
+.b2bsk-toggle-fields {
+    margin-left: 8px;
+    border: none;
+    background: none;
+    color: #666;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.b2bsk-toggle-fields:hover {
+    color: #0073aa;
+    background-color: rgba(0, 115, 170, 0.1);
+}
+
+.b2bsk-toggle-fields .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Row expansion state - smooth animation */
+.field-group-row.is-expanded .b2bsk-toggle-fields .dashicons {
+    transform: rotate(90deg);
+}
+
+/* Collapsed state styling */
+.field-group-row.is-collapsed {
+    opacity: 0.8;
+}
+
+.field-group-row.is-collapsed .b2bsk-group-name-container strong,
+.field-group-row.is-collapsed .b2bsk-group-icon {
+    color: #666;
+}
+
+.field-group-row.is-collapsed:hover {
+    opacity: 1;
+}
+
+.field-group-row.is-collapsed:hover .b2bsk-group-name-container strong,
+.field-group-row.is-collapsed:hover .b2bsk-group-icon {
+    color: #333;
+}
+
+/* ===========================================================================
+   COLLAPSIBLE FIELD ROWS - DIRECT TABLE STRUCTURE
+   =========================================================================== */
+
+/* Field rows are hidden by default when group is collapsed */
+.field-group-row.is-collapsed ~ .field-item,
+.field-group-row.is-collapsed ~ .b2bsk-field-item,
+.field-group-row.is-collapsed ~ .b2bsk-empty-drop-zone {
+    display: none;
+}
+
+/* Show field rows when group is expanded */
+.field-group-row:not(.is-collapsed) ~ .field-item,
+.field-group-row:not(.is-collapsed) ~ .b2bsk-field-item,
+.field-group-row:not(.is-collapsed) ~ .b2bsk-empty-drop-zone {
+    display: table-row;
+}
+
+/* Field row styling - align with group headers - no specific overrides needed since handled above */
+
+/* Visual connection lines removed to prevent table layout issues */
+
+/* Field row background for better grouping */
+.wp-list-table.b2bsk-groups-table .field-item,
+.wp-list-table.b2bsk-groups-table .b2bsk-field-item {
+    background: rgba(248, 249, 250, 0.5);
+    transition: all 0.3s ease;
+}
+
+.wp-list-table.b2bsk-groups-table .field-item:hover,
+.wp-list-table.b2bsk-groups-table .b2bsk-field-item:hover {
+    background: #f0f6fc;
+}
+
+/* Row actions styling for field items - WordPress standard approach */
+.wp-list-table.b2bsk-groups-table .row-actions {
+    visibility: hidden;
+    padding: 2px 0 0;
+    color: #646970;
+    position: static; /* Don't use position: relative to avoid layout issues */
+}
+
+.wp-list-table.b2bsk-groups-table .row-actions a {
+    color: #2271b1;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.wp-list-table.b2bsk-groups-table .row-actions a:hover {
+    color: #135e96;
+}
+
+.wp-list-table.b2bsk-groups-table .row-actions .delete a {
+    color: #b32d2e;
+}
+
+.wp-list-table.b2bsk-groups-table .row-actions .delete a:hover {
+    color: #8a2424;
+}
+
+/* Show row actions on hover */
+.wp-list-table.b2bsk-groups-table tr:hover .row-actions,
+.wp-list-table.b2bsk-groups-table .field-item:hover .row-actions,
+.wp-list-table.b2bsk-groups-table .b2bsk-field-item:hover .row-actions {
+    visibility: visible;
+}
+
+/* Row actions spacing - WordPress standard format without display/layout changes */
+.wp-list-table.b2bsk-groups-table .row-actions span {
+    display: inline;
+}
+
+.wp-list-table.b2bsk-groups-table .row-actions span:not(:last-child)::after {
+    content: " | ";
+    color: #dcdcde;
+    padding: 0 2px;
+}
+
+.wp-list-table.b2bsk-groups-table .row-actions span:not(:last-child) {
+    margin-right: 0;
+}
+
+/* Ensure ungrouped field rows are always visible and properly aligned */
+.ungrouped-row ~ .field-item,
+.ungrouped-row ~ .b2bsk-field-item {
+    display: table-row !important;
+    background: #fafafa;
+}
+
+/* Ungrouped field column padding handled by general rule above */
+
+/* Ensure ungrouped field row actions work properly */
+.ungrouped-row ~ .field-item:hover .row-actions,
+.ungrouped-row ~ .b2bsk-field-item:hover .row-actions {
+    visibility: visible;
+}
+
+/* Empty folder styling */
+.b2bsk-group-fields:empty::before {
+    content: '📂 Empty folder';
+    position: static;
+    transform: none;
+    display: block;
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    padding: 20px;
+}
+
+/* Visual feedback for drag operations */
+.field-group-row.ui-droppable-hover {
+    background: linear-gradient(135deg, #e8f4f8 0%, #d1ecf1 100%) !important;
+    border-left-color: #17a2b8 !important;
+}
+
+.field-group-row.ui-droppable-active {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+}
+
+/* Improved nested table styling */
+.b2bsk-nested-fields-table {
+    margin: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.b2bsk-nested-fields-table td {
+    border-left: none;
+    border-right: none;
+    padding: 8px;
+}
+
+.b2bsk-nested-fields-table tbody tr:first-child td {
+    border-top: 1px solid #ddd;
+}
+
+.b2bsk-nested-fields-table tbody tr:last-child td {
+    border-bottom: 1px solid #ddd;
+}
+
+.field-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field-list li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===========================================================================
+   FIELD ITEM STYLING
+   =========================================================================== */
+
+/* Card-like styles for standalone field management (not in tables) */
+.b2bsk-group-fields .field-item:not(tr),
+.field-list:not(tbody) .field-item {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: move;
+}
+
+.b2bsk-group-fields .field-item:not(tr):hover,
+.field-list:not(tbody) .field-item:hover {
+    border-color: #0073aa;
+    box-shadow: 0 2px 8px rgba(0, 115, 170, 0.1);
+}
+
+/* Table row hover effects - don't interfere with base styling */
+.b2bsk-nested-fields-table tbody.field-list tr.field-item:hover,
+.b2bsk-nested-fields-table tbody.field-list tr.b2bsk-field-item:hover {
+    background-color: #f0f6fc !important;
+}
+
+/* Sortable helper styles */
+.b2bsk-group-fields .field-item.ui-sortable-helper,
+.field-list .field-item.ui-sortable-helper,
+tr.field-item.ui-sortable-helper,
+tr.b2bsk-field-item.ui-sortable-helper {
+    background: #fff !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* For table rows being dragged */
+tr.field-item.b2bsk-field-dragging,
+tr.b2bsk-field-item.b2bsk-field-dragging {
+    display: table !important;
+    background: #fff !important;
+    opacity: 0.95;
+}
+
+.b2bsk-field-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.field-handle,
+.b2bsk-field-handle {
+    color: #999;
+    cursor: move;
+    font-size: 16px;
+    padding: 4px;
+    margin-right: 12px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.field-handle:hover,
+.b2bsk-field-handle:hover {
+    color: #666;
+    background-color: rgba(0, 115, 170, 0.1);
+}
+
+.b2bsk-field-details {
+    flex: 1;
+}
+
+.b2bsk-field-details,
+.field-content {
+    flex: 1;
+}
+
+.b2bsk-field-title,
+.field-title {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.b2bsk-field-meta,
+.field-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    flex-wrap: wrap;
+}
+
+.b2bsk-field-type {
+    background: #e8f4f8;
+    color: #0073aa;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 500;
+}
+
+.b2bsk-field-required,
+.required-indicator {
+    background: #fff3cd;
+    color: #856404;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 500;
+}
+
+.b2bsk-field-disabled,
+.disabled-indicator {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 500;
+}
+
+.b2bsk-field-actions,
+.field-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.b2bsk-remove-field {
+    color: #dc3545;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+    padding: 4px;
+    border-radius: 3px;
+}
+
+.b2bsk-remove-field:hover {
+    opacity: 1;
+    background: #dc3545;
+    color: #fff;
+}
+
+/* ===========================================================================
+   EMPTY STATES
+   =========================================================================== */
+
+.b2bsk-empty-group {
+    text-align: center;
+    padding: 24px;
+    color: #666;
+    background: #f9f9f9;
+    border: 2px dashed #ddd;
+    border-radius: 6px;
+}
+
+.b2bsk-empty-group p {
+    margin: 0 0 8px 0;
+}
+
+.b2bsk-empty-group .description {
+    font-size: 12px;
+    color: #999;
+}
+
+/* Empty state for no groups */
+.b2bsk-empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin: 24px 0;
+}
+
+.b2bsk-empty-state .b2bsk-empty-icon {
+    font-size: 48px;
+    color: #ccc;
+    margin-bottom: 16px;
+}
+
+.b2bsk-empty-state h3 {
+    color: #666;
+    margin: 0 0 12px 0;
+}
+
+.b2bsk-empty-state p {
+    color: #999;
+    margin: 0 0 24px 0;
+}
+
+/* ===========================================================================
+   DRAG AND DROP STYLING
+   =========================================================================== */
+
+.b2bsk-group-placeholder {
+    height: 50px;
+    background: #e3f2fd;
+    border: 2px dashed #2196f3;
+    border-radius: 4px;
+}
+
+.ui-sortable-placeholder {
+    height: 60px;
+    background: #e8f5e8;
+    border: 2px dashed #4caf50;
+    border-radius: 4px;
+    visibility: visible !important;
+}
+
+.sortable-active {
+    background-color: #f0f8ff;
+}
+
+/* ===========================================================================
+   MODAL STYLING
+   =========================================================================== */
+
+.b2bsk-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    z-index: 160000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.b2bsk-modal-overlay {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.b2bsk-modal-content {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15), 0 4px 20px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: modalFadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.b2bsk-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid #f0f0f0;
+    background: linear-gradient(to bottom, #fafafa 0%, #fff 100%);
+    border-radius: 12px 12px 0 0;
+}
+
+.b2bsk-modal-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e1e1e;
+}
+
+.b2bsk-modal-close {
+    background: none;
+    border: none;
+    font-size: 16px;
+    color: #646970;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.b2bsk-modal-close:hover {
+    color: #d63638;
+    background-color: rgba(214, 54, 56, 0.1);
+    transform: scale(1.1);
+}
+
+.b2bsk-modal-body {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.b2bsk-modal-body .form-table {
+    margin: 0;
+}
+
+.b2bsk-modal-body .form-table th {
+    padding: 15px 0 15px 0;
+    width: 150px;
+}
+
+.b2bsk-modal-body .form-table td {
+    padding: 15px 0 15px 20px;
+}
+
+.b2bsk-modal-body input[type="text"],
+.b2bsk-modal-body input[type="color"],
+.b2bsk-modal-body textarea,
+.b2bsk-modal-body select {
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.b2bsk-modal-body input[type="text"]:focus,
+.b2bsk-modal-body input[type="color"]:focus,
+.b2bsk-modal-body textarea:focus,
+.b2bsk-modal-body select:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: 2px solid transparent;
+}
+
+.b2bsk-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    padding: 20px 24px;
+    border-top: 1px solid #f0f0f0;
+    background: linear-gradient(to top, #fafafa 0%, #fff 100%);
+    border-radius: 0 0 12px 12px;
+}
+
+/* ===========================================================================
+   ADMIN NOTICES
+   =========================================================================== */
+
+.b2bsk-admin-notice {
+    margin: 5px 0 15px;
+    padding: 1px 12px;
+    border-left: 4px solid;
+}
+
+.b2bsk-admin-notice.notice-success {
+    border-left-color: #00a32a;
+    background: #fff;
+}
+
+.b2bsk-admin-notice.notice-error {
+    border-left-color: #d63638;
+    background: #fff;
+}
+
+/* ===========================================================================
+   RESPONSIVE DESIGN
+   =========================================================================== */
+
+@media (max-width: 782px) {
+    .b2bsk-group-management-container {
+        margin: 0 15px;
+    }
+    
+    .fields-container-cell {
+        padding: 12px 16px !important;
+    }
+    
+    .b2bsk-group-fields {
+        padding: 8px;
+    }
+    
+    .b2bsk-group-fields .field-item:not(tr) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+    
+    .b2bsk-field-info {
+        width: 100%;
+    }
+    
+    .b2bsk-field-actions {
+        align-self: flex-end;
+    }
+    
+    .b2bsk-modal-content {
+        margin: 10px;
+        max-height: calc(100vh - 20px);
+    }
+    
+    .b2bsk-modal-header,
+    .b2bsk-modal-body,
+    .b2bsk-modal-footer {
+        padding: 16px 20px;
+    }
+    
+    .b2bsk-modal-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* ===========================================================================
+   ACCESSIBILITY ENHANCEMENTS
+   =========================================================================== */
+
+.b2bsk-groups-table .field-group-row:focus,
+.field-list .field-item:focus,
+.b2bsk-toggle-fields:focus,
+.b2bsk-remove-field:focus {
+    outline: 3px solid #005fcc;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(0, 95, 204, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===========================================================================
+   ENHANCED DRAG AND DROP STYLES - v2.0
+   =========================================================================== */
+
+/* Drag helper styling */
+.b2bsk-drag-helper {
+    background: #fff !important;
+    border: 2px solid #2271b1 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+    opacity: 0.9 !important;
+    transform: rotate(2deg);
+    z-index: 1000 !important;
+}
+
+/* Placeholder for field drops */
+.b2bsk-field-placeholder {
+    background: linear-gradient(135deg, #f0f6ff 0%, #e6f3ff 100%) !important;
+    border: 2px dashed #2271b1 !important;
+    border-radius: 4px !important;
+    opacity: 0.8;
+    transition: all 0.2s ease-in-out;
+}
+
+.b2bsk-placeholder-content {
+    color: #2271b1 !important;
+    font-style: italic;
+    text-align: center;
+    padding: 12px !important;
+    background: none !important;
+}
+
+/* Temporarily visible fields during drag */
+.field-item.drag-temp-visible,
+.b2bsk-field-item.drag-temp-visible {
+    opacity: 0.6;
+    background: #f8f9fa !important;
+    border-left: 3px solid #ffc107 !important;
+}
+
+/* Improved drag handle */
+.b2bsk-sort-handle {
+    color: #a0a5aa !important;
+    cursor: move !important;
+    font-size: 16px !important;
+    padding: 4px !important;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.b2bsk-sort-handle:hover {
+    color: #2271b1 !important;
+    background: rgba(34, 113, 177, 0.1);
+    transform: scale(1.1);
+}
+
+/* Enhanced group placeholder */
+.b2bsk-group-placeholder {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%) !important;
+    border: 2px dashed #ffc107 !important;
+    border-radius: 4px !important;
+    height: 50px !important;
+}
+
+/* Field sorting active state */
+.b2bsk-sorting-active {
+    background: #f0f6ff !important;
+    border: 2px solid #2271b1 !important;
+    transform: scale(1.02);
+    z-index: 999;
+}
+
+/* Visual feedback for order updates */
+.b2bsk-order-updated {
+    background: #d1ecf1 !important;
+    color: #0c5460 !important;
+    font-weight: bold;
+    animation: orderUpdatePulse 1.5s ease-in-out;
+}
+
+@keyframes orderUpdatePulse {
+    0% { background: #d1ecf1; }
+    50% { background: #bee5eb; }
+    100% { background: #d1ecf1; }
+}
+
+/* Improved drag feedback for collapsed groups */
+.field-group-row.drag-temp-expanded {
+    background: #fff3cd !important;
+    border-left: 4px solid #ffc107 !important;
+}
+
+.field-group-row.drag-temp-expanded::before {
+    content: "⚡ Temporarily expanded for drag & drop";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ffc107;
+    color: #856404;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.9;
+    z-index: 10;
+}
+
+/* ===========================================================================
+   PRINT STYLES
+   =========================================================================== */
+
+@media print {
+    .b2bsk-field-actions,
+    .b2bsk-modal,
+    .b2bsk-toggle-fields {
+        display: none !important;
+    }
+    
+    .b2bsk-group-fields .field-item:not(tr) {
+        background: transparent !important;
+        border: 1px solid #000 !important;
+        box-shadow: none !important;
+    }
+}

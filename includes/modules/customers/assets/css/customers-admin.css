@@ -1,0 +1,97 @@
+/**
+ * Customers Admin Styles
+ *
+ * Styles for the customer management interface.
+ */
+
+/* Customer Management Overview */
+.b2bsk-customers-page .b2bsk-action-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.b2bsk-action-card {
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    background: #fff;
+}
+
+.b2bsk-action-card h3 {
+    margin-top: 0;
+    color: #1d2327;
+}
+
+.b2bsk-action-card p {
+    color: #646970;
+    margin-bottom: 15px;
+}
+
+.b2bsk-customer-stats {
+    margin-top: 30px;
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+}
+
+.b2bsk-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.b2bsk-stat-item {
+    text-align: center;
+    padding: 15px;
+    background: #f6f7f7;
+    border-radius: 4px;
+}
+
+.b2bsk-stat-number {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1d2327;
+    line-height: 1;
+}
+
+.b2bsk-stat-label {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #646970;
+}
+
+/* Additional styles will be added as needed */
+
+/* Footer positioning fix for dynamic content */
+.b2bsk-customer-management-page {
+    /* Ensure the page content properly grows to push footer down */
+    min-height: calc(100vh - 160px);
+    padding-bottom: 50px; /* Extra space to prevent footer overlap */
+}
+
+.b2b-sales-kit_page_b2bsk-customer-management #wpfooter {
+    position: relative;
+}
+
+/* Ensure dynamic content containers have proper height calculations */
+#b2bsk-customer-command-center {
+    /* Clear floats and establish proper block formatting context */
+    /* overflow: hidden; */
+    clear: both;
+}
+
+/* Make sure tab content has proper spacing */
+.b2bsk-customer-management-page .b2bsk-tab-content {
+    margin-bottom: 30px;
+}
+
+/* Ensure dynamic content areas have proper spacing */
+#customer-dashboard-content,
+#customer-pricing-interface,
+#quick-customer-cards {
+    margin-bottom: 20px;
+}

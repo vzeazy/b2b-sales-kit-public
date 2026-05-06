@@ -1,0 +1,332 @@
+{
+  "basic_b2b": {
+    "id": "basic_b2b",
+    "title": "Basic B2B Customer",
+    "description": "Standard business customers with wholesale access and basic company information requirements.",
+    "icon": "dashicons-building",
+    "color": "#2271b1",
+    "category": "predefined",
+    "fields": [
+      {
+        "name": "company_name",
+        "label": "Company Name",
+        "type": "text",
+        "required": true,
+        "description": "Legal business name",
+        "validation": {
+          "min_length": 2,
+          "max_length": 100
+        }
+      },
+      {
+        "name": "business_phone",
+        "label": "Business Phone",
+        "type": "tel",
+        "required": true,
+        "description": "Primary business contact number",
+        "validation": {
+          "format": "phone"
+        }
+      },
+      {
+        "name": "tax_id",
+        "label": "Tax ID / VAT Number",
+        "type": "text",
+        "required": false,
+        "description": "Business tax identification number",
+        "validation": {
+          "min_length": 5,
+          "max_length": 20
+        }
+      },
+      {
+        "name": "business_address",
+        "label": "Business Address",
+        "type": "textarea",
+        "required": true,
+        "description": "Complete business address",
+        "validation": {
+          "min_length": 10
+        }
+      }
+    ],
+    "features": [
+      "Wholesale pricing access",
+      "Bulk order capabilities",
+      "Dedicated account manager",
+      "Net payment terms available"
+    ],
+    "approval": "manual",
+    "auto_group": null,
+    "email_template": "b2b_welcome",
+    "settings": {
+      "min_order_amount": 100,
+      "payment_terms": "net_30",
+      "credit_check_required": true
+    }
+  },
+  
+  "premium_b2b": {
+    "id": "premium_b2b",
+    "title": "Premium B2B Partner",
+    "description": "High-volume business partners with enhanced pricing and exclusive access to premium products.",
+    "icon": "dashicons-star-filled",
+    "color": "#d63638",
+    "category": "predefined",
+    "fields": [
+      {
+        "name": "company_name",
+        "label": "Company Name",
+        "type": "text",
+        "required": true,
+        "description": "Legal business name",
+        "validation": {
+          "min_length": 2,
+          "max_length": 100
+        }
+      },
+      {
+        "name": "business_license",
+        "label": "Business License Number",
+        "type": "text",
+        "required": true,
+        "description": "Professional business license",
+        "validation": {
+          "min_length": 5
+        }
+      },
+      {
+        "name": "annual_revenue",
+        "label": "Annual Revenue Range",
+        "type": "select",
+        "required": true,
+        "options": {
+          "100k-500k": "$100K - $500K",
+          "500k-1m": "$500K - $1M",
+          "1m-5m": "$1M - $5M",
+          "5m+": "$5M+"
+        },
+        "description": "Annual business revenue"
+      },
+      {
+        "name": "years_in_business",
+        "label": "Years in Business",
+        "type": "number",
+        "required": true,
+        "description": "Number of years operating",
+        "validation": {
+          "min": 1,
+          "max": 100
+        }
+      },
+      {
+        "name": "primary_contact_title",
+        "label": "Primary Contact Title",
+        "type": "text",
+        "required": true,
+        "description": "Job title of primary contact"
+      },
+      {
+        "name": "expected_monthly_volume",
+        "label": "Expected Monthly Volume",
+        "type": "number",
+        "required": true,
+        "description": "Expected monthly order volume in USD",
+        "validation": {
+          "min": 1000
+        }
+      }
+    ],
+    "features": [
+      "Premium tier pricing",
+      "Exclusive product access",
+      "Priority support",
+      "Custom payment terms",
+      "Dedicated sales representative",
+      "Volume discounts"
+    ],
+    "approval": "manual",
+    "auto_group": "premium_partners",
+    "email_template": "premium_welcome",
+    "settings": {
+      "min_order_amount": 1000,
+      "payment_terms": "net_60",
+      "credit_limit": 50000,
+      "volume_discount_tier": "premium"
+    }
+  },
+  
+  "distributor": {
+    "id": "distributor",
+    "title": "Authorized Distributor",
+    "description": "Authorized distributors and resellers with territorial rights and distributor pricing.",
+    "icon": "dashicons-networking",
+    "color": "#00a32a",
+    "category": "predefined",
+    "fields": [
+      {
+        "name": "company_name",
+        "label": "Company Name",
+        "type": "text",
+        "required": true,
+        "description": "Legal business name",
+        "validation": {
+          "min_length": 2,
+          "max_length": 100
+        }
+      },
+      {
+        "name": "distribution_territory",
+        "label": "Distribution Territory",
+        "type": "select",
+        "required": true,
+        "options": {
+          "local": "Local/City",
+          "regional": "Regional/State",
+          "national": "National",
+          "international": "International"
+        },
+        "description": "Intended distribution coverage"
+      },
+      {
+        "name": "existing_brands",
+        "label": "Existing Brand Partnerships",
+        "type": "textarea",
+        "required": true,
+        "description": "List of current brand partnerships",
+        "validation": {
+          "min_length": 20
+        }
+      },
+      {
+        "name": "warehouse_capacity",
+        "label": "Warehouse Capacity (sq ft)",
+        "type": "number",
+        "required": true,
+        "description": "Available warehouse space",
+        "validation": {
+          "min": 1000
+        }
+      },
+      {
+        "name": "sales_team_size",
+        "label": "Sales Team Size",
+        "type": "number",
+        "required": true,
+        "description": "Number of sales representatives",
+        "validation": {
+          "min": 1
+        }
+      },
+      {
+        "name": "distribution_channels",
+        "label": "Distribution Channels",
+        "type": "checkbox",
+        "required": true,
+        "options": {
+          "retail": "Retail Stores",
+          "online": "Online/E-commerce",
+          "wholesale": "Wholesale",
+          "trade_shows": "Trade Shows"
+        },
+        "description": "Available distribution channels"
+      }
+    ],
+    "features": [
+      "Distributor pricing tiers",
+      "Territorial protection",
+      "Marketing support",
+      "Training programs",
+      "Co-op advertising",
+      "Exclusive product lines"
+    ],
+    "approval": "manual",
+    "auto_group": "distributors",
+    "email_template": "distributor_welcome",
+    "settings": {
+      "min_order_amount": 5000,
+      "payment_terms": "net_45",
+      "territory_exclusive": true,
+      "marketing_support": true
+    }
+  },
+  
+  "wholesale_buyer": {
+    "id": "wholesale_buyer",
+    "title": "Wholesale Buyer",
+    "description": "Volume buyers purchasing for retail or internal use with standard wholesale pricing.",
+    "icon": "dashicons-cart",
+    "color": "#f56e28",
+    "category": "predefined",
+    "fields": [
+      {
+        "name": "business_name",
+        "label": "Business Name",
+        "type": "text",
+        "required": true,
+        "description": "Business or organization name",
+        "validation": {
+          "min_length": 2,
+          "max_length": 100
+        }
+      },
+      {
+        "name": "business_type",
+        "label": "Business Type",
+        "type": "select",
+        "required": true,
+        "options": {
+          "retail": "Retail Store",
+          "restaurant": "Restaurant/Food Service",
+          "office": "Office/Corporate",
+          "nonprofit": "Non-Profit Organization",
+          "government": "Government Agency",
+          "education": "Educational Institution",
+          "other": "Other"
+        },
+        "description": "Type of business or organization"
+      },
+      {
+        "name": "purchasing_frequency",
+        "label": "Expected Purchase Frequency",
+        "type": "select",
+        "required": true,
+        "options": {
+          "weekly": "Weekly",
+          "monthly": "Monthly",
+          "quarterly": "Quarterly",
+          "annually": "Annually",
+          "as_needed": "As Needed"
+        },
+        "description": "How often you plan to purchase"
+      },
+      {
+        "name": "average_order_size",
+        "label": "Average Order Size",
+        "type": "select",
+        "required": true,
+        "options": {
+          "100-500": "$100 - $500",
+          "500-1000": "$500 - $1,000",
+          "1000-5000": "$1,000 - $5,000",
+          "5000+": "$5,000+"
+        },
+        "description": "Typical order value"
+      }
+    ],
+    "features": [
+      "Wholesale pricing",
+      "Volume discounts",
+      "Flexible payment terms",
+      "Bulk ordering tools"
+    ],
+    "approval": "automatic",
+    "auto_group": "wholesale_customers",
+    "email_template": "wholesale_welcome",
+    "settings": {
+      "min_order_amount": 100,
+      "payment_terms": "net_30",
+      "auto_approve": true
+    }
+  }
+}

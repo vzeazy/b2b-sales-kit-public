@@ -1,0 +1,1396 @@
+<?php
+/**
+ * Group Management Admin Interface
+ * 
+ * Handles the field groups management UI and AJAX operations
+ *
+ * @package B2BSalesKit
+ * @subpackage Modules\CustomFields\Admin
+ */
+
+namespace B2BSalesKit\Modules\CustomFields\Admin;
+
+if (!defined('ABSPATH')) {
+    exit; // Exit if accessed directly
+}
+
+/**
+ * Group Management Admin Class
+ */
+class B2BSK_Group_Management_Admin {
+
+    /**
+     * Group manager instance
+     * @var \B2BSalesKit\Modules\CustomFields\Core\B2BSK_Field_Group_Manager
+     */
+    private $group_manager;
+
+    /**
+     * Field manager instance
+     * @var \B2BSalesKit\Modules\CustomFields\Core\B2BSK_Field_Manager
+     */
+    private $field_manager;
+
+    /**
+     * Constructor
+     */
+    public function __construct() {
+        // Get managers from module
+        if (function_exists('b2bsk') && b2bsk()->get_core()) {
+            $custom_fields_module = b2bsk()->get_core()->get_module('custom_fields');
+            if ($custom_fields_module) {
+                $this->group_manager = $custom_fields_module->get_group_manager();
+                $this->field_manager = $custom_fields_module->get_field_manager();
+            }
+        }
+    }
+
+    /**
+     * Initialize hooks
+     */
+    public function init() {
+        // Admin menu is now registered at module level
+        // add_action('admin_menu', [$this, 'add_admin_menu'], 20);
+        
+        // AJAX handlers
+        add_action('wp_ajax_b2bsk_create_field_group', [$this, 'ajax_create_group']);
+        add_action('wp_ajax_b2bsk_update_field_group', [$this, 'ajax_update_group']);
+        add_action('wp_ajax_b2bsk_delete_field_group', [$this, 'ajax_delete_group']);
+        add_action('wp_ajax_b2bsk_assign_field_to_group', [$this, 'ajax_assign_field']);
+        add_action('wp_ajax_b2bsk_remove_field_from_group', [$this, 'ajax_remove_field']);
+        add_action('wp_ajax_b2bsk_get_group_fields', [$this, 'ajax_get_group_fields']);
+        add_action('wp_ajax_b2bsk_bulk_assign_fields', [$this, 'ajax_bulk_assign']);
+        add_action('wp_ajax_b2bsk_update_group_order', [$this, 'ajax_update_group_order']);
+        add_action('wp_ajax_b2bsk_update_field_order', [$this, 'ajax_update_field_order']);
+        add_action('wp_ajax_b2bsk_group_field_search', [$this, 'ajax_group_field_search']);
+
+        // Assets
+        add_action('admin_enqueue_scripts', [$this, 'enqueue_scripts']);
+    }
+
+    /**
+     * Add admin menu item
+     */
+    public function add_admin_menu() {
+        add_submenu_page(
+            'b2b-sales-kit',
+            __('Field Groups', 'b2b-sales-kit'),
+            __('Field Groups', 'b2b-sales-kit'),
+            'manage_woocommerce',
+            'b2bsk-field-groups',
+            [$this, 'render_admin_page']
+        );
+    }
+
+    /**
+     * Enqueue admin scripts and styles
+     */
+    public function enqueue_scripts($hook) {
+        // Load for both standalone page and unified interface
+        $allowed_hooks = [
+            'b2b-sales-kit_page_b2bsk-field-groups',
+            'b2b-sales-kit_page_b2bsk-custom-fields'
+        ];
+        
+        if (!in_array($hook, $allowed_hooks)) {
+            return;
+        }
+
+        wp_enqueue_script('jquery-ui-sortable');
+        wp_enqueue_script('jquery-ui-draggable');
+        wp_enqueue_script('jquery-ui-droppable');
+
+        wp_enqueue_script(
+            'b2bsk-group-management',
+            plugin_dir_url(__FILE__) . '../assets/js/admin-group-management.js',
+            ['jquery', 'jquery-ui-sortable', 'jquery-ui-draggable', 'jquery-ui-droppable'],
+            '1.0.0',
+            true
+        );
+
+        wp_enqueue_style(
+            'b2bsk-group-management',
+            plugin_dir_url(__FILE__) . '../assets/css/admin-group-management.css',
+            ['dashicons'],
+            '1.0.0'
+        );
+
+        // Localize script
+        wp_localize_script('b2bsk-group-management', 'b2bskGroupManagement', [
+            'ajaxUrl' => admin_url('admin-ajax.php'),
+            'nonce' => wp_create_nonce('b2bsk_group_management'),
+            'strings' => [
+                'confirmDelete' => __('Are you sure you want to delete this group? Fields in this group will become ungrouped.', 'b2b-sales-kit'),
+                'confirmDeleteWithReassign' => __('Delete this group and move its fields to:', 'b2b-sales-kit'),
+                'groupNameRequired' => __('Group name is required', 'b2b-sales-kit'),
+                'createGroupError' => __('Failed to create group', 'b2b-sales-kit'),
+                'updateGroupError' => __('Failed to update group', 'b2b-sales-kit'),
+                'deleteGroupError' => __('Failed to delete group', 'b2b-sales-kit'),
+                'loading' => __('Loading...', 'b2b-sales-kit'),
+                'saved' => __('Saved', 'b2b-sales-kit'),
+                'error' => __('Error', 'b2b-sales-kit'),
+            ]
+        ]);
+    }
+
+    /**
+     * Render group management interface for unified admin
+     * 
+     * @param string $context Current context (registration, checkout, quote)
+     */
+    public function render_group_management_interface($context = 'registration') {
+        $this->render_interface($context, false);
+    }
+    
+    /**
+     * Render the admin page
+     */
+    public function render_admin_page() {
+        $current_context = isset($_GET['context']) ? sanitize_text_field($_GET['context']) : 'registration';
+        $this->render_interface($current_context, true);
+    }
+    
+    /**
+     * Render the group management interface
+     * 
+     * @param string $current_context Current context
+     * @param bool $include_header Whether to include the admin header
+     */
+    private function render_interface($current_context = 'registration', $include_header = true) {
+        if (!current_user_can('manage_woocommerce')) {
+            wp_die(__('You do not have sufficient permissions to access this page.'));
+        }
+        
+        // DEBUG: Check what we're getting
+        echo "<!-- DEBUG render_interface: passed context = {$current_context}, GET context = " . (isset($_GET['context']) ? $_GET['context'] : 'not set') . " -->";
+        
+        $valid_contexts = array('registration', 'checkout', 'quote');
+        
+        if (!in_array($current_context, $valid_contexts)) {
+            $current_context = 'registration';
+        }
+
+        // Get groups and fields for current context
+        $groups = array();
+        $ungrouped_fields = array();
+        $field_counts = array();
+        
+        if ($this->group_manager && $this->field_manager) {
+            $groups = $this->group_manager->get_groups_by_context($current_context);
+            $ungrouped_fields = $this->group_manager->get_ungrouped_fields($current_context);
+            $field_counts = $this->field_manager->get_field_statistics();
+        }
+        
+
+        ?>
+        <?php if ($include_header): ?>
+        <div class="wrap">
+            <h1 class="wp-heading-inline">
+                <?php echo esc_html(get_admin_page_title()); ?>
+            </h1>
+
+            <hr class="wp-header-end">
+            
+            <!-- Header Actions -->
+            <div class="b2bsk-tab-header-actions">
+                <a href="#" class="button button-primary b2bsk-create-group-btn">
+                    <span class="dashicons dashicons-plus-alt2"></span>
+                    <?php _e('Add New Group', 'b2b-sales-kit'); ?>
+                </a>
+            </div>
+        <?php else: ?>
+        <div class="b2bsk-group-management-content">
+            <!-- Header Actions -->
+            <div class="b2bsk-tab-header-actions">
+                <a href="#" class="button button-primary b2bsk-create-group-btn">
+                    <span class="dashicons dashicons-plus-alt2"></span>
+                    <?php _e('Add New Group', 'b2b-sales-kit'); ?>
+                </a>
+            </div>
+        <?php endif; ?>
+
+            <!-- Context Tabs -->
+            <nav class="nav-tab-wrapper wp-clearfix">
+                <?php
+                // Explicitly loop through contexts to ensure proper variable scoping
+                $contexts_to_display = array('registration', 'checkout', 'quote');
+                
+                // INTENSIVE DEBUG: Let's see what's really happening
+                echo "<!-- INTENSIVE DEBUG: Starting tab generation -->";
+                echo "<!-- Current context parameter: " . $current_context . " -->";
+                echo "<!-- Contexts array: " . print_r($contexts_to_display, true) . " -->";
+                
+                foreach ($contexts_to_display as $context_key): 
+                    $context_name = ucfirst($context_key);
+                    $count = isset($field_counts['contexts'][$context_key]['groups_count']) ? $field_counts['contexts'][$context_key]['groups_count'] : 0;
+                    $is_current = ($context_key === $current_context);
+                    
+                    // FORCE DIFFERENT URL BUILDING - Bypass potential variable reference issues
+                    $base_admin_url = admin_url('admin.php');
+                    $tab_url = add_query_arg([
+                        'page' => 'b2bsk-custom-fields',
+                        'tab' => 'groups',
+                        'context' => $context_key
+                    ], $base_admin_url);
+                    
+                    // INTENSIVE DEBUG: Log each iteration 
+                    echo "<!-- INTENSIVE DEBUG ITERATION: context_key='{$context_key}', tab_url='{$tab_url}' -->";
+                    error_log("B2B Sales Kit INTENSIVE Debug - Iteration: context_key='{$context_key}', tab_url='{$tab_url}'");
+                ?>
+                    <!-- DEBUG: Context: <?php echo $context_key; ?>, Current: <?php echo $current_context; ?>, URL: <?php echo $tab_url; ?> -->
+                    <a href="<?php echo esc_url($tab_url); ?>" 
+                       class="nav-tab <?php echo $is_current ? 'nav-tab-active' : ''; ?> b2bsk-context-tab"
+                       data-context="<?php echo esc_attr($context_key); ?>"
+                       title="DEBUG-HREF: <?php echo esc_attr($tab_url); ?>">
+                        <?php echo esc_html($context_name); ?>
+                        <?php if ($count > 0): ?>
+                            <span class="count">(<?php echo intval($count); ?>)</span>
+                        <?php endif; ?>
+                    </a>
+                <?php endforeach; ?>
+                <?php echo "<!-- INTENSIVE DEBUG: Finished tab generation -->"; ?>
+            </nav>
+
+            <!-- Search and Filter Interface -->
+            <div class="b2bsk-group-search-filters">
+                <div class="b2bsk-search-row">
+                    <div class="b2bsk-search-input-wrapper">
+                        <input type="search" 
+                               id="b2bsk-group-field-search" 
+                               placeholder="<?php _e('Search fields within groups...', 'b2b-sales-kit'); ?>" 
+                               class="b2bsk-field-search-input">
+                        <button type="submit" class="b2bsk-search-submit">
+                            <span class="dashicons dashicons-search"></span>
+                        </button>
+                    </div>
+                    
+                    <!-- Quick Filter Buttons -->
+                    <div class="b2bsk-quick-filter-buttons">
+                        <button type="button" class="button b2bsk-quick-filter" 
+                                data-filter='{"required":"yes"}' 
+                                title="<?php esc_attr_e('Show only required fields', 'b2b-sales-kit'); ?>">
+                            <span class="dashicons dashicons-warning"></span>
+                            <?php _e('Required', 'b2b-sales-kit'); ?>
+                        </button>
+                        <button type="button" class="button b2bsk-quick-filter" 
+                                data-filter='{"status":"no"}' 
+                                title="<?php esc_attr_e('Show only disabled fields', 'b2b-sales-kit'); ?>">
+                            <span class="dashicons dashicons-hidden"></span>
+                            <?php _e('Disabled', 'b2b-sales-kit'); ?>
+                        </button>
+                        <button type="button" class="button b2bsk-quick-filter" 
+                                data-filter='{"field_type":"text"}' 
+                                title="<?php esc_attr_e('Show only text fields', 'b2b-sales-kit'); ?>">
+                            <span class="dashicons dashicons-edit"></span>
+                            <?php _e('Text Fields', 'b2b-sales-kit'); ?>
+                        </button>
+                        <button type="button" class="button b2bsk-quick-filter" 
+                                data-filter='{"field_type":"select"}' 
+                                title="<?php esc_attr_e('Show only select fields', 'b2b-sales-kit'); ?>">
+                            <span class="dashicons dashicons-list-view"></span>
+                            <?php _e('Select Fields', 'b2b-sales-kit'); ?>
+                        </button>
+                        <button type="button" class="button b2bsk-clear-all-filters" 
+                                title="<?php esc_attr_e('Show all fields', 'b2b-sales-kit'); ?>">
+                            <span class="dashicons dashicons-visibility"></span>
+                            <?php _e('Show All', 'b2b-sales-kit'); ?>
+                        </button>
+                    </div>
+                    
+                    <!-- Advanced Filters -->
+                    <div class="b2bsk-quick-filters">
+                        <select name="field_type_filter" id="group-type-filter" class="b2bsk-filter-select">
+                            <option value="all"><?php _e('All Field Types', 'b2b-sales-kit'); ?></option>
+                            <option value="text"><?php _e('Text Fields', 'b2b-sales-kit'); ?></option>
+                            <option value="textarea"><?php _e('Textarea Fields', 'b2b-sales-kit'); ?></option>
+                            <option value="select"><?php _e('Select Fields', 'b2b-sales-kit'); ?></option>
+                            <option value="checkbox"><?php _e('Checkbox Fields', 'b2b-sales-kit'); ?></option>
+                            <option value="radio"><?php _e('Radio Fields', 'b2b-sales-kit'); ?></option>
+                        </select>
+                        
+                        <select name="required_filter" id="group-required-filter" class="b2bsk-filter-select">
+                            <option value="all"><?php _e('All Fields', 'b2b-sales-kit'); ?></option>
+                            <option value="yes"><?php _e('Required Only', 'b2b-sales-kit'); ?></option>
+                            <option value="no"><?php _e('Optional Only', 'b2b-sales-kit'); ?></option>
+                        </select>
+                        
+                        <select name="status_filter" id="group-status-filter" class="b2bsk-filter-select">
+                            <option value="all"><?php _e('All Status', 'b2b-sales-kit'); ?></option>
+                            <option value="yes"><?php _e('Enabled Only', 'b2b-sales-kit'); ?></option>
+                            <option value="no"><?php _e('Disabled Only', 'b2b-sales-kit'); ?></option>
+                        </select>
+                    </div>
+                    
+                    <div class="b2bsk-filter-actions">
+                        <button type="button" class="b2bsk-clear-filters button">
+                            <?php _e('Clear Filters', 'b2b-sales-kit'); ?>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="b2bsk-results-info" style="display: none;">
+                    <span class="b2bsk-results-count"></span>
+                </div>
+            </div>
+
+            <div class="b2bsk-group-management-container" data-context="<?php echo esc_attr($current_context); ?>">
+                
+                <?php if (empty($groups) && empty($ungrouped_fields)): ?>
+                    <!-- Empty State -->
+                    <div class="b2bsk-empty-state">
+                        <div class="b2bsk-empty-icon">
+                            <span class="dashicons dashicons-groups"></span>
+                        </div>
+                        <h3><?php _e('No field groups yet', 'b2b-sales-kit'); ?></h3>
+                        <p><?php _e('Create your first field group to organize your custom fields.', 'b2b-sales-kit'); ?></p>
+                        <button type="button" class="button button-primary b2bsk-create-group-btn">
+                            <?php _e('Create First Group', 'b2b-sales-kit'); ?>
+                        </button>
+                    </div>
+                <?php else: ?>
+                    <!-- Unified Table-based Group Display -->
+                    <div class="b2bsk-unified-table-container">
+                        <table class="wp-list-table widefat fixed striped table-view-list b2bsk-groups-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="manage-column column-handle" style="width: 3rem;">
+                                        <span class="screen-reader-text"><?php _e('Drag Handle', 'b2b-sales-kit'); ?></span>
+                                    </th>
+                                    <th scope="col" class="manage-column column-primary column-name">
+                                        <?php _e('Group Name', 'b2b-sales-kit'); ?>
+                                    </th>
+                                    <th scope="col" class="manage-column column-fields-count" style="width: 8rem;">
+                                        <?php _e('Fields', 'b2b-sales-kit'); ?>
+                                    </th>
+                                    <th scope="col" class="manage-column column-actions">
+                                        <?php _e('Actions', 'b2b-sales-kit'); ?>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="the-list" data-wp-lists="list:field-group">
+                                <?php 
+                                // Combine ungrouped fields as first "group" and regular groups
+                                $all_groups = array();
+                                if (!empty($ungrouped_fields)) {
+                                    $all_groupsarray() = array(
+                                        'id' => '0',
+                                        'name' => __('Ungrouped Fields', 'b2b-sales-kit'),
+                                        'is_ungrouped' => true,
+                                        'fields' => $ungrouped_fields
+                                    );
+                                }
+                                foreach ($groups as $group) {
+                                    $group_fields = array();
+                                    if ($this->field_manager) {
+                                        // Handle both array and WP_Term object formats
+                                        $group_id = isset($group['id']) ? $group['id'] : (isset($group->term_id) ? $group->term_id : 0);
+                                        if ($group_id) {
+                                            $group_fields = $this->field_manager->get_fields_by_group($group_id);
+                                            
+                                            // Debug: log what we got from field manager
+                                            if (defined('WP_DEBUG') && WP_DEBUG) {
+                                                error_log("B2B Sales Kit Debug - Group $group_id fields from manager: " . print_r($group_fields, true));
+                                            }
+                                        }
+                                    }
+                                    
+                                    // Convert to consistent array format
+                                    if (is_array($group)) {
+                                        // Already an array
+                                        $group_array = [
+                                            'id' => $group['id'] ? 0,
+                                            'name' => $group['name'] ? '',
+                                            'fields' => $group_fields
+                                        ];
+                                    } else {
+                                        // WP_Term object
+                                        $group_array = [
+                                            'id' => $group->term_id ? 0,
+                                            'name' => $group->name ? '',
+                                            'fields' => $group_fields
+                                        ];
+                                    }
+                                    
+                                    $all_groupsarray() = $group_array;
+                                }
+
+                                foreach ($all_groups as $group): 
+                                    $is_ungrouped = isset($group['is_ungrouped']) && $group['is_ungrouped'];
+                                    $group_id = $group['id'];
+                                    $field_count = isset($group['fields']) ? count($group['fields']) : 0;
+                                ?>
+                                    <!-- Group Row -->
+                                    <tr id="group-<?php echo esc_attr($group_id); ?>" 
+                                        class="field-group-row <?php echo $is_ungrouped ? 'ungrouped-row' : 'group-row'; ?>" 
+                                        data-group-id="<?php echo esc_attr($group_id); ?>">
+                                        <td class="handle-column">
+                                            <?php if (!$is_ungrouped): ?>
+                                                <span class="dashicons dashicons-move" title="<?php esc_attr_e('Drag to reorder groups', 'b2b-sales-kit'); ?>"></span>
+                                            <?php endif; ?>
+                                        </td>
+                                        <td class="column-primary column-name">
+                                            <strong class="group-title"><?php echo esc_html($group['name']); ?></strong>
+                                            <button type="button" 
+                                                    class="toggle-row" 
+                                                    aria-expanded="false" 
+                                                    aria-controls="fields-for-group-<?php echo esc_attr($group_id); ?>">
+                                                <span class="screen-reader-text"><?php _e('Toggle fields', 'b2b-sales-kit'); ?></span>
+                                            </button>
+                                            <div class="row-actions">
+                                                <?php if (!$is_ungrouped): ?>
+                                                    <span class="edit">
+                                                        <button type="button" class="button-link b2bsk-edit-group" 
+                                                                data-group-id="<?php echo esc_attr($group_id); ?>" 
+                                                                data-group-name="<?php echo esc_attr($group['name']); ?>">
+                                                            <?php _e('Edit', 'b2b-sales-kit'); ?>
+                                                        </button> |
+                                                    </span>
+                                                    <span class="trash">
+                                                        <button type="button" class="button-link b2bsk-delete-group" 
+                                                                data-group-id="<?php echo esc_attr($group_id); ?>"
+                                                                style="color: #b32d2e;">
+                                                            <?php _e('Delete', 'b2b-sales-kit'); ?>
+                                                        </button>
+                                                    </span>
+                                                <?php endif; ?>
+                                            </div>
+                                        </td>
+                                        <td class="column-fields-count">
+                                            <span class="b2bsk-field-count"><?php echo $field_count; ?></span>
+                                        </td>
+                                        <td class="column-actions">
+                                            <button type="button" 
+                                                    class="button b2bsk-toggle-fields" 
+                                                    aria-expanded="false" 
+                                                    aria-controls="fields-for-group-<?php echo esc_attr($group_id); ?>">
+                                                <span class="dashicons dashicons-arrow-down-alt2"></span>
+                                                <span class="screen-reader-text"><?php _e('Show fields', 'b2b-sales-kit'); ?></span>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    
+                                    <!-- Fields Container Row -->
+                                    <tr id="fields-for-group-<?php echo esc_attr($group_id); ?>" 
+                                        class="fields-container-row" 
+                                        style="display: none;">
+                                        <td></td>
+                                        <td colspan="3" class="fields-list-cell">
+                                            <div class="b2bsk-group-fields" data-group-id="<?php echo esc_attr($group_id); ?>">
+                                                <?php if (!empty($group['fields'])): ?>
+                                                    <ul class="field-list sortable">
+                                                        <?php foreach ($group['fields'] as $field): ?>
+                                                            <?php if ($field instanceof \B2BSalesKit\Modules\CustomFields\Core\B2BSK_Custom_Field) {
+                                                                $this->render_field_item($field);
+                                                            } else if (is_object($field) && isset($field->ID) && $this->field_manager) {
+                                                                // If it's a WP_Post object, try to get the B2BSK_Custom_Field object
+                                                                $custom_field_obj = $this->field_manager->get_field($field->ID);
+                                                                if ($custom_field_obj) {
+                                                                    $this->render_field_item($custom_field_obj);
+                                                                } else {
+                                                                    // Fallback for debugging if field object cannot be created
+                                                                    echo "<!-- DEBUG: Could not create B2BSK_Custom_Field object for ID: " . $field->ID . " -->";
+                                                                }
+                                                            } else {
+                                                                // Fallback for debugging if field is not an expected object type
+                                                                echo "<!-- DEBUG: Unexpected field type in group fields: " . print_r($field, true) . " -->";
+                                                            } ?>
+                                                        <?php endforeach; ?>
+                                                    </ul>
+                                                <?php else: ?>
+                                                    <div class="no-fields-notice">
+                                                        <p><?php $is_ungrouped ? _e('No ungrouped fields found.', 'b2b-sales-kit') : _e('No fields in this group. Drag fields here to add them.', 'b2b-sales-kit'); ?></p>
+                                                    </div>
+                                                <?php endif; ?>
+                                                
+                                                <?php if ($is_ungrouped && !empty($group['fields'])): ?>
+                                                    <p class="description">
+                                                        <?php _e('These fields are not assigned to any group. Drag them to a group above or create a new group for them.', 'b2b-sales-kit'); ?>
+                                                    </p>
+                                                <?php endif; ?>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    </div>
+                <?php endif; ?>
+            </div>
+
+        <?php if ($include_header): ?>
+        </div> <!-- Close .wrap -->
+        <?php else: ?>
+        </div> <!-- Close .b2bsk-group-management-content -->
+        <?php endif; ?>
+
+        <!-- Group Creation/Edit Modal -->
+        <div id="b2bsk-group-modal" class="b2bsk-modal" style="display: none;">
+            <div class="b2bsk-modal-overlay">
+                <div class="b2bsk-modal-content">
+                    <div class="b2bsk-modal-header">
+                        <h2 id="b2bsk-modal-title"><?php _e('Create Field Group', 'b2b-sales-kit'); ?></h2>
+                        <button type="button" class="b2bsk-modal-close">
+                            <span class="dashicons dashicons-no-alt"></span>
+                        </button>
+                    </div>
+                    <form id="b2bsk-group-form" class="b2bsk-modal-body">
+                        <input type="hidden" id="group-id" name="group_id" value="">
+                        <input type="hidden" id="group-context" name="context" value="<?php echo esc_attr($current_context); ?>">
+                        
+                        <table class="form-table">
+                            <tr>
+                                <th scope="row">
+                                    <label for="group-name"><?php _e('Group Name', 'b2b-sales-kit'); ?> <span class="required">*</span></label>
+                                </th>
+                                <td>
+                                    <input type="text" id="group-name" name="name" class="regular-text" required>
+                                    <p class="description"><?php _e('Enter a descriptive name for this field group', 'b2b-sales-kit'); ?></p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">
+                                    <label for="group-description"><?php _e('Description', 'b2b-sales-kit'); ?></label>
+                                </th>
+                                <td>
+                                    <textarea id="group-description" name="description" class="large-text" rows="3"></textarea>
+                                    <p class="description"><?php _e('Optional description for this group', 'b2b-sales-kit'); ?></p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">
+                                    <label for="group-color"><?php _e('Color', 'b2b-sales-kit'); ?></label>
+                                </th>
+                                <td>
+                                    <input type="color" id="group-color" name="color" value="#3498db">
+                                    <p class="description"><?php _e('Choose a color to identify this group', 'b2b-sales-kit'); ?></p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">
+                                    <label for="group-icon"><?php _e('Icon', 'b2b-sales-kit'); ?></label>
+                                </th>
+                                <td>
+                                    <select id="group-icon" name="icon" class="regular-text">
+                                        <option value="dashicons-groups"><?php _e('Groups', 'b2b-sales-kit'); ?></option>
+                                        <option value="dashicons-businessman"><?php _e('Contact', 'b2b-sales-kit'); ?></option>
+                                        <option value="dashicons-building"><?php _e('Company', 'b2b-sales-kit'); ?></option>
+                                        <option value="dashicons-location-alt"><?php _e('Address', 'b2b-sales-kit'); ?></option>
+                                        <option value="dashicons-phone"><?php _e('Phone', 'b2b-sales-kit'); ?></option>
+                                        <option value="dashicons-email"><?php _e('Email', 'b2b-sales-kit'); ?></option>
+                                        <option value="dashicons-cart"><?php _e('Order', 'b2b-sales-kit'); ?></option>
+                                        <option value="dashicons-money-alt"><?php _e('Payment', 'b2b-sales-kit'); ?></option>
+                                        <option value="dashicons-products"><?php _e('Shipping', 'b2b-sales-kit'); ?></option>
+                                        <option value="dashicons-portfolio"><?php _e('Project', 'b2b-sales-kit'); ?></option>
+                                        <option value="dashicons-calendar-alt"><?php _e('Schedule', 'b2b-sales-kit'); ?></option>
+                                        <option value="dashicons-admin-tools"><?php _e('Technical', 'b2b-sales-kit'); ?></option>
+                                        <option value="dashicons-info"><?php _e('Information', 'b2b-sales-kit'); ?></option>
+                                    </select>
+                                    <p class="description"><?php _e('Select an icon to represent this group', 'b2b-sales-kit'); ?></p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">
+                                    <label for="group-collapsible"><?php _e('Collapsible', 'b2b-sales-kit'); ?></label>
+                                </th>
+                                <td>
+                                    <label>
+                                        <input type="checkbox" id="group-collapsible" name="collapsible" value="yes" checked>
+                                        <?php _e('Allow this group to be collapsed in admin views', 'b2b-sales-kit'); ?>
+                                    </label>
+                                </td>
+                            </tr>
+                        </table>
+                    </form>
+                    <div class="b2bsk-modal-footer">
+                        <button type="button" class="button b2bsk-modal-cancel"><?php _e('Cancel', 'b2b-sales-kit'); ?></button>
+                        <button type="button" class="button button-primary b2bsk-save-group"><?php _e('Save Group', 'b2b-sales-kit'); ?></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <?php
+    }
+
+    /**
+     * Render a group item
+     * 
+     * @param \WP_Term $group Group term object
+     * @param string $context Current context
+     */
+    private function render_group_item($group, $context) {
+        if (!$this->group_manager) return;
+
+        $meta = $this->group_manager->get_group_meta($group->term_id);
+        $fields = $this->group_manager->get_group_fields($group->term_id);
+        $field_count = count($fields);
+
+        ?>
+        <div class="b2bsk-group-item" data-group-id="<?php echo intval($group->term_id); ?>">
+            <div class="b2bsk-group-header">
+                <div class="b2bsk-group-info">
+                    <span class="b2bsk-group-icon dashicons <?php echo esc_attr($meta['icon']); ?>" 
+                          style="color: <?php echo esc_attr($meta['color']); ?>"></span>
+                    <h3 class="b2bsk-group-title"><?php echo esc_html($group->name); ?></h3>
+                    <span class="b2bsk-field-count"><?php echo intval($field_count); ?> <?php _e('fields', 'b2b-sales-kit'); ?></span>
+                </div>
+                <div class="b2bsk-group-actions">
+                    <button type="button" class="button b2bsk-edit-group" data-group-id="<?php echo intval($group->term_id); ?>">
+                        <span class="dashicons dashicons-edit"></span>
+                        <?php _e('Edit', 'b2b-sales-kit'); ?>
+                    </button>
+                    <button type="button" class="button b2bsk-delete-group" data-group-id="<?php echo intval($group->term_id); ?>">
+                        <span class="dashicons dashicons-trash"></span>
+                        <?php _e('Delete', 'b2b-sales-kit'); ?>
+                    </button>
+                    <button type="button" class="button b2bsk-toggle-group" aria-expanded="true">
+                        <span class="dashicons dashicons-arrow-down-alt2"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <?php if (!empty($group->description)): ?>
+                <div class="b2bsk-group-description">
+                    <p><?php echo esc_html($group->description); ?></p>
+                </div>
+            <?php endif; ?>
+
+            <div class="b2bsk-group-content">
+                <div class="b2bsk-group-fields" data-group-id="<?php echo intval($group->term_id); ?>">
+                    <?php if (!empty($fields)): ?>
+                        <?php foreach ($fields as $field): ?>
+                            <?php $this->render_field_item($field); ?>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <div class="b2bsk-empty-group">
+                            <p><?php _e('No fields assigned to this group yet.', 'b2b-sales-kit'); ?></p>
+                            <p class="description"><?php _e('Drag fields from other groups or the ungrouped section.', 'b2b-sales-kit'); ?></p>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+        <?php
+    }
+
+    /**
+     * Render a field item
+     * 
+     * @param \B2BSalesKit\Modules\CustomFields\Core\B2BSK_Custom_Field $field Field object
+     */
+    private function render_field_item($field) {
+        $field_id = $field->get_id();
+        $field_title = $field->get_title();
+        $field_label = $field->get_label();
+        $field_type = $field->get_type();
+        $is_required = $field->is_required();
+        $is_enabled = $field->is_enabled();
+
+        ?>
+        <li class="field-item" data-field-id="<?php echo intval($field_id); ?>">
+            <span class="dashicons dashicons-move field-handle" title="<?php esc_attr_e('Drag to reorder or move to another group', 'b2b-sales-kit'); ?>"></span>
+            <div class="field-content">
+                <strong class="field-title"><?php echo esc_html($field_label ?: $field_title); ?></strong>
+                <span class="field-meta">
+                    (<?php echo esc_html(ucfirst($field_type)); ?>)
+                    <?php if ($is_required): ?>
+                        <span class="required-indicator"><?php _e('Required', 'b2b-sales-kit'); ?></span>
+                    <?php endif; ?>
+                    <?php if (!$is_enabled): ?>
+                        <span class="disabled-indicator"><?php _e('Disabled', 'b2b-sales-kit'); ?></span>
+                    <?php endif; ?>
+                </span>
+            </div>
+            <div class="field-actions">
+                <a href="<?php echo esc_url(get_edit_post_link($field_id)); ?>" 
+                   class="button button-small field-edit-btn" 
+                   title="<?php esc_attr_e('Edit Field', 'b2b-sales-kit'); ?>">
+                    <span class="dashicons dashicons-edit"></span>
+                    <?php _e('Edit', 'b2b-sales-kit'); ?>
+                </a>
+                <button type="button" 
+                        class="button button-small b2bsk-remove-field" 
+                        data-field-id="<?php echo intval($field_id); ?>"
+                        title="<?php esc_attr_e('Remove from Group', 'b2b-sales-kit'); ?>">
+                    <span class="dashicons dashicons-no-alt"></span>
+                    <?php _e('Remove', 'b2b-sales-kit'); ?>
+                </button>
+            </div>
+        </li>
+        <?php
+    }
+
+    /**
+     * AJAX: Create new group
+     */
+    public function ajax_create_group() {
+        check_ajax_referer('b2bsk_group_management', 'nonce');
+
+        if (!current_user_can('manage_woocommerce')) {
+            wp_die(__('Insufficient permissions'));
+        }
+
+        $name = sanitize_text_field(isset($_POST['name']) ? $_POST['name'] : '');
+        $context = sanitize_text_field(isset($_POST['context']) ? $_POST['context'] : '');
+        $description = sanitize_textarea_field(isset($_POST['description']) ? $_POST['description'] : '');
+        $color = sanitize_hex_color(isset($_POST['color']) ? $_POST['color'] : '#3498db');
+        $icon = sanitize_text_field(isset($_POST['icon']) ? $_POST['icon'] : 'dashicons-groups');
+        $collapsible = (isset($_POST['collapsible']) ? $_POST['collapsible'] : '') === 'yes' ? 'yes' : 'no';
+
+        if (empty($name) || empty($context)) {
+            wp_send_json_error(__('Name and context are required', 'b2b-sales-kit'));
+        }
+
+        if (!$this->group_manager) {
+            wp_send_json_error(__('Group manager not available', 'b2b-sales-kit'));
+        }
+
+        $result = $this->group_manager->create_group($name, $context, [
+            'description' => $description,
+            'color' => $color,
+            'icon' => $icon,
+            'collapsible' => $collapsible,
+        ]);
+
+        if (is_wp_error($result)) {
+            wp_send_json_error($result->get_error_message());
+        }
+
+        wp_send_json_success([
+            'group_id' => $result,
+            'message' => __('Group created successfully', 'b2b-sales-kit'),
+            'redirect' => admin_url('admin.php?page=b2bsk-field-groups&context=' . $context)
+        ]);
+    }
+
+    /**
+     * AJAX: Update group
+     */
+    public function ajax_update_group() {
+        check_ajax_referer('b2bsk_group_management', 'nonce');
+
+        if (!current_user_can('manage_woocommerce')) {
+            wp_die(__('Insufficient permissions'));
+        }
+
+        $group_id = intval(isset($_POST['group_id']) ? $_POST['group_id'] : 0);
+        $name = sanitize_text_field(isset($_POST['name']) ? $_POST['name'] : '');
+        $description = sanitize_textarea_field(isset($_POST['description']) ? $_POST['description'] : '');
+        $color = sanitize_hex_color(isset($_POST['color']) ? $_POST['color'] : '#3498db');
+        $icon = sanitize_text_field(isset($_POST['icon']) ? $_POST['icon'] : 'dashicons-groups');
+        $collapsible = (isset($_POST['collapsible']) ? $_POST['collapsible'] : '') === 'yes' ? 'yes' : 'no';
+
+        if (!$group_id || empty($name)) {
+            wp_send_json_error(__('Group ID and name are required', 'b2b-sales-kit'));
+        }
+
+        if (!$this->group_manager) {
+            wp_send_json_error(__('Group manager not available', 'b2b-sales-kit'));
+        }
+
+        $result = $this->group_manager->update_group($group_id, [
+            'name' => $name,
+            'description' => $description,
+            'color' => $color,
+            'icon' => $icon,
+            'collapsible' => $collapsible,
+        ]);
+
+        if (is_wp_error($result)) {
+            wp_send_json_error($result->get_error_message());
+        }
+
+        wp_send_json_success([
+            'message' => __('Group updated successfully', 'b2b-sales-kit')
+        ]);
+    }
+
+    /**
+     * AJAX: Delete group
+     */
+    public function ajax_delete_group() {
+        check_ajax_referer('b2bsk_group_management', 'nonce');
+
+        if (!current_user_can('manage_woocommerce')) {
+            wp_die(__('Insufficient permissions'));
+        }
+
+        $group_id = intval(isset($_POST['group_id']) ? $_POST['group_id'] : 0);
+        $reassign_to = intval(isset($_POST['reassign_to']) ? $_POST['reassign_to'] : 0);
+
+        if (!$group_id) {
+            wp_send_json_error(__('Group ID is required', 'b2b-sales-kit'));
+        }
+
+        if (!$this->group_manager) {
+            wp_send_json_error(__('Group manager not available', 'b2b-sales-kit'));
+        }
+
+        $result = $this->group_manager->delete_group($group_id, $reassign_to ?: null);
+
+        if (is_wp_error($result)) {
+            wp_send_json_error($result->get_error_message());
+        }
+
+        wp_send_json_success([
+            'message' => __('Group deleted successfully', 'b2b-sales-kit')
+        ]);
+    }
+
+    /**
+     * AJAX: Assign field to group
+     */
+    public function ajax_assign_field() {
+        check_ajax_referer('b2bsk_group_management', 'nonce');
+
+        if (!current_user_can('manage_woocommerce')) {
+            wp_die(__('Insufficient permissions'));
+        }
+
+        $field_id = intval(isset($_POST['field_id']) ? $_POST['field_id'] : 0);
+        $group_id = intval(isset($_POST['group_id']) ? $_POST['group_id'] : 0);
+
+        if (!$field_id) {
+            wp_send_json_error(__('Field ID is required', 'b2b-sales-kit'));
+        }
+
+        if (!$this->group_manager) {
+            wp_send_json_error(__('Group manager not available', 'b2b-sales-kit'));
+        }
+
+        if ($group_id === 0) {
+            // Remove from all groups (move to ungrouped)
+            $result = $this->group_manager->remove_field_from_groups($field_id);
+        } else {
+            $result = $this->group_manager->assign_field_to_group($field_id, $group_id);
+        }
+
+        if (is_wp_error($result)) {
+            wp_send_json_error($result->get_error_message());
+        } elseif ($result === false) {
+            wp_send_json_error(__('Failed to assign field', 'b2b-sales-kit'));
+        }
+
+        wp_send_json_success([
+            'message' => __('Field assignment updated', 'b2b-sales-kit')
+        ]);
+    }
+
+    /**
+     * AJAX: Remove field from group
+     */
+    public function ajax_remove_field() {
+        check_ajax_referer('b2bsk_group_management', 'nonce');
+
+        if (!current_user_can('manage_woocommerce')) {
+            wp_die(__('Insufficient permissions'));
+        }
+
+        $field_id = intval(isset($_POST['field_id']) ? $_POST['field_id'] : 0);
+
+        if (!$field_id) {
+            wp_send_json_error(__('Field ID is required', 'b2b-sales-kit'));
+        }
+
+        if (!$this->group_manager) {
+            wp_send_json_error(__('Group manager not available', 'b2b-sales-kit'));
+        }
+
+        $result = $this->group_manager->remove_field_from_groups($field_id);
+
+        if (!$result) {
+            wp_send_json_error(__('Failed to remove field from group', 'b2b-sales-kit'));
+        }
+
+        wp_send_json_success([
+            'message' => __('Field removed from group', 'b2b-sales-kit')
+        ]);
+    }
+
+    /**
+     * AJAX: Get group fields
+     */
+    public function ajax_get_group_fields() {
+        check_ajax_referer('b2bsk_group_management', 'nonce');
+
+        if (!current_user_can('manage_woocommerce')) {
+            wp_die(__('Insufficient permissions'));
+        }
+
+        $group_id = intval(isset($_POST['group_id']) ? $_POST['group_id'] : 0);
+
+        if (!$group_id) {
+            wp_send_json_error(__('Group ID is required', 'b2b-sales-kit'));
+        }
+
+        if (!$this->group_manager) {
+            wp_send_json_error(__('Group manager not available', 'b2b-sales-kit'));
+        }
+
+        $fields = $this->group_manager->get_group_fields($group_id);
+        $field_data = array();
+
+        foreach ($fields as $field) {
+            $field_dataarray() = array(
+                'id' => $field->get_id(),
+                'title' => $field->get_title(),
+                'label' => $field->get_label(),
+                'type' => $field->get_type(),
+                'required' => $field->is_required(),
+                'enabled' => $field->is_enabled(),
+            );
+        }
+
+        wp_send_json_success($field_data);
+    }
+
+    /**
+     * AJAX: Bulk assign fields
+     */
+    public function ajax_bulk_assign() {
+        check_ajax_referer('b2bsk_group_management', 'nonce');
+
+        if (!current_user_can('manage_woocommerce')) {
+            wp_die(__('Insufficient permissions'));
+        }
+
+        $field_ids = array_map('intval', isset($_POST['field_ids']) ? $_POST['field_ids'] : array());
+        $group_id = intval(isset($_POST['group_id']) ? $_POST['group_id'] : 0);
+
+        if (empty($field_ids)) {
+            wp_send_json_error(__('No fields specified', 'b2b-sales-kit'));
+        }
+
+        if (!$this->field_manager || !$this->group_manager) {
+            wp_send_json_error(__('Managers not available', 'b2b-sales-kit'));
+        }
+
+        if ($group_id === 0) {
+            // Remove from all groups
+            $assigned_count = 0;
+            foreach ($field_ids as $field_id) {
+                if ($this->group_manager->remove_field_from_groups($field_id)) {
+                    $assigned_count++;
+                }
+            }
+        } else {
+            $assigned_count = $this->field_manager->bulk_assign_to_group($field_ids, $group_id);
+        }
+
+        wp_send_json_success([
+            'assigned_count' => $assigned_count,
+            'message' => sprintf(_n('%d field updated', '%d fields updated', $assigned_count, 'b2b-sales-kit'), $assigned_count)
+        ]);
+    }
+
+    /**
+     * AJAX: Update group order
+     */
+    public function ajax_update_group_order() {
+        check_ajax_referer('b2bsk_group_management', 'nonce');
+
+        if (!current_user_can('manage_woocommerce')) {
+            wp_die(__('Insufficient permissions'));
+        }
+
+        $group_order = array_map('intval', isset($_POST['group_order']) ? $_POST['group_order'] : array());
+        $context = sanitize_text_field(isset($_POST['context']) ? $_POST['context'] : '');
+
+        if (empty($group_order) || empty($context)) {
+            wp_send_json_error(__('Group order and context are required', 'b2b-sales-kit'));
+        }
+
+        if (!$this->group_manager) {
+            wp_send_json_error(__('Group manager not available', 'b2b-sales-kit'));
+        }
+
+        $updated_count = 0;
+        foreach ($group_order as $index => $group_id) {
+            $new_order = ($index + 1) * 10;
+            $result = $this->group_manager->update_group($group_id, [
+                'sort_order' => $new_order
+            ]);
+
+            if ($result === true) {
+                $updated_count++;
+            }
+        }
+
+        wp_send_json_success([
+            'updated_count' => $updated_count,
+            'message' => __('Group order updated', 'b2b-sales-kit')
+        ]);
+    }
+
+    /**
+     * AJAX: Update field order within a group
+     */
+    public function ajax_update_field_order() {
+        check_ajax_referer('b2bsk_group_management', 'nonce');
+
+        if (!current_user_can('manage_woocommerce')) {
+            wp_die(__('Insufficient permissions'));
+        }
+
+        $group_id = intval(isset($_POST['group_id']) ? $_POST['group_id'] : 0);
+        $field_order = array_map('intval', isset($_POST['field_order']) ? $_POST['field_order'] : array());
+
+        if (empty($field_order)) {
+            wp_send_json_error(__('Field order is required', 'b2b-sales-kit'));
+        }
+
+        if (!$this->field_manager) {
+            wp_send_json_error(__('Field manager not available', 'b2b-sales-kit'));
+        }
+
+        // Update field order for each field
+        $updated_count = 0;
+        foreach ($field_order as $index => $field_id) {
+            $new_order = ($index + 1) * 10;
+            $result = update_post_meta($field_id, '_b2bsk_field_sort_order', $new_order);
+            
+            if ($result !== false) {
+                $updated_count++;
+            }
+        }
+
+        wp_send_json_success([
+            'updated_count' => $updated_count,
+            'message' => __('Field order updated', 'b2b-sales-kit')
+        ]);
+    }
+
+    /**
+     * AJAX: Search fields within groups
+     */
+    public function ajax_group_field_search() {
+        check_ajax_referer('b2bsk_group_management', 'nonce');
+
+        if (!current_user_can('manage_woocommerce')) {
+            wp_die(__('Insufficient permissions'));
+        }
+
+        $search_query = sanitize_text_field(isset($_POST['query']) ? $_POST['query'] : '');
+        $context = sanitize_text_field(isset($_POST['context']) ? $_POST['context'] : '');
+        $filters = json_decode(stripslashes(isset($_POST['filters']) ? $_POST['filters'] : '{}'), true);
+
+        if (empty($context)) {
+            wp_send_json_error(__('Context is required', 'b2b-sales-kit'));
+        }
+
+        if (!$this->field_manager || !$this->group_manager) {
+            wp_send_json_error(__('Field or group manager not available', 'b2b-sales-kit'));
+        }
+
+        // Build search parameters
+        $search_params = [
+            'search' => $search_query,
+            'context' => $context,
+            'field_type' => $filters['field_type'] ? 'all',
+            'required' => $filters['required'] ? 'all',
+            'status' => $filters['status'] ? 'all'
+        ];
+
+        // Get all fields matching criteria
+        $all_matching_fields = $this->search_fields_with_criteria($search_params);
+        
+        // Organize results by groups
+        $results = [
+            'groups' => array(),
+            'ungrouped' => array(),
+            'total_matches' => count($all_matching_fields),
+            'query' => $search_query
+        ];
+
+        // Get groups for context
+        $groups = $this->group_manager->get_groups_by_context($context);
+        
+        foreach ($groups as $group) {
+            $group_fields = array();
+            foreach ($all_matching_fields as $field) {
+                if ($this->field_belongs_to_group($field, $group->term_id)) {
+                    $group_fieldsarray() = $field;
+                }
+            }
+            
+            if (!empty($group_fields)) {
+                $results['groups']array() = array(
+                    'id' => $group->term_id,
+                    'name' => $group->name,
+                    'description' => $group->description ? '',
+                    'fields' => $group_fields,
+                    'field_count' => count($group_fields)
+                );
+            }
+        }
+
+        // Find ungrouped matching fields
+        foreach ($all_matching_fields as $field) {
+            if (!$this->field_has_groups($field)) {
+                $results['ungrouped']array() = $field;
+            }
+        }
+
+        // Generate HTML for the filtered results
+        $html = $this->render_search_results($results, $search_params);
+
+        wp_send_json_success([
+            'html' => $html,
+            'total_matches' => $results['total_matches'],
+            'query' => $search_query,
+            'filters_active' => $this->has_active_filters($search_params)
+        ]);
+    }
+
+    /**
+     * Search fields with criteria
+     * 
+     * @param array $search_params Search parameters
+     * @return array Matching fields
+     */
+    private function search_fields_with_criteria($search_params) {
+        $args = [
+            'post_type' => 'b2bsk_custom_field',
+            'post_status' => 'publish',
+            'posts_per_page' => -1,
+            'meta_query' => [
+                'relation' => 'AND'
+            ]
+        ];
+
+        // Context filter
+        $args['meta_query']array() = array(
+            'key' => '_b2bsk_field_context',
+            'value' => $search_params['context'],
+            'compare' => '='
+        );
+
+        // Text search
+        if (!empty($search_params['search'])) {
+            $args['s'] = $search_params['search'];
+        }
+
+        // Field type filter
+        if (!empty($search_params['field_type']) && $search_params['field_type'] !== 'all') {
+            $args['meta_query']array() = array(
+                'key' => '_b2bsk_field_type',
+                'value' => $search_params['field_type'],
+                'compare' => '='
+            ];
+        }
+
+        // Required filter
+        if (!empty($search_params['required']) && $search_params['required'] !== 'all') {
+            $args['meta_query']array() = array(
+                'key' => '_b2bsk_field_required',
+                'value' => $search_params['required'],
+                'compare' => '='
+            ];
+        }
+
+        // Status filter
+        if (!empty($search_params['status']) && $search_params['status'] !== 'all') {
+            $args['meta_query']array() = array(
+                'key' => '_b2bsk_field_enabled',
+                'value' => $search_params['status'],
+                'compare' => '='
+            ];
+        }
+
+        $query = new \WP_Query($args);
+        return $query->posts;
+    }
+
+    /**
+     * Check if field belongs to group
+     * 
+     * @param \WP_Post $field Field post object
+     * @param int $group_id Group ID
+     * @return bool Field belongs to group
+     */
+    private function field_belongs_to_group($field, $group_id) {
+        $field_groups = wp_get_object_terms($field->ID, 'b2bsk_field_group', ['fields' => 'ids']);
+        return !is_wp_error($field_groups) && in_array($group_id, $field_groups);
+    }
+
+    /**
+     * Check if field has any groups
+     * 
+     * @param \WP_Post $field Field post object
+     * @return bool Field has groups
+     */
+    private function field_has_groups($field) {
+        $field_groups = wp_get_object_terms($field->ID, 'b2bsk_field_group');
+        return !is_wp_error($field_groups) && !empty($field_groups);
+    }
+
+    /**
+     * Check if there are active filters
+     * 
+     * @param array $search_params Search parameters
+     * @return bool Has active filters
+     */
+    private function has_active_filters($search_params) {
+        return (
+            !empty($search_params['search']) ||
+            ($search_params['field_type'] !== 'all') ||
+            ($search_params['required'] !== 'all') ||
+            ($search_params['status'] !== 'all')
+        );
+    }
+
+    /**
+     * Render search results HTML
+     * 
+     * @param array $results Search results
+     * @param array $search_params Search parameters
+     * @return string HTML output
+     */
+    private function render_search_results($results, $search_params) {
+        ob_start();
+        
+        if ($results['total_matches'] === 0) {
+            ?>
+            <div class="b2bsk-no-results">
+                <div class="b2bsk-no-results-icon">
+                    <span class="dashicons dashicons-search"></span>
+                </div>
+                <h3><?php _e('No fields found', 'b2b-sales-kit'); ?></h3>
+                <?php if (!empty($search_params['search'])): ?>
+                    <p><?php printf(__('No fields match "%s" with the current filters.', 'b2b-sales-kit'), esc_html($search_params['search'])); ?></p>
+                <?php else: ?>
+                    <p><?php _e('No fields match the current filters.', 'b2b-sales-kit'); ?></p>
+                <?php endif; ?>
+            </div>
+            <?php
+        } else {
+            ?>
+            <div class="b2bsk-search-results-container">
+                <!-- Groups with matching fields -->
+                <?php foreach ($results['groups'] as $group_data): ?>
+                    <div class="b2bsk-group-item search-result" data-group-id="<?php echo esc_attr($group_data['id']); ?>">
+                        <div class="b2bsk-group-header">
+                            <div class="b2bsk-group-info">
+                                <span class="b2bsk-group-icon dashicons dashicons-category"></span>
+                                <h3 class="b2bsk-group-title"><?php echo esc_html($group_data['name']); ?></h3>
+                                <span class="b2bsk-field-count"><?php echo intval($group_data['field_count']); ?> <?php _e('matching fields', 'b2b-sales-kit'); ?></span>
+                                <?php if (!empty($search_params['search'])): ?>
+                                    <span class="b2bsk-search-highlight"><?php _e('Search results', 'b2b-sales-kit'); ?></span>
+                                <?php endif; ?>
+                            </div>
+                            <div class="b2bsk-group-actions">
+                                <button type="button" class="button b2bsk-toggle-group" aria-expanded="true">
+                                    <span class="dashicons dashicons-arrow-down-alt2"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="b2bsk-group-content">
+                            <div class="b2bsk-group-fields" data-group-id="<?php echo esc_attr($group_data['id']); ?>">
+                                <?php foreach ($group_data['fields'] as $field): ?>
+                                    <?php $this->render_filtered_field_item($field, $search_params['search']); ?>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+
+                <!-- Ungrouped matching fields -->
+                <?php if (!empty($results['ungrouped'])): ?>
+                    <div class="b2bsk-group-item ungrouped-fields search-result" data-group-id="0">
+                        <div class="b2bsk-group-header">
+                            <div class="b2bsk-group-info">
+                                <span class="b2bsk-group-icon dashicons dashicons-category"></span>
+                                <h3 class="b2bsk-group-title"><?php _e('Ungrouped Fields', 'b2b-sales-kit'); ?></h3>
+                                <span class="b2bsk-field-count"><?php echo count($results['ungrouped']); ?> <?php _e('matching fields', 'b2b-sales-kit'); ?></span>
+                                <?php if (!empty($search_params['search'])): ?>
+                                    <span class="b2bsk-search-highlight"><?php _e('Search results', 'b2b-sales-kit'); ?></span>
+                                <?php endif; ?>
+                            </div>
+                            <div class="b2bsk-group-actions">
+                                <button type="button" class="button b2bsk-toggle-group" aria-expanded="true">
+                                    <span class="dashicons dashicons-arrow-down-alt2"></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="b2bsk-group-content">
+                            <div class="b2bsk-group-fields" data-group-id="0">
+                                <?php foreach ($results['ungrouped'] as $field): ?>
+                                    <?php $this->render_filtered_field_item($field, $search_params['search']); ?>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+                    </div>
+                <?php endif; ?>
+            </div>
+            <?php
+        }
+        
+        return ob_get_clean();
+    }
+
+    /**
+     * Render filtered field item with search highlighting
+     * 
+     * @param \WP_Post $field Field post object
+     * @param string $search_query Search query for highlighting
+     */
+    private function render_filtered_field_item($field, $search_query = '') {
+        $field_id = $field->ID;
+        $field_title = $field->post_title;
+        $field_label = get_post_meta($field_id, '_b2bsk_field_label', true) ?: $field_title;
+        $field_type = get_post_meta($field_id, '_b2bsk_field_type', true);
+        $required = get_post_meta($field_id, '_b2bsk_field_required', true) === 'yes';
+        $enabled = get_post_meta($field_id, '_b2bsk_field_enabled', true) !== 'no';
+        
+        // Highlight search terms
+        if (!empty($search_query)) {
+            $field_title = $this->highlight_search_terms($field_title, $search_query);
+            $field_label = $this->highlight_search_terms($field_label, $search_query);
+        }
+        
+        ?>
+        <div class="b2bsk-field-item search-result-field" data-field-id="<?php echo esc_attr($field_id); ?>">
+            <div class="b2bsk-field-info">
+                <div class="b2bsk-field-title"><?php echo $field_title; ?></div>
+                <?php if ($field_label !== strip_tags($field_title)): ?>
+                    <div class="b2bsk-field-label"><?php echo $field_label; ?></div>
+                <?php endif; ?>
+                <div class="b2bsk-field-meta">
+                    <span class="b2bsk-field-type"><?php echo esc_html(ucfirst($field_type)); ?></span>
+                    <?php if ($required): ?>
+                        <span class="b2bsk-field-required"><?php _e('Required', 'b2b-sales-kit'); ?></span>
+                    <?php endif; ?>
+                    <?php if (!$enabled): ?>
+                        <span class="b2bsk-field-disabled"><?php _e('Disabled', 'b2b-sales-kit'); ?></span>
+                    <?php endif; ?>
+                </div>
+            </div>
+            <div class="b2bsk-field-actions">
+                <a href="<?php echo esc_url(get_edit_post_link($field_id)); ?>" class="button button-small">
+                    <?php _e('Edit', 'b2b-sales-kit'); ?>
+                </a>
+            </div>
+        </div>
+        <?php
+    }
+
+    /**
+     * Highlight search terms in text
+     * 
+     * @param string $text Text to highlight
+     * @param string $search_query Search query
+     * @return string Highlighted text
+     */
+    private function highlight_search_terms($text, $search_query) {
+        if (empty($search_query)) {
+            return $text;
+        }
+        
+        $highlighted = preg_replace(
+            '/(' . preg_quote($search_query, '/') . ')/i',
+            '<mark class="b2bsk-search-highlight">$1</mark>',
+            $text
+        );
+        
+        return $highlighted ?: $text;
+    }
+}

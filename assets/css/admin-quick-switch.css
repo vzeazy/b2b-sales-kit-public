@@ -1,0 +1,196 @@
+/**
+ * Admin Quick Switch CSS
+ * 
+ * Minimal styling that works with native WordPress admin bar
+ */
+
+/* Icon styling */
+#wp-admin-bar-b2bsk-quick-switch .ab-icon {
+    float: left;
+    width: 20px;
+    height: 20px;
+    margin-right: 6px;
+    margin-top: 4px;
+}
+
+#wp-admin-bar-b2bsk-quick-switch .ab-icon:before {
+    content: '\f110';
+    font-family: dashicons;
+    font-size: 20px;
+    color: #82878c;
+}
+
+#wp-admin-bar-b2bsk-quick-switch:hover .ab-icon:before {
+    color: #00b9eb;
+}
+
+/* Divider styling */
+#wp-admin-bar-b2bsk-divider > .ab-item {
+    height: 1px !important;
+    min-height: 0 !important;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 4px 0;
+    cursor: default;
+}
+
+/* Search trigger link */
+#wp-admin-bar-b2bsk-switch-search > .ab-item:before {
+    content: '🔍 ';
+}
+
+/* B2B Badge */
+.b2bsk-b2b-badge {
+    background: #2271b1;
+    color: #fff;
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-size: 10px;
+    margin-left: 5px;
+    display: inline-block;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+/* Group Badge */
+.b2bsk-group-badge {
+    color: #72aee6;
+    font-size: 11px;
+    margin-left: 5px;
+}
+
+/* Stop Impersonation styling */
+#wp-admin-bar-b2bsk-switch-back > .ab-item {
+    background: rgba(214, 54, 56, 0.1);
+}
+
+#wp-admin-bar-b2bsk-switch-back > .ab-item:hover {
+    background: #d63638 !important;
+    color: #fff !important;
+}
+
+/* Search Modal Overlay */
+.b2bsk-search-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 999999;
+}
+
+.b2bsk-search-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Search Modal Content */
+.b2bsk-search-modal-content {
+    background: #fff;
+    border-radius: 8px;
+    padding: 30px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+}
+
+.b2bsk-search-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 24px;
+    color: #666;
+    cursor: pointer;
+    line-height: 1;
+    padding: 5px;
+}
+
+.b2bsk-search-modal-close:hover {
+    color: #000;
+}
+
+.b2bsk-search-modal h3 {
+    margin: 0 0 20px 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.b2bsk-search-modal input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 16px;
+    border: 2px solid #dcdcde;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.b2bsk-search-modal input:focus {
+    border-color: #2271b1;
+    outline: none;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+.b2bsk-search-results {
+    max-height: 400px;
+    overflow-y: auto;
+    margin: 0 -30px -30px;
+    border-top: 1px solid #dcdcde;
+}
+
+.b2bsk-customer-item {
+    padding: 15px 30px;
+    border-bottom: 1px solid #f0f0f1;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.b2bsk-customer-item:hover {
+    background: #f6f7f7;
+}
+
+.b2bsk-customer-item:last-child {
+    border-bottom: none;
+}
+
+.b2bsk-customer-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: #1d2327;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.b2bsk-customer-details {
+    color: #646970;
+    font-size: 13px;
+}
+
+.b2bsk-no-results {
+    text-align: center;
+    padding: 40px;
+    color: #646970;
+}
+
+/* Recent customers - cleaner without borders */
+#wp-admin-bar-b2bsk-quick-switch .ab-submenu .b2bsk-recent-customer-item > .ab-item {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+/* No customers message */
+#wp-admin-bar-b2bsk-no-recent > .ab-item {
+    color: #72aee6 !important;
+    font-style: italic;
+}
+
+/* Mobile responsive */
+@media screen and (max-width: 782px) {
+    .b2bsk-search-modal-content {
+        margin: 20px;
+        width: calc(100% - 40px);
+    }
+}

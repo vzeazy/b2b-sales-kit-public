@@ -1,0 +1,749 @@
+/**
+ * Modern Organize Tab CSS
+ *
+ * Card-based drag-and-drop field organization interface
+ * Following WordPress admin design patterns with modern aesthetics
+ *
+ * @package B2BSalesKit
+ * @subpackage Modules\CustomFields\Assets
+ */
+
+/* Main container with modern layout */
+.b2bsk-organize-container {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 24px;
+    margin: 24px 0;
+    min-height: 600px;
+}
+
+/* Panel structure matching dashboard widgets */
+.b2bsk-organize-panel {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
+
+.b2bsk-organize-panel:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* Panel header matching dashboard widget style */
+.b2bsk-panel-header {
+    background: #f9f9f9;
+    color: #23282d;
+    padding: 15px 20px;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #ccd0d4;
+    line-height: 1.4;
+}
+
+.b2bsk-panel-header .dashicons {
+    font-size: 16px;
+    color: #50575e;
+}
+
+.b2bsk-panel-count {
+    background: #f0f0f1;
+    color: #50575e;
+    padding: 4px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-left: auto;
+}
+
+.b2bsk-panel-body {
+    flex: 1;
+    padding: 20px;
+    background: #fff;
+    min-height: 400px;
+    overflow-y: auto;
+}
+
+/* Modern drop zones with elegant styling */
+.b2bsk-drop-zone {
+    min-height: 48px;
+    height: 48px;
+    width: 100%;
+    border: 2px dashed #c3c4c7;
+    background: #f9f9f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #646970;
+    margin: 0 0 8px 0;
+    border-radius: 24px;
+    flex-direction: row;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.b2bsk-drop-zone::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, rgba(34, 113, 177, 0.05) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.b2bsk-drop-zone.ui-droppable-hover,
+.b2bsk-drop-zone.active {
+    border-color: #2271b1;
+    background: #f0f6fc;
+    color: #2271b1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(34, 113, 177, 0.2);
+}
+
+.b2bsk-drop-zone.active::before {
+    opacity: 1;
+}
+
+.b2bsk-drop-zone .dashicons {
+    font-size: 16px;
+    opacity: 0.6;
+    transition: transform 0.3s ease;
+}
+
+.b2bsk-drop-zone.active .dashicons {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+/* Group cards matching widget style */
+.b2bsk-group-container {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+    transition: all 0.2s ease;
+    overflow: hidden;
+}
+
+.b2bsk-group-container:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transform: translateY(-1px);
+}
+
+.b2bsk-group-container:last-child {
+    margin-bottom: 0;
+}
+
+/* Group header matching widget header style */
+.b2bsk-group-header {
+    background: #f9f9f9;
+    padding: 12px 16px;
+    border-bottom: 1px solid #ccd0d4;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.b2bsk-group-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #50575e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.b2bsk-group-tag .b2bsk-group-icon {
+    display: inline-flex;
+}
+
+.b2bsk-group-header strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #23282d;
+}
+
+.b2bsk-group-header .b2bsk-panel-count {
+    background: #f0f0f1;
+    color: #50575e;
+    padding: 4px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    margin-left: 8px;
+}
+
+.b2bsk-group-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 4px;
+}
+
+/* Group fields container */
+.b2bsk-group-fields {
+    min-height: 60px;
+    padding: 12px;
+    background: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-content: flex-start;
+}
+
+/* Modern field chips - the star of the show! */
+.b2bsk-organize-field {
+    display: inline-flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 8px 12px;
+    gap: 8px;
+    cursor: default !important; /* Override jQuery UI sortable cursor */
+    transition: all 0.2s ease;
+    position: relative;
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.b2bsk-organize-field:hover {
+    background: #f8f9fa;
+    border-color: #2271b1;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(34, 113, 177, 0.15);
+}
+
+.b2bsk-organize-field:active {
+    transform: scale(0.98);
+}
+
+/* Field info layout for chips */
+.b2bsk-organize-field .b2bsk-field-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0; /* Allow text truncation */
+}
+
+.b2bsk-organize-field .b2bsk-field-title {
+    color: #1d2327;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+.b2bsk-organize-field .b2bsk-field-type {
+    color: #646970;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+}
+
+/* Field metadata as compact badges */
+.b2bsk-organize-field .b2bsk-field-meta {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin-left: 4px;
+}
+
+/* Modern field badges as tiny dots and icons */
+.b2bsk-field-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 600;
+    position: relative;
+    border: 2px solid transparent;
+}
+
+.b2bsk-field-badge.required {
+    background: #d63638;
+    color: #fff;
+}
+
+.b2bsk-field-badge.optional {
+    background: #dba617;
+    color: #fff;
+}
+
+.b2bsk-field-badge.disabled {
+    background: #646970;
+    color: #fff;
+}
+
+/* Use text instead of trying to fit letters in circles */
+.b2bsk-field-badge.required::after {
+    content: '!';
+}
+
+.b2bsk-field-badge.optional::after {
+    content: '?';
+}
+
+.b2bsk-field-badge.disabled::after {
+    content: '×';
+}
+
+/* Modern sortable states with elegant animations */
+.b2bsk-organize-field.ui-sortable-helper {
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    border: 2px solid #2271b1;
+    border-radius: 20px;
+    transform: rotate(3deg) scale(1.05);
+    z-index: 1000;
+    opacity: 0.9;
+}
+
+.b2bsk-organize-field.ui-sortable-placeholder,
+.b2bsk-organize-placeholder {
+    background: linear-gradient(45deg, #f0f6fc 25%, transparent 25%), 
+                linear-gradient(-45deg, #f0f6fc 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #f0f6fc 75%), 
+                linear-gradient(-45deg, transparent 75%, #f0f6fc 75%);
+    background-size: 8px 8px;
+    background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
+    border: 2px dashed #2271b1;
+    border-radius: 20px;
+    height: 36px;
+    width: 120px;
+    margin: 4px;
+    display: inline-block;
+    visibility: visible !important;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* Modern drag handle */
+.b2bsk-organize-field .b2bsk-sort-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    color: #c3c4c7;
+    cursor: grab !important; /* Override jQuery UI sortable cursor */
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.b2bsk-organize-field .b2bsk-sort-handle:hover {
+    background: #f0f0f1;
+    color: #2271b1;
+    cursor: grab !important; /* Maintain grab cursor on hover */
+}
+
+.b2bsk-organize-field .b2bsk-sort-handle:active {
+    cursor: grabbing !important; /* Override jQuery UI sortable cursor while dragging */
+    background: #e0e0e0;
+}
+
+.b2bsk-organize-field .b2bsk-sort-handle .dashicons {
+    font-size: 12px;
+    width: 12px;
+    height: 12px;
+}
+
+/* Field type icon */
+.b2bsk-field-type-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background: #f6f7f7;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-right: 2px;
+}
+
+.b2bsk-field-type-icon .dashicons {
+    font-size: 12px;
+    width: 12px;
+    height: 12px;
+    color: #646970;
+}
+
+/* Order number as a tiny badge */
+.b2bsk-organize-field .b2bsk-order-number {
+    background: #f0f0f1;
+    color: #646970;
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 600;
+    min-width: 16px;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* Modern empty states with illustrations */
+.b2bsk-empty-state {
+    padding: 60px 20px;
+    text-align: center;
+    color: #646970;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #f1f3f4 100%);
+    border: 2px dashed #e0e0e0;
+}
+
+.b2bsk-empty-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    opacity: 0.4;
+    color: #2271b1;
+    text-shadow: 0 2px 4px rgba(34, 113, 177, 0.1);
+}
+
+.b2bsk-empty-state h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1d2327;
+    margin: 0 0 8px 0;
+}
+
+.b2bsk-empty-state p {
+    font-size: 14px;
+    color: #646970;
+    margin: 0 0 20px 0;
+    line-height: 1.5;
+}
+
+/* Modern responsive design */
+@media (max-width: 1400px) {
+    .b2bsk-organize-container {
+        grid-template-columns: 320px 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .b2bsk-organize-container {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 16px;
+    }
+    
+    .b2bsk-organize-panel {
+        max-height: 400px;
+    }
+    
+    .b2bsk-panel-body {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .b2bsk-organize-container {
+        margin: 16px 0;
+        padding: 12px;
+    }
+    
+    .b2bsk-organize-field {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+    
+    .b2bsk-organize-field .b2bsk-field-title {
+        font-size: 12px;
+        max-width: 150px;
+    }
+    
+    .b2bsk-group-fields {
+        padding: 8px;
+        gap: 6px;
+    }
+}
+
+/* Context badges with modern styling */
+.b2bsk-context-badge {
+    padding: 3px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.b2bsk-context-badge.b2bsk-context-registration {
+    background: #e7f3ff;
+    color: #0073aa;
+    border: 1px solid #b3d9ff;
+}
+
+.b2bsk-context-badge.b2bsk-context-checkout {
+    background: #fff2e7;
+    color: #d63638;
+    border: 1px solid #ffb3b3;
+}
+
+.b2bsk-context-badge.b2bsk-context-quote {
+    background: #f0fff0;
+    color: #00a32a;
+    border: 1px solid #b3ffb3;
+}
+
+/* Modern loading state */
+.b2bsk-organize-container.b2bsk-loading {
+    position: relative;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.b2bsk-organize-container.b2bsk-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #2271b1;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Modern notice styling */
+.b2bsk-organize-notice {
+    margin: 16px 0;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Group actions with modern buttons */
+.b2bsk-group-actions .button-link {
+    padding: 6px;
+    color: #646970;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    margin-left: 4px;
+}
+
+.b2bsk-group-actions .button-link:hover {
+    color: #2271b1;
+    background: #f0f0f1;
+}
+
+.b2bsk-group-actions .b2bsk-delete-group:hover {
+    color: #d63638;
+    background: #f6f7f7;
+}
+
+.b2bsk-group-actions .button-link .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+/* Create group button matching standard style */
+.b2bsk-create-group-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0f0f1;
+    border: 1px solid #c3c4c7;
+    color: #50575e;
+    border-radius: 3px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.b2bsk-create-group-btn:hover {
+    background: #f6f7f7;
+    border-color: #8c8f94;
+    color: #2c3338;
+    transform: translateY(-1px);
+}
+
+.b2bsk-create-group-btn .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+
+/* Drop target highlighting with modern animation */
+.b2bsk-group-fields.drop-target {
+    background: linear-gradient(135deg, #f0f6fc 0%, #e3f2fd 100%);
+    border: 2px dashed #2271b1;
+    border-radius: 8px;
+    transform: scale(1.02);
+    transition: all 0.3s ease;
+}
+
+/* Ungrouped fields with chip layout */
+.b2bsk-ungrouped-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-content: flex-start;
+    min-height: 60px;
+    padding: 8px;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+/* Enhanced sortable helper */
+.ui-sortable-helper.b2bsk-organize-field {
+    z-index: 9999 !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3) !important;
+    border: 2px solid #2271b1 !important;
+    background: #fff !important;
+}
+
+/* Modern scrollbars for webkit browsers */
+.b2bsk-panel-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.b2bsk-panel-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.b2bsk-panel-body::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.b2bsk-panel-body::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* View switcher styling for organize tab - keeping functional blue for active state */
+.view-organize.current {
+    background: #2271b1;
+    color: #fff;
+}
+
+.view-organize:hover {
+    background: #135e96;
+    color: #fff;
+}
+
+.view-organize .dashicons {
+    color: inherit;
+}
+
+/* Ensure dashicon is white when organize view is active */
+.view-organize.current .dashicons {
+    color: #fff !important;
+}
+
+/* Ensure view switcher is visible */
+.b2bsk-view-switch-wrapper {
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* Organize tab specific header styling */
+.b2bsk-organize-tab-wrapper .b2bsk-view-switch-wrapper {
+    margin-bottom: 20px;
+}
+
+/* Group drag handle styling */
+.b2bsk-group-drag-handle {
+    color: #8c8f94 !important;
+    cursor: move;
+    margin-right: 8px;
+    transition: color 0.2s ease;
+}
+
+.b2bsk-group-drag-handle:hover {
+    color: #2271b1 !important;
+}
+
+.b2bsk-group-container:hover .b2bsk-group-drag-handle {
+    color: #2271b1 !important;
+}
+
+/* Group placeholder for drag and drop */
+.b2bsk-group-placeholder {
+    border: 2px dashed #2271b1;
+    background: rgba(34, 113, 177, 0.1);
+    margin: 8px 0;
+    border-radius: 4px;
+    min-height: 80px;
+    position: relative;
+}
+
+.b2bsk-group-placeholder:before {
+    content: "Drop group here";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #2271b1;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+/* Group container when being dragged */
+.b2bsk-group-container.ui-sortable-helper {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    background: #fff;
+    border: 1px solid #2271b1;
+    transform: rotate(3deg);
+    opacity: 0.9;
+    z-index: 1000;
+}
+
+/* Smooth transitions for group reordering */
+.b2bsk-group-container {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.b2bsk-group-container:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Required asterisk styling - red color */
+.required-asterisk {
+    color: #d63638;
+    font-weight: bold;
+    margin-left: 2px;
+}

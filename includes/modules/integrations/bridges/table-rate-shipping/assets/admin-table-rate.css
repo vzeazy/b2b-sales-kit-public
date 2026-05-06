@@ -1,0 +1,99 @@
+/**
+ * B2B Sales Kit Table Rate Shipping Admin Styles
+ */
+
+/* Group settings table */
+.b2bsk-group-shipping-table {
+	margin-top: 20px;
+	border-collapse: collapse;
+}
+
+.b2bsk-group-shipping-table th {
+	font-weight: 600;
+	background: #f8f9fa;
+}
+
+.b2bsk-group-shipping-table td,
+.b2bsk-group-shipping-table th {
+	padding: 12px;
+	vertical-align: middle;
+}
+
+.b2bsk-group-shipping-table tbody tr:nth-child(even) {
+	background: #f9f9f9;
+}
+
+.b2bsk-group-shipping-table input[type="number"] {
+	width: 100%;
+	max-width: 100px;
+}
+
+.b2bsk-group-shipping-table select {
+	width: 120px;
+	margin-right: 8px;
+}
+
+/* B2B shipping settings section */
+.b2bsk-shipping-settings {
+	margin-top: 30px;
+	padding: 20px;
+	background: #f8f9fa;
+	border: 1px solid #e1e1e1;
+	border-radius: 4px;
+}
+
+.b2bsk-shipping-settings h3 {
+	margin-top: 0;
+	color: #23282d;
+}
+
+/* Modifier type field */
+.b2b-modifier-type {
+	display: inline-block !important;
+	width: auto !important;
+	margin-right: 10px;
+}
+
+/* B2B groups badge in shipping zones */
+.b2b-groups-badge {
+	display: inline-block;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* Group meta box styles */
+.b2bsk-group-shipping-settings .form-table th {
+	width: 200px;
+}
+
+.b2bsk-group-shipping-settings input[type="number"] {
+	margin-left: 10px;
+}
+
+/* Shipping method settings */
+.woocommerce-shipping-method-settings .b2bsk-notice {
+	margin: 20px 0;
+	padding: 12px;
+	background: #fff3cd;
+	border: 1px solid #ffeeba;
+	border-radius: 4px;
+	color: #856404;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 782px) {
+	.b2bsk-group-shipping-table {
+		font-size: 14px;
+	}
+	
+	.b2bsk-group-shipping-table td,
+	.b2bsk-group-shipping-table th {
+		padding: 8px;
+	}
+	
+	.b2bsk-group-shipping-table input[type="number"],
+	.b2bsk-group-shipping-table select {
+		width: 100%;
+		margin-bottom: 5px;
+	}
+}

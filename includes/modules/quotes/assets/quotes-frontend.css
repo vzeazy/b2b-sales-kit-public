@@ -1,0 +1,104 @@
+/*!
+ * B2B Sales Kit Quotes Module - Minimal Styles
+ * Uses only WooCommerce native classes with minimal additions
+ * Version: 3.0.0
+ */
+
+/* ==========================================================================
+   Quote-specific additions only
+   Everything else inherits from WooCommerce/theme
+   ========================================================================== */
+
+/* New response indicator for pending quotes */
+.new-response-indicator {
+    font-size: 0.85em;
+    font-weight: normal;
+    opacity: 0.8;
+}
+
+/* Quote form wrapper uses WordPress notice pattern */
+.b2bsk-quote-form-wrapper {
+    background: #fff;
+    border-left: 4px solid #00a0d2;
+    box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
+    margin: 15px 0;
+    padding: 12px;
+}
+
+/* Quote modal - minimal necessary styles */
+.b2bsk-quote-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.b2bsk-quote-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.b2bsk-quote-modal-content {
+    background: white;
+    border-radius: 3px;
+    padding: 1.5rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.b2bsk-quote-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #666;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.b2bsk-quote-modal-close:hover {
+    color: #dc3232;
+}
+
+/* Quote product context */
+.b2bsk-quote-product-context {
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: #f9f9f9;
+}
+
+/* WordPress mobile breakpoint */
+@media screen and (max-width: 782px) {
+    .b2bsk-quote-modal-content {
+        padding: 1rem;
+        width: 95%;
+    }
+}
+
+/* Print styles */
+@media print {
+    .b2bsk-quote-modal,
+    .woocommerce .button {
+        display: none;
+    }
+}

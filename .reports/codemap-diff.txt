@@ -1,0 +1,63 @@
+Codemap Generation Report
+Generated: 2026-03-30
+Plugin: B2B Sales Kit v1.14.0
+Branch: refactor/rename-to-b2bscale
+
+=== SCAN SUMMARY ===
+Source PHP files:    ~145 (includes/, excl. build/)
+PHP classes:         ~130 concrete + 4 interfaces + 6 traits + 2 abstract
+Module count:        21 modules (includes/modules/*/)
+JS files:            ~85 (global + module-level + React quickorder)
+CSS files:           ~55 (global + module-level)
+Email templates:     10 HTML + 10 plain-text
+Documentation files: 150+ markdown/YAML in docs/
+
+=== CODEMAPS CREATED (first-time generation) ===
+docs/CODEMAPS/architecture.md   High-level system diagram, module DAG, data flows
+docs/CODEMAPS/backend.md        Module registry, helper API, gateways, tweaks, AJAX
+docs/CODEMAPS/frontend.md       React quickorder, admin UI components, page tree
+docs/CODEMAPS/data.md           CPTs, meta keys, options, transients, migrations
+docs/CODEMAPS/dependencies.md   WP/WC requirements, bridges, missing build config
+
+=== FILES ADDED SINCE LAST SCAN ===
+(No previous codemaps existed — baseline created)
+
+=== MODULES DETECTED ===
+bulkorder, checkout-fields, conversations, coupons, custom-fields,
+customers, dashboard, dynamic-rules, emails, groups, integrations,
+offers, pricing-manager, product-quantity-rules, purchaselists,
+quickorder, quotes, registration, reorder, subaccounts, tools,
+tweaks, visibility
+
+=== NEW FEATURES DETECTED (vs CLAUDE.md baseline) ===
++ pricing-manager module (separate from dynamic-rules)
++ custom-fields module (unified field system: registration/checkout/quote)
++ customers module (command center UI)
++ checkout-fields module (WC checkout custom fields)
++ purchaselists module (saved purchase lists)
++ quickorder module (React app with Zustand)
++ reorder module
++ product-quantity-rules module
++ bulkorder module
++ integrations module (bridges: PDF, table-rate, WCML)
++ tweaks module (pluggable micro-improvements registry)
++ dashboard module
++ conversations module
+
+=== ARCHITECTURE CHANGES vs CLAUDE.md ===
+- Module count expanded from 6 teams (CLAUDE.md) to 21 distinct modules
+- Tweaks use a registry pattern (B2BSK_Tweaks_Registry + abstract base)
+- Custom fields unified across registration/checkout/quote contexts
+- Quickorder is a full React/Zustand SPA compiled to dist/
+
+=== MISSING BUILD CONFIG (known) ===
+- composer.json
+- package.json
+- webpack.config.js
+- phpunit.xml
+- .eslintrc.js / .stylelintrc.js
+
+=== STALENESS WARNINGS ===
+- CLAUDE.md module list is ~21 modules behind (lists 6 teams, not individual modules)
+- docs/info/ tree may be stale (legacy developer docs)
+- No build config files present → build commands non-functional

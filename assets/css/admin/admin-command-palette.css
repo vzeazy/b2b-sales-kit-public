@@ -1,0 +1,623 @@
+/**
+ * Admin Command Palette Styles
+ * 
+ * Global command palette modal interface styling that extends the shared
+ * admin search autocomplete styles for consistency.
+ * 
+ * @package B2BSalesKit
+ * @since 1.0.0
+ */
+
+/* Import shared admin search autocomplete styles for consistency */
+@import url('admin-search-autocomplete.css');
+
+/* ===================================================================
+   Command Palette Modal Base Styles
+   =================================================================== */
+
+.b2bsk-command-palette-modal {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 9999999 !important; /* Higher than admin bar and other modals */
+    align-items: flex-start !important;
+    justify-content: center !important;
+    padding: 10vh 20px 20px 20px !important;
+    box-sizing: border-box !important;
+}
+
+.b2bsk-command-palette-modal.b2bsk-command-palette-open {
+    display: flex !important;
+}
+
+.b2bsk-command-palette-backdrop {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(0, 0, 0, 0.5) !important;
+    backdrop-filter: blur(2px) !important;
+    -webkit-backdrop-filter: blur(2px) !important;
+    animation: b2bsk-fade-in 0.15s ease-out !important;
+}
+
+.b2bsk-command-palette-container {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 640px !important;
+    background: #fff !important;
+    border-radius: 8px !important;
+    box-shadow: 0 16px 70px rgba(0, 0, 0, 0.2) !important;
+    overflow: hidden !important;
+    animation: b2bsk-scale-in 0.15s ease-out !important;
+    animation-fill-mode: both !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
+}
+
+/* ===================================================================
+   Command Palette Header (Search Input Area)
+   =================================================================== */
+
+.b2bsk-command-palette-header {
+    position: relative !important;
+    padding: 16px 20px !important;
+    border-bottom: 1px solid #e0e0e0 !important;
+    background: #fff !important;
+}
+
+.b2bsk-command-palette-input {
+    width: 100% !important;
+    height: 48px !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    font-size: 18px !important;
+    line-height: 1.4 !important;
+    color: #1d2327 !important;
+    padding: 0 50px 0 0 !important;
+    box-sizing: border-box !important;
+    font-family: inherit !important;
+    font-weight: 400 !important;
+}
+
+.b2bsk-command-palette-input::placeholder {
+    color: #646970 !important;
+    opacity: 1 !important;
+}
+
+.b2bsk-command-palette-input:focus {
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.b2bsk-command-palette-loading {
+    position: absolute !important;
+    right: 20px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: none !important; /* Hidden by default */
+    align-items: center !important;
+}
+
+.b2bsk-command-palette-loading[style*="display: block"],
+.b2bsk-command-palette-loading[style*="display: flex"] {
+    display: flex !important;
+}
+
+/* Custom clean spinner */
+.b2bsk-custom-spinner {
+    width: 18px !important;
+    height: 18px !important;
+    border: 2px solid #f3f3f3 !important;
+    border-top: 2px solid #0073aa !important;
+    border-radius: 50% !important;
+    animation: b2bsk-spin 0.8s linear infinite !important;
+    display: inline-block !important;
+    margin: 0 !important;
+    /* Ensure crisp rendering */
+    transform-origin: center !important;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+}
+
+/* Smooth spinner animation */
+@keyframes b2bsk-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Remove old spinner styles */
+.b2bsk-command-palette-loading .spinner {
+    display: none !important;
+}
+
+/* Custom cleaner spinner animation (legacy - can be removed) */
+@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===================================================================
+   Command Palette Results Area
+   =================================================================== */
+
+.b2bsk-command-palette-results {
+    max-height: 400px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    background: #fff !important;
+    /* Use same scrollbar styling as shared autocomplete */
+    scrollbar-width: thin !important;
+    scrollbar-color: #c3c4c7 #f0f0f1 !important;
+}
+
+.b2bsk-command-palette-results::-webkit-scrollbar {
+    width: 8px !important;
+}
+
+.b2bsk-command-palette-results::-webkit-scrollbar-track {
+    background: #f0f0f1 !important;
+}
+
+.b2bsk-command-palette-results::-webkit-scrollbar-thumb {
+    background: #c3c4c7 !important;
+    border-radius: 4px !important;
+}
+
+.b2bsk-command-palette-results::-webkit-scrollbar-thumb:hover {
+    background: #a0a0a0 !important;
+}
+
+/* ===================================================================
+   Result Groups (when grouped results are enabled)
+   =================================================================== */
+
+.b2bsk-command-palette-group {
+    border-bottom: 1px solid #f0f0f1 !important;
+}
+
+.b2bsk-command-palette-group:last-child {
+    border-bottom: none !important;
+}
+
+.b2bsk-command-palette-group-header {
+    padding: 8px 20px 4px 20px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    color: #646970 !important;
+    background: #f6f7f7 !important;
+    border-bottom: 1px solid #e0e0e0 !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10 !important;
+}
+
+/* ===================================================================
+   Individual Result Items
+   =================================================================== */
+
+.b2bsk-command-palette-result-item {
+    display: flex !important;
+    align-items: center !important;
+    padding: 12px 20px !important;
+    cursor: pointer !important;
+    border-bottom: 1px solid #f0f0f1 !important;
+    transition: background-color 0.1s ease !important;
+    position: relative !important;
+}
+
+.b2bsk-command-palette-result-item:last-child {
+    border-bottom: none !important;
+}
+
+.b2bsk-command-palette-result-item:hover,
+.b2bsk-command-palette-result-item.selected {
+    background-color: #0073aa !important;
+    color: #fff !important;
+}
+
+.b2bsk-command-palette-result-item:hover .b2bsk-command-palette-result-title,
+.b2bsk-command-palette-result-item.selected .b2bsk-command-palette-result-title {
+    color: #fff !important;
+}
+
+.b2bsk-command-palette-result-item:hover .b2bsk-command-palette-result-type,
+.b2bsk-command-palette-result-item.selected .b2bsk-command-palette-result-type {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.b2bsk-command-palette-result-item:hover .dashicons,
+.b2bsk-command-palette-result-item.selected .dashicons {
+    color: #fff !important;
+}
+
+.b2bsk-command-palette-result-content {
+    flex: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+}
+
+.b2bsk-command-palette-result-title {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: #1d2327 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    line-height: 1.4 !important;
+}
+
+.b2bsk-command-palette-result-type {
+    /* Reuse type badge styling from shared autocomplete styles */
+    background: #f0f0f1 !important;
+    color: #50575e !important;
+    padding: 2px 6px !important;
+    border-radius: 2px !important;
+    font-size: 11px !important;
+    font-weight: normal !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    border: 1px solid transparent !important;
+}
+
+.b2bsk-command-palette-result-action {
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    margin-left: 12px !important;
+}
+
+.b2bsk-command-palette-result-action .dashicons {
+    font-size: 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+    color: #646970 !important;
+}
+
+/* ===================================================================
+   Type-specific Colors (Extending shared autocomplete colors)
+   =================================================================== */
+
+/* Order# type */
+.b2bsk-command-palette-result-type[data-type="Order#"] {
+    background: #e8f5e9 !important;
+    color: #2e7d32 !important;
+}
+
+/* Product types */
+.b2bsk-command-palette-result-type[data-type="Product"] {
+    background: #e8f5e9 !important;
+    color: #2e7d32 !important;
+}
+
+.b2bsk-command-palette-result-type[data-type="Product#"] {
+    background: #e1ecf4 !important;
+    color: #0073aa !important;
+}
+
+/* SKU type */
+.b2bsk-command-palette-result-type[data-type="SKU"] {
+    background: #fce4ec !important;
+    color: #c2185b !important;
+}
+
+/* Category and Tag types */
+.b2bsk-command-palette-result-type[data-type="Category"] {
+    background: #f3e5f5 !important;
+    color: #7b1fa2 !important;
+}
+
+.b2bsk-command-palette-result-type[data-type="Tag"] {
+    background: #fff3e0 !important;
+    color: #ef6c00 !important;
+}
+
+/* Company type */
+.b2bsk-command-palette-result-type[data-type="Company"] {
+    background: #fff3e0 !important;
+    color: #ef6c00 !important;
+}
+
+/* Group type */
+.b2bsk-command-palette-result-type[data-type="Group"] {
+    background: #f3e5f5 !important;
+    color: #7b1fa2 !important;
+}
+
+/* Customer type */
+.b2bsk-command-palette-result-type[data-type="Customer"] {
+    background: #e8eaf6 !important;
+    color: #3f51b5 !important;
+}
+
+/* Search type (failsafe) */
+.b2bsk-command-palette-result-type[data-type="Search"] {
+    background: #e3f2fd !important;
+    color: #1976d2 !important;
+    font-style: italic !important;
+    border: 1px dashed #1976d2 !important;
+}
+
+/* ===================================================================
+   Empty and Loading States
+   =================================================================== */
+
+.b2bsk-command-palette-empty {
+    padding: 60px 20px !important;
+    text-align: center !important;
+    color: #646970 !important;
+}
+
+.b2bsk-command-palette-empty-icon {
+    margin-bottom: 12px !important;
+}
+
+.b2bsk-command-palette-empty-icon .dashicons {
+    font-size: 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+    color: #c3c4c7 !important;
+}
+
+.b2bsk-command-palette-empty p {
+    font-size: 14px !important;
+    margin: 0 !important;
+    font-style: italic !important;
+}
+
+/* ===================================================================
+   Command Palette Footer (Keyboard Shortcuts)
+   =================================================================== */
+
+.b2bsk-command-palette-footer {
+    padding: 12px 20px !important;
+    background: #f6f7f7 !important;
+    border-top: 1px solid #e0e0e0 !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+}
+
+.b2bsk-command-palette-shortcuts {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    font-size: 11px !important;
+    color: #646970 !important;
+}
+
+.b2bsk-shortcut-key {
+    display: inline-block !important;
+    padding: 2px 6px !important;
+    background: #fff !important;
+    border: 1px solid #c3c4c7 !important;
+    border-radius: 3px !important;
+    font-family: ui-monospace, "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, "Courier New", monospace !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    margin-right: 4px !important;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ===================================================================
+   Animations
+   =================================================================== */
+
+@keyframes b2bsk-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes b2bsk-scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ===================================================================
+   Body State (Prevent Scrolling)
+   =================================================================== */
+
+body.b2bsk-command-palette-open {
+    overflow: hidden !important;
+}
+
+/* ===================================================================
+   Responsive Design
+   =================================================================== */
+
+@media (max-width: 782px) {
+    .b2bsk-command-palette-modal {
+        padding: 5vh 10px 10px 10px !important;
+    }
+    
+    .b2bsk-command-palette-container {
+        max-width: 100% !important;
+        border-radius: 6px !important;
+    }
+    
+    .b2bsk-command-palette-header {
+        padding: 12px 16px !important;
+    }
+    
+    .b2bsk-command-palette-input {
+        font-size: 16px !important; /* Prevent zoom on iOS */
+        height: 44px !important;
+    }
+    
+    .b2bsk-command-palette-results {
+        max-height: 300px !important;
+    }
+    
+    .b2bsk-command-palette-result-item {
+        padding: 14px 16px !important;
+    }
+    
+    .b2bsk-command-palette-group-header {
+        padding: 8px 16px 4px 16px !important;
+    }
+    
+    .b2bsk-command-palette-footer {
+        padding: 10px 16px !important;
+    }
+    
+    .b2bsk-command-palette-empty {
+        padding: 40px 16px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .b2bsk-command-palette-modal {
+        padding: 2vh 5px 5px 5px !important;
+        align-items: flex-start !important;
+    }
+    
+    .b2bsk-command-palette-shortcuts {
+        gap: 8px !important;
+        font-size: 10px !important;
+    }
+    
+    .b2bsk-shortcut-key {
+        padding: 1px 4px !important;
+        font-size: 9px !important;
+    }
+}
+
+/* ===================================================================
+   High Contrast and Accessibility
+   =================================================================== */
+
+@media (prefers-contrast: high) {
+    .b2bsk-command-palette-container {
+        box-shadow: 0 0 0 2px #000, 0 16px 70px rgba(0, 0, 0, 0.3) !important;
+    }
+    
+    .b2bsk-command-palette-result-item:hover,
+    .b2bsk-command-palette-result-item.selected {
+        background-color: #000 !important;
+        color: #fff !important;
+    }
+    
+    .b2bsk-command-palette-result-item {
+        border-bottom: 1px solid #000 !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .b2bsk-command-palette-backdrop {
+        animation: none !important;
+    }
+    
+    .b2bsk-command-palette-container {
+        animation: none !important;
+    }
+    
+    .b2bsk-command-palette-result-item {
+        transition: none !important;
+    }
+}
+
+/* ===================================================================
+   Print Styles (Hide in Print)
+   =================================================================== */
+
+@media print {
+    .b2bsk-command-palette-modal {
+        display: none !important;
+    }
+}
+
+/* ===================================================================
+   Dark Theme Support (Future-proofing)
+   =================================================================== */
+
+@media (prefers-color-scheme: dark) {
+    .b2bsk-command-palette-container {
+        background: #1d2327 !important;
+        color: #f0f0f1 !important;
+    }
+    
+    .b2bsk-command-palette-header {
+        background: #1d2327 !important;
+        border-bottom-color: #3c434a !important;
+    }
+    
+    .b2bsk-command-palette-input {
+        color: #f0f0f1 !important;
+    }
+    
+    .b2bsk-command-palette-input::placeholder {
+        color: #8c8f94 !important;
+    }
+    
+    .b2bsk-command-palette-results {
+        background: #1d2327 !important;
+        scrollbar-color: #50575e #2c3338 !important;
+    }
+    
+    .b2bsk-command-palette-results::-webkit-scrollbar-track {
+        background: #2c3338 !important;
+    }
+    
+    .b2bsk-command-palette-results::-webkit-scrollbar-thumb {
+        background: #50575e !important;
+    }
+    
+    .b2bsk-command-palette-group-header {
+        background: #23282d !important;
+        border-bottom-color: #3c434a !important;
+        color: #8c8f94 !important;
+    }
+    
+    .b2bsk-command-palette-result-item {
+        border-bottom-color: #3c434a !important;
+    }
+    
+    .b2bsk-command-palette-result-title {
+        color: #f0f0f1 !important;
+    }
+    
+    .b2bsk-command-palette-result-action .dashicons {
+        color: #8c8f94 !important;
+    }
+    
+    .b2bsk-command-palette-footer {
+        background: #23282d !important;
+        border-top-color: #3c434a !important;
+    }
+    
+    .b2bsk-shortcut-key {
+        background: #2c3338 !important;
+        border-color: #50575e !important;
+        color: #f0f0f1 !important;
+    }
+    
+    .b2bsk-command-palette-empty-icon .dashicons {
+        color: #50575e !important;
+    }
+}

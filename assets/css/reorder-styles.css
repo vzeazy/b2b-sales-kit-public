@@ -1,0 +1,467 @@
+/**
+ * B2B Sales Kit Reorder Styles
+ * 
+ * Complementary styles for the reorder interface that work with
+ * the shared design system to match Quick Order aesthetic.
+ * 
+ * @package B2B Sales Kit
+ * @version 1.0.0
+ */
+
+/* ==========================================
+   REORDER PAD LAYOUT
+   ========================================== */
+
+.b2bsk-reorder-pad {
+    font-family: var(--b2bsk-font-family);
+    color: var(--b2bsk-text-primary);
+    line-height: 1.4;
+}
+
+/* Header Section */
+.reorder-header {
+    margin-bottom: var(--b2bsk-space-24);
+    text-align: center;
+}
+
+.reorder-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--b2bsk-text-primary);
+    margin: 0 0 var(--b2bsk-space-8);
+}
+
+.reorder-subtitle {
+    font-size: 14px;
+    color: var(--b2bsk-text-secondary);
+    margin: 0;
+    font-weight: 400;
+}
+
+/* Purchase History Panel */
+.purchase-history-panel {
+    background: var(--b2bsk-background-white);
+    border: 1px solid var(--b2bsk-border-subtle);
+    border-radius: var(--b2bsk-border-radius);
+    overflow: hidden;
+}
+
+/* Empty State Styling (inherits from shared design system) */
+.b2bsk-empty-state {
+    text-align: center;
+    padding: var(--b2bsk-space-32);
+}
+
+.b2bsk-empty-state-icon {
+    color: var(--b2bsk-text-muted);
+    margin-bottom: var(--b2bsk-space-16);
+}
+
+.b2bsk-empty-state-icon svg {
+    width: 48px;
+    height: 48px;
+}
+
+.b2bsk-empty-state-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--b2bsk-text-secondary);
+    margin: 0 0 var(--b2bsk-space-8);
+}
+
+.b2bsk-empty-state-description {
+    font-size: 14px;
+    color: var(--b2bsk-text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Debug info styling */
+.debug-info {
+    margin-top: var(--b2bsk-space-16);
+    padding: var(--b2bsk-space-8);
+    background: var(--b2bsk-background-light);
+    border: 1px solid var(--b2bsk-border-light);
+    border-radius: var(--b2bsk-border-radius);
+    font-size: 11px;
+    color: var(--b2bsk-text-muted);
+}
+
+/* Product Grid Container */
+.reorder-product-grid {
+    /* Container for product table */
+}
+
+.reorder-product-header {
+    padding: var(--b2bsk-space-16);
+    background: var(--b2bsk-background-subtle);
+    border-bottom: 1px solid var(--b2bsk-border-subtle);
+}
+
+.count-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--b2bsk-text-secondary);
+}
+
+/* ==========================================
+   REORDER TABLE STYLES
+   ========================================== */
+
+.reorder-table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.reorder-product-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--b2bsk-background-white);
+}
+
+/* Table Header */
+.reorder-product-table thead th {
+    background: var(--b2bsk-background-subtle);
+    color: var(--b2bsk-text-primary);
+    font-weight: 600;
+    font-size: 12px;
+    text-align: left;
+    padding: var(--b2bsk-space-12) var(--b2bsk-space-16);
+    border-bottom: 2px solid var(--b2bsk-border-light);
+    white-space: nowrap;
+}
+
+/* Column-specific widths to match Quick Order tightness */
+.product-name-col {
+    width: 35%;
+    min-width: 200px;
+}
+
+.product-sku-col {
+    width: 15%;
+    min-width: 80px;
+}
+
+.product-price-col,
+.last-qty-col {
+    width: 12%;
+    min-width: 80px;
+    text-align: right;
+}
+
+.quantity-col {
+    width: 15%;
+    min-width: 100px;
+    text-align: center;
+}
+
+.action-col {
+    width: 11%;
+    min-width: 60px;
+    text-align: center;
+}
+
+/* Table Body */
+.reorder-product-table tbody tr {
+    border-bottom: 1px solid var(--b2bsk-border-subtle);
+    transition: background-color var(--b2bsk-transition);
+}
+
+.reorder-product-table tbody tr:hover {
+    background: var(--b2bsk-background-light);
+}
+
+.reorder-product-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.reorder-product-table tbody td {
+    padding: var(--b2bsk-space-12) var(--b2bsk-space-16);
+    vertical-align: top;
+}
+
+/* Product Information */
+.reorder-product-info {
+    /* Container for product details */
+}
+
+.reorder-product-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--b2bsk-text-primary);
+    margin: 0 0 var(--b2bsk-space-4);
+    line-height: 1.3;
+}
+
+.reorder-product-meta {
+    margin-top: var(--b2bsk-space-4);
+}
+
+.last-ordered {
+    font-size: 11px;
+    color: var(--b2bsk-text-muted);
+    font-style: italic;
+}
+
+/* SKU Display */
+.reorder-product-sku {
+    font-size: 11px;
+    color: var(--b2bsk-text-muted);
+    font-family: 'Courier New', Courier, monospace;
+    background: var(--b2bsk-background-light);
+    padding: var(--b2bsk-space-2) var(--b2bsk-space-4);
+    border-radius: var(--b2bsk-border-radius);
+    display: inline-block;
+}
+
+/* Price Display */
+.reorder-product-price {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--b2bsk-text-primary);
+    text-align: right;
+}
+
+/* Last Quantity Display */
+.last-quantity {
+    font-size: 12px;
+    color: var(--b2bsk-text-secondary);
+    font-weight: 500;
+    text-align: right;
+    display: block;
+}
+
+/* Quantity Controls */
+.reorder-quantity-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Reorder quantity inputs inherit from shared design system table input specs */
+.reorder-quantity-input {
+    /* All styling comes from .b2bsk-quantity-input in shared-design-system.css */
+    /* This ensures exact consistency with Quick Order table inputs: */
+    /* width: 50px, height: 24px, padding: 2px 4px, font-size: 11px */
+}
+
+/* Add Button */
+.reorder-add-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--b2bsk-primary);
+    color: white;
+    border: none;
+    border-radius: var(--b2bsk-border-radius);
+    cursor: pointer;
+    transition: all var(--b2bsk-transition);
+    min-width: auto !important;
+    min-height: auto !important;
+}
+
+.reorder-add-btn:hover:not(:disabled) {
+    background: var(--b2bsk-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--b2bsk-shadow-soft);
+}
+
+.reorder-add-btn:disabled {
+    background: var(--b2bsk-text-muted);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.reorder-add-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ==========================================
+   LOADING OVERLAY
+   ========================================== */
+
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.loading-content {
+    background: var(--b2bsk-background-white);
+    padding: var(--b2bsk-space-24);
+    border-radius: var(--b2bsk-border-radius-lg);
+    text-align: center;
+    box-shadow: var(--b2bsk-shadow-floating);
+    min-width: 200px;
+}
+
+.spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--b2bsk-border-light);
+    border-top: 3px solid var(--b2bsk-primary);
+    border-radius: 50%;
+    animation: b2bsk-spin 1s linear infinite;
+    margin: 0 auto var(--b2bsk-space-16);
+}
+
+.loading-content p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--b2bsk-text-secondary);
+    font-weight: 500;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE ADJUSTMENTS
+   ========================================== */
+
+@media (max-width: 768px) {
+    .reorder-header {
+        margin-bottom: var(--b2bsk-space-20);
+    }
+    
+    .reorder-title {
+        font-size: 20px;
+    }
+    
+    .reorder-subtitle {
+        font-size: 13px;
+    }
+    
+    /* Stack table for mobile - convert to card layout */
+    .reorder-table-container {
+        /* Hide table on mobile and show card layout instead */
+        display: none;
+    }
+    
+    /* Mobile card layout */
+    .reorder-mobile-cards {
+        display: block;
+        padding: var(--b2bsk-space-16);
+    }
+    
+    .reorder-product-card {
+        background: var(--b2bsk-background-white);
+        border: 1px solid var(--b2bsk-border-subtle);
+        border-radius: var(--b2bsk-border-radius);
+        padding: var(--b2bsk-space-16);
+        margin-bottom: var(--b2bsk-space-12);
+        box-shadow: var(--b2bsk-shadow-minimal);
+    }
+    
+    .reorder-product-card:last-child {
+        margin-bottom: 0;
+    }
+    
+    .reorder-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: var(--b2bsk-space-12);
+    }
+    
+    .reorder-card-info {
+        flex: 1;
+        min-width: 0;
+    }
+    
+    .reorder-card-price {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--b2bsk-text-primary);
+        margin-left: var(--b2bsk-space-12);
+    }
+    
+    .reorder-card-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--b2bsk-space-12);
+        margin-top: var(--b2bsk-space-12);
+        padding-top: var(--b2bsk-space-12);
+        border-top: 1px solid var(--b2bsk-border-subtle);
+    }
+    
+    .reorder-card-quantity {
+        display: flex;
+        align-items: center;
+        gap: var(--b2bsk-space-8);
+    }
+    
+    .reorder-card-quantity label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--b2bsk-text-secondary);
+        margin: 0;
+    }
+}
+
+/* Show mobile cards only on mobile */
+.reorder-mobile-cards {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .reorder-mobile-cards {
+        display: block;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY IMPROVEMENTS
+   ========================================== */
+
+/* Focus indicators */
+.reorder-add-btn:focus {
+    outline: 2px solid var(--b2bsk-primary);
+    outline-offset: 2px;
+}
+
+.reorder-quantity-input:focus {
+    /* Already handled above */
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .reorder-product-table tbody tr:hover {
+        background: var(--b2bsk-background-subtle);
+    }
+    
+    .reorder-add-btn {
+        border: 2px solid currentColor;
+    }
+    
+    .reorder-quantity-input {
+        border: 2px solid var(--b2bsk-text-primary);
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .reorder-add-btn,
+    .reorder-quantity-input,
+    .reorder-product-table tbody tr {
+        transition: none;
+    }
+    
+    .spinner {
+        animation: none;
+    }
+    
+    .reorder-add-btn:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,148 @@
+/**
+ * B2B Sales Kit Order Actions Styles
+ * 
+ * Styles for secondary action buttons in the order summary
+ * 
+ * @package B2BSalesKit
+ * @since 1.0.0
+ */
+
+/* Secondary Actions Container */
+.b2bsk-order-actions-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Secondary Action Buttons */
+.b2bsk-secondary-btn {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #2c3338;
+    background-color: #f6f7f7;
+    border: 1px solid #c3c4c7;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.b2bsk-secondary-btn:hover:not(:disabled) {
+    background-color: #f0f0f1;
+    border-color: #8c8f94;
+    color: #1d2327;
+}
+
+.b2bsk-secondary-btn:active:not(:disabled) {
+    background-color: #e7e8e9;
+    transform: translateY(1px);
+}
+
+.b2bsk-secondary-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.b2bsk-secondary-btn svg {
+    flex-shrink: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .b2bsk-order-actions-secondary {
+        gap: 6px;
+    }
+    
+    .b2bsk-secondary-btn {
+        flex: 1 1 100%;
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+}
+
+/* Success state for copy link button */
+.b2bsk-secondary-btn.success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.b2bsk-secondary-btn.success svg {
+    stroke: #155724;
+}
+
+/* Loading state */
+.b2bsk-secondary-btn.loading {
+    position: relative;
+    color: transparent;
+}
+
+.b2bsk-secondary-btn.loading svg {
+    display: none;
+}
+
+.b2bsk-secondary-btn.loading::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    margin: auto;
+    border: 2px solid transparent;
+    border-top-color: #2c3338;
+    border-radius: 50%;
+    animation: button-loading-spinner 0.6s linear infinite;
+}
+
+@keyframes button-loading-spinner {
+    from {
+        transform: rotate(0turn);
+    }
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+/* Tooltip for copied link */
+.b2bsk-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 8px;
+    padding: 6px 12px;
+    background-color: #1d2327;
+    color: #fff;
+    font-size: 12px;
+    border-radius: 3px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.b2bsk-tooltip.show {
+    opacity: 1;
+}
+
+.b2bsk-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 4px 4px 0 4px;
+    border-color: #1d2327 transparent transparent transparent;
+}

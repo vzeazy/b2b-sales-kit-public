@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quick Order Sorting Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-result { padding: 10px; margin: 10px 0; border-radius: 4px; }
+        .pass { background: #d4edda; color: #155724; }
+        .fail { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>Quick Order Sorting Function Tests</h1>
+    
+    <div id="test-results"></div>
+    
+    <script type="module">
+        // Mock data for testing
+        const mockProducts = [
+            { id: 1, name: 'Zebra Widget', sku: 'ZW-001', price: 25.99, stock_status: 'in_stock' },
+            { id: 2, name: 'Alpha Product', sku: 'AP-002', price: 15.50, stock_status: 'out_of_stock' },
+            { id: 3, name: 'Beta Item', sku: 'BI-003', price: 35.00, stock_status: 'on_backorder' },
+            { id: 4, name: 'Charlie Tool', sku: 'CT-004', price: 12.25, stock_status: 'in_stock' },
+        ];
+        
+        // Simple sort functions for testing (replicated from sortUtils.js)
+        function sortProducts(products, sortConfig) {
+            if (!sortConfig.key || !sortConfig.direction || !Array.isArray(products)) {
+                return products;
+            }
+            
+            const sortedProducts = [...products];
+            const { key, direction } = sortConfig;
+            const multiplier = direction === 'asc' ? 1 : -1;
+            
+            return sortedProducts.sort((a, b) => {
+                switch (key) {
+                    case 'name':
+                        return compareStrings(a.name, b.name) * multiplier;
+                    case 'sku':
+                        return compareStrings(a.sku || '', b.sku || '') * multiplier;
+                    case 'price':
+                        return compareNumbers(a.price, b.price) * multiplier;
+                    case 'stock_status':
+                        return compareStockStatus(a.stock_status, b.stock_status) * multiplier;
+                    default:
+                        return 0;
+                }
+            });
+        }
+        
+        function compareStrings(a, b) {
+            const strA = String(a || '').toLowerCase();
+            const strB = String(b || '').toLowerCase();
+            if (strA < strB) return -1;
+            if (strA > strB) return 1;
+            return 0;
+        }
+        
+        function compareNumbers(a, b) {
+            const numA = parseFloat(a) || 0;
+            const numB = parseFloat(b) || 0;
+            return numA - numB;
+        }
+        
+        function compareStockStatus(a, b) {
+            const statusOrder = {
+                'instock': 0, 'in_stock': 0,
+                'onbackorder': 1, 'on_backorder': 1,
+                'outofstock': 2, 'out_of_stock': 2
+            };
+            
+            const statusA = String(a || '').toLowerCase().replace(/[^a-z]/g, '');
+            const statusB = String(b || '').toLowerCase().replace(/[^a-z]/g, '');
+            
+            const orderA = statusOrder.hasOwnProperty(statusA) ? statusOrder[statusA] : 999;
+            const orderB = statusOrder.hasOwnProperty(statusB) ? statusOrder[statusB] : 999;
+            
+            return orderA - orderB;
+        }
+        
+        // Test functions
+        function runTests() {
+            const results = [];
+            
+            // Test 1: Name sorting ascending
+            const nameAsc = sortProducts(mockProducts, { key: 'name', direction: 'asc' });
+            const expectedNameAsc = ['Alpha Product', 'Beta Item', 'Charlie Tool', 'Zebra Widget'];
+            const nameAscTest = nameAsc.map(p => p.name).join(',') === expectedNameAsc.join(',');
+            results.push({ test: 'Name Ascending Sort', passed: nameAscTest });
+            
+            // Test 2: Price sorting descending
+            const priceDesc = sortProducts(mockProducts, { key: 'price', direction: 'desc' });
+            const expectedPriceDesc = [35.00, 25.99, 15.50, 12.25];
+            const priceDescTest = priceDesc.map(p => p.price).join(',') === expectedPriceDesc.join(',');
+            results.push({ test: 'Price Descending Sort', passed: priceDescTest });
+            
+            // Test 3: Stock status sorting
+            const stockAsc = sortProducts(mockProducts, { key: 'stock_status', direction: 'asc' });
+            const expectedStockAsc = ['in_stock', 'in_stock', 'on_backorder', 'out_of_stock'];
+            const stockAscTest = stockAsc.map(p => p.stock_status).join(',') === expectedStockAsc.join(',');
+            results.push({ test: 'Stock Status Ascending Sort', passed: stockAscTest });
+            
+            // Test 4: SKU sorting
+            const skuAsc = sortProducts(mockProducts, { key: 'sku', direction: 'asc' });
+            const expectedSkuAsc = ['AP-002', 'BI-003', 'CT-004', 'ZW-001'];
+            const skuAscTest = skuAsc.map(p => p.sku).join(',') === expectedSkuAsc.join(',');
+            results.push({ test: 'SKU Ascending Sort', passed: skuAscTest });
+            
+            // Test 5: No sort (should return original)
+            const noSort = sortProducts(mockProducts, { key: null, direction: null });
+            const noSortTest = noSort === mockProducts;
+            results.push({ test: 'No Sort Configuration', passed: noSortTest });
+            
+            return results;
+        }
+        
+        // Display results
+        function displayResults(results) {
+            const container = document.getElementById('test-results');
+            results.forEach(result => {
+                const div = document.createElement('div');
+                div.className = `test-result ${result.passed ? 'pass' : 'fail'}`;
+                div.textContent = `${result.test}: ${result.passed ? 'PASS' : 'FAIL'}`;
+                container.appendChild(div);
+            });
+            
+            const passCount = results.filter(r => r.passed).length;
+            const summary = document.createElement('div');
+            summary.className = 'test-result';
+            summary.style.fontWeight = 'bold';
+            summary.textContent = `Summary: ${passCount}/${results.length} tests passed`;
+            container.appendChild(summary);
+        }
+        
+        // Run tests
+        const testResults = runTests();
+        displayResults(testResults);
+    </script>
+</body>
+</html>

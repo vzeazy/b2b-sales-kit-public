@@ -1,0 +1,51 @@
+{
+  "plugin": {
+    "name": "B2B Sales Kit",
+    "slug": "b2b-sales-kit",
+    "mainFile": "b2b-sales-kit.php",
+    "sourceRepo": "git@github.com:vzeazy/b2b-sales-kit.git"
+  },
+  "version": {
+    "canonicalFile": "VERSION",
+    "surfaces": [
+      {
+        "path": "VERSION",
+        "type": "plain"
+      },
+      {
+        "path": "b2b-sales-kit.php",
+        "type": "wp_plugin"
+      },
+      {
+        "path": "package.json",
+        "type": "package_json"
+      },
+      {
+        "path": "package-lock.json",
+        "type": "package_lock_json"
+      },
+      {
+        "path": "readme.txt",
+        "type": "wp_readme_stable_tag"
+      }
+    ]
+  },
+  "prepare": {
+    "releaseCommitMessage": "chore(release): v{version}",
+    "tagFormat": "v{version}"
+  },
+  "build": {
+    "outputDir": "build/releases",
+    "stagingDir": "build/b2b-sales-kit",
+    "artifactBase": "b2b-sales-kit",
+    "excludeFile": "scripts/release-excludes.txt"
+  },
+  "publish": {
+    "targetFile": ".webme/release-target.json"
+  },
+  "infoPack": {
+    "directory": "docs/info-pack",
+    "syncStateFile": ".sync-state.json",
+    "sitePayloadFile": "docs/info-pack/site-payload.json"
+  }
+}

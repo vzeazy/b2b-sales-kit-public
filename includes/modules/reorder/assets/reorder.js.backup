@@ -1,0 +1,424 @@
+/**
+ * B2B Sales Kit Reorder Module JavaScript
+ *
+ * Handles the Live Order Pad functionality with instant client-side
+ * order building and single AJAX handoff to WooCommerce cart.
+ *
+ * @package B2B Sales Kit
+ * @subpackage Reorder
+ * @version 1.0.0
+ */
+
+(function($) {
+    'use strict';
+    
+    console.log('B2B Sales Kit Reorder: Script loaded!');
+
+    /**
+     * Live Order Pad object
+     */
+    const LiveOrderPad = {
+        // State management
+        liveOrder: {},
+        
+        // DOM elements cache
+        $container: null,
+        $summaryItems: null,
+        $summaryTotal: null,
+        $addToCartBtn: null,
+        $clearOrderBtn: null,
+        $loadingOverlay: null,
+
+        /**
+         * Initialize the Live Order Pad
+         */
+        init: function() {
+            console.log('B2B Sales Kit Reorder: Starting initialization...');
+            
+            // Check dependencies
+            if (typeof b2bsk_reorder_vars === 'undefined') {
+                console.error('B2B Sales Kit Reorder: Missing required variables');
+                console.log('Available variables:', window);
+                return;
+            }
+            
+            console.log('B2B Sales Kit Reorder: Variables found:', b2bsk_reorder_vars);
+
+            // Cache DOM elements
+            this.cacheDOMElements();
+            
+            // Bind events
+            this.bindEvents();
+            
+            // Initialize UI
+            this.initializeUI();
+            
+            console.log('B2B Sales Kit Live Order Pad initialized successfully');
+        },
+
+        /**
+         * Cache frequently used DOM elements
+         */
+        cacheDOMElements: function() {
+            console.log('B2B Sales Kit Reorder: Caching DOM elements...');
+            
+            this.$container = $('#reorder-pad-container');
+            this.$summaryItems = $('.live-order-items');
+            this.$summaryTotal = $('.live-order-total');
+            this.$addToCartBtn = $('#add-all-to-cart-btn');
+            this.$clearOrderBtn = $('#clear-order-btn');
+            this.$loadingOverlay = $('#reorder-loading-overlay');
+            
+            console.log('B2B Sales Kit Reorder: DOM elements found:', {
+                container: this.$container.length,
+                summaryItems: this.$summaryItems.length,
+                summaryTotal: this.$summaryTotal.length,
+                addToCartBtn: this.$addToCartBtn.length,
+                clearOrderBtn: this.$clearOrderBtn.length,
+                loadingOverlay: this.$loadingOverlay.length,
+                quantityInputs: $('.quantity-input').length
+            });
+        },
+
+        /**
+         * Bind event handlers
+         */
+        bindEvents: function() {
+            console.log('B2B Sales Kit Reorder: Binding event handlers...');
+            
+            // Quantity input changes
+            $(document).on('input', '.quantity-input', this.handleQuantityChange.bind(this));
+            $(document).on('change', '.quantity-input', this.handleQuantityChange.bind(this));
+            
+            // Add to cart button
+            this.$addToCartBtn.on('click', this.handoffToCart.bind(this));
+            
+            // Clear order button
+            this.$clearOrderBtn.on('click', this.clearOrder.bind(this));
+            
+            console.log('B2B Sales Kit Reorder: Event handlers bound');
+        },
+
+        /**
+         * Initialize UI state
+         */
+        initializeUI: function() {
+            // Hide clear button initially
+            this.$clearOrderBtn.hide();
+            
+            // Hide loading overlay initially
+            this.$loadingOverlay.hide();
+            
+            this.renderLiveOrderSummary();
+        },
+
+        /**
+         * Handle quantity input changes
+         */
+        handleQuantityChange: function(e) {
+            console.log('B2B Sales Kit Reorder: Quantity change event triggered');
+            
+            const $input = $(e.target);
+            const productId = $input.data('product-id');
+            const productName = $input.data('product-name');
+            const productPrice = parseFloat($input.data('product-price')) || 0;
+            const productSku = $input.data('product-sku');
+            const quantity = parseInt($input.val()) || 0;
+
+            console.log('B2B Sales Kit Reorder: Input data:', {
+                productId: productId,
+                productName: productName,
+                productPrice: productPrice,
+                productSku: productSku,
+                quantity: quantity,
+                inputValue: $input.val()
+            });
+
+            // Validate inputs
+            if (!productId || quantity < 0) {
+                console.log('B2B Sales Kit Reorder: Invalid input data, skipping');
+                return;
+            }
+
+            // Update live order state
+            if (quantity > 0) {
+                this.liveOrder[productId] = {
+                    id: productId,
+                    name: productName,
+                    price: productPrice,
+                    sku: productSku,
+                    quantity: quantity,
+                    total: productPrice * quantity
+                };
+                console.log('B2B Sales Kit Reorder: Added/updated item in live order:', this.liveOrder[productId]);
+            } else {
+                delete this.liveOrder[productId];
+                console.log('B2B Sales Kit Reorder: Removed item from live order');
+            }
+
+            console.log('B2B Sales Kit Reorder: Current live order state:', this.liveOrder);
+
+            // Update UI
+            this.renderLiveOrderSummary();
+        },
+
+        /**
+         * Render the live order summary
+         */
+        renderLiveOrderSummary: function() {
+            console.log('B2B Sales Kit Reorder: Rendering live order summary...');
+            
+            const orderItems = Object.values(this.liveOrder);
+            const hasItems = orderItems.length > 0;
+            
+            console.log('B2B Sales Kit Reorder: Order items:', orderItems, 'Has items:', hasItems);
+            console.log('B2B Sales Kit Reorder: Summary elements:', {
+                summaryItems: this.$summaryItems.length,
+                summaryTotal: this.$summaryTotal.length,
+                addToCartBtn: this.$addToCartBtn.length,
+                clearOrderBtn: this.$clearOrderBtn.length
+            });
+            
+            // Clear existing content
+            this.$summaryItems.empty();
+            
+            if (!hasItems) {
+                console.log('B2B Sales Kit Reorder: Showing empty state');
+                
+                // Show empty state
+                this.$summaryItems.html(
+                    '<div class="empty-state">' +
+                    '<p>Select quantities to build your order...</p>' +
+                    '</div>'
+                );
+                
+                // Update total
+                this.$summaryTotal.find('.total-amount').text(this.formatPrice(0));
+                
+                // Update buttons
+                this.$addToCartBtn.prop('disabled', true);
+                this.$clearOrderBtn.hide();
+                
+                return;
+            }
+            
+            console.log('B2B Sales Kit Reorder: Building items HTML for', orderItems.length, 'items');
+
+            // Build items HTML
+            let itemsHtml = '<div class="summary-items-list">';
+            let grandTotal = 0;
+            
+            orderItems.forEach(function(item) {
+                grandTotal += item.total;
+                
+                itemsHtml += 
+                    '<div class="summary-item" data-product-id="' + item.id + '">' +
+                        '<div class="item-details">' +
+                            '<span class="item-name">' + this.escapeHtml(item.name) + '</span>' +
+                            (item.sku ? '<span class="item-sku">SKU: ' + this.escapeHtml(item.sku) + '</span>' : '') +
+                        '</div>' +
+                        '<div class="item-quantity-price">' +
+                            '<span class="item-quantity">' + item.quantity + ' × </span>' +
+                            '<span class="item-price">' + this.formatPrice(item.price) + '</span>' +
+                        '</div>' +
+                        '<div class="item-total">' + this.formatPrice(item.total) + '</div>' +
+                    '</div>';
+            }.bind(this));
+            
+            itemsHtml += '</div>';
+            
+            // Update summary items
+            this.$summaryItems.html(itemsHtml);
+            
+            // Update total
+            this.$summaryTotal.find('.total-amount').text(this.formatPrice(grandTotal));
+            
+            // Update buttons
+            this.$addToCartBtn.prop('disabled', false);
+            this.$clearOrderBtn.show();
+        },
+
+        /**
+         * Clear the current order
+         */
+        clearOrder: function(e) {
+            e.preventDefault();
+            
+            // Clear state
+            this.liveOrder = {};
+            
+            // Clear all quantity inputs
+            $('.quantity-input').val('');
+            
+            // Update UI
+            this.renderLiveOrderSummary();
+        },
+
+        /**
+         * Hand off the order to WooCommerce cart via AJAX
+         */
+        handoffToCart: function(e) {
+            e.preventDefault();
+            
+            const orderItems = Object.values(this.liveOrder);
+            
+            if (orderItems.length === 0) {
+                alert('No items selected for ordering.');
+                return;
+            }
+
+            // Show loading overlay
+            this.showLoading();
+            
+            // Prepare items data for server
+            const itemsData = orderItems.map(function(item) {
+                return {
+                    product_id: item.id,
+                    quantity: item.quantity
+                };
+            });
+
+            // Make AJAX request
+            $.ajax({
+                url: b2bsk_reorder_vars.ajax_url,
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    action: 'b2b_sales_kit_reorder_add_to_cart',
+                    nonce: b2bsk_reorder_vars.nonce,
+                    items: JSON.stringify(itemsData)
+                },
+                success: this.handleAjaxSuccess.bind(this),
+                error: this.handleAjaxError.bind(this),
+                complete: this.hideLoading.bind(this)
+            });
+        },
+
+        /**
+         * Handle successful AJAX response
+         */
+        handleAjaxSuccess: function(response) {
+            if (response.success && response.data && response.data.cart_url) {
+                // Clear the order
+                this.clearOrder({ preventDefault: function() {} });
+                
+                // Show success message
+                if (response.data.message) {
+                    this.showNotice(response.data.message, 'success');
+                }
+                
+                // Redirect to cart after short delay
+                setTimeout(function() {
+                    window.location.href = response.data.cart_url;
+                }, 1000);
+                
+            } else {
+                const message = response.data && response.data.message 
+                    ? response.data.message 
+                    : 'An error occurred while adding items to cart.';
+                this.showNotice(message, 'error');
+            }
+        },
+
+        /**
+         * Handle AJAX errors
+         */
+        handleAjaxError: function(xhr, status, error) {
+            console.error('AJAX Error:', { xhr: xhr, status: status, error: error });
+            
+            let message = 'Network error occurred. Please try again.';
+            
+            if (xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message) {
+                message = xhr.responseJSON.data.message;
+            }
+            
+            this.showNotice(message, 'error');
+        },
+
+        /**
+         * Show loading overlay
+         */
+        showLoading: function() {
+            this.$loadingOverlay.show();
+            this.$addToCartBtn.prop('disabled', true);
+        },
+
+        /**
+         * Hide loading overlay
+         */
+        hideLoading: function() {
+            this.$loadingOverlay.hide();
+            
+            // Re-enable button if there are items
+            if (Object.keys(this.liveOrder).length > 0) {
+                this.$addToCartBtn.prop('disabled', false);
+            }
+        },
+
+        /**
+         * Show notice message
+         */
+        showNotice: function(message, type) {
+            type = type || 'info';
+            
+            // Create notice element
+            const $notice = $('<div class="reorder-notice reorder-notice-' + type + '">' + 
+                this.escapeHtml(message) + 
+                '<button type="button" class="notice-dismiss">×</button>' +
+                '</div>');
+            
+            // Insert notice
+            this.$container.prepend($notice);
+            
+            // Auto-hide success notices
+            if (type === 'success') {
+                setTimeout(function() {
+                    $notice.fadeOut(function() {
+                        $notice.remove();
+                    });
+                }, 3000);
+            }
+            
+            // Handle dismiss button
+            $notice.find('.notice-dismiss').on('click', function() {
+                $notice.fadeOut(function() {
+                    $notice.remove();
+                });
+            });
+        },
+
+        /**
+         * Format price using WooCommerce format
+         */
+        formatPrice: function(price) {
+            // Basic price formatting - ideally this would use WC's format
+            return '$' + parseFloat(price).toFixed(2);
+        },
+
+        /**
+         * Escape HTML to prevent XSS
+         */
+        escapeHtml: function(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    };
+
+    /**
+     * Initialize when document is ready
+     */
+    $(document).ready(function() {
+        console.log('B2B Sales Kit Reorder: Document ready, looking for reorder container...');
+        console.log('B2B Sales Kit Reorder: Container elements found:', $('#reorder-pad-container').length);
+        
+        // Only initialize if we're on the reorder page
+        if ($('#reorder-pad-container').length > 0) {
+            console.log('B2B Sales Kit Reorder: Container found, initializing...');
+            LiveOrderPad.init();
+        } else {
+            console.log('B2B Sales Kit Reorder: No container found, not initializing');
+        }
+    });
+
+})(jQuery);

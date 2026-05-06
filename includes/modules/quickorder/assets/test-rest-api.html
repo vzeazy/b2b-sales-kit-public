@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test REST API</title>
+</head>
+<body>
+    <h1>Test B2B Sales Kit REST API</h1>
+    <button id="test-auth">Test Authentication</button>
+    <button id="test-products">Test Products Endpoint</button>
+    <pre id="results"></pre>
+
+    <script>
+        const apiUrl = '/wp-json/b2b-sales-kit/v1/quick-order/';
+        const resultsEl = document.getElementById('results');
+        
+        document.getElementById('test-auth').addEventListener('click', async () => {
+            try {
+                const response = await fetch(apiUrl + 'test-auth', {
+                    method: 'GET',
+                    credentials: 'same-origin',
+                    headers: {
+                        'X-WP-Nonce': window.b2bsk_quick_order_data ? window.b2bsk_quick_order_data.nonce : 'no-nonce'
+                    }
+                });
+                const data = await response.json();
+                resultsEl.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultsEl.textContent = 'Error: ' + error.message;
+            }
+        });
+        
+        document.getElementById('test-products').addEventListener('click', async () => {
+            try {
+                const response = await fetch(apiUrl + 'products', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-WP-Nonce': window.b2bsk_quick_order_data ? window.b2bsk_quick_order_data.nonce : 'no-nonce'
+                    },
+                    body: JSON.stringify({
+                        search: '',
+                        category: '',
+                        page: 1,
+                        per_page: 20
+                    })
+                });
+                const data = await response.json();
+                resultsEl.textContent = 'Status: ' + response.status + '\n' + JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultsEl.textContent = 'Error: ' + error.message;
+            }
+        });
+    </script>
+</body>
+</html>

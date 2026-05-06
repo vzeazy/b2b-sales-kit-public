@@ -1,0 +1,1204 @@
+/**
+ * Enhanced Field List Table Styles
+ * 
+ * Advanced styling for custom fields list table with search and filtering
+ *
+ * @package B2BSalesKit
+ * @subpackage Modules\CustomFields\Assets
+ */
+
+/* Unified Search and Filter Interface (used by both All Fields and Field Groups tabs) */
+.b2bsk-search-filters {
+    margin: 0 0 20px 0;
+    padding: 15px 20px;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+/* Shared layout styles for both tabs */
+.b2bsk-search-filters .b2bsk-search-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.b2bsk-search-filters .b2bsk-search-input-wrapper {
+    position: relative;
+    min-width: 300px;
+    flex-shrink: 0;
+}
+
+/* Shared filter input styles for both tabs */
+.b2bsk-search-filters input[type="text"],
+.b2bsk-search-filters input[type="search"] {
+    width: 100%;
+    height: 36px;
+    padding: 8px 45px 8px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    background: #fff;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.b2bsk-field-search-filters input[type="text"]:focus,
+.b2bsk-field-search-filters input[type="search"]:focus,
+.b2bsk-group-search-filters input[type="text"]:focus,
+.b2bsk-group-search-filters input[type="search"]:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: 2px solid transparent;
+}
+
+.b2bsk-field-search-filters select,
+.b2bsk-group-search-filters select {
+    min-width: 150px;
+    height: 36px;
+    padding: 0 8px;
+    font-size: 13px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.b2bsk-field-search-filters .button,
+.b2bsk-group-search-filters .button {
+    height: 36px;
+    padding: 0 12px;
+    line-height: 34px;
+}
+
+/* Search submit button positioning - clean transparent style */
+.b2bsk-field-search-filters .b2bsk-search-submit,
+.b2bsk-group-search-filters .b2bsk-search-submit {
+    position: absolute;
+    right: 2px;
+    top: 2px;
+    bottom: 2px;
+    width: 28px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    border-radius: 0 2px 2px 0;
+    color: #646970;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.b2bsk-field-search-filters .b2bsk-search-submit:hover,
+.b2bsk-group-search-filters .b2bsk-search-submit:hover {
+    color: #2271b1;
+    background: rgba(34, 113, 177, 0.04);
+}
+
+.b2bsk-field-search-filters .b2bsk-search-submit .dashicons,
+.b2bsk-group-search-filters .b2bsk-search-submit .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 1;
+}
+
+/* Quick filter button styles */
+.b2bsk-field-search-filters .b2bsk-quick-filter-buttons,
+.b2bsk-group-search-filters .b2bsk-quick-filter-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.b2bsk-field-search-filters .b2bsk-quick-filter,
+.b2bsk-field-search-filters .b2bsk-clear-all-filters,
+.b2bsk-group-search-filters .b2bsk-quick-filter,
+.b2bsk-group-search-filters .b2bsk-clear-all-filters {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 3px;
+    background: #f0f0f1;
+    border: 1px solid #c3c4c7;
+    color: #50575e;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.b2bsk-field-search-filters .b2bsk-quick-filter:hover,
+.b2bsk-field-search-filters .b2bsk-clear-all-filters:hover,
+.b2bsk-group-search-filters .b2bsk-quick-filter:hover,
+.b2bsk-group-search-filters .b2bsk-clear-all-filters:hover {
+    background: #e5e5e5;
+    border-color: #8c8f94;
+    color: #1d2327;
+}
+
+/* button-primary styling handled by global admin.css */
+
+/* Advanced filters row */
+.b2bsk-field-search-filters .b2bsk-quick-filters,
+.b2bsk-group-search-filters .b2bsk-quick-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Filter actions */
+.b2bsk-field-search-filters .b2bsk-filter-actions,
+.b2bsk-group-search-filters .b2bsk-filter-actions {
+    display: flex;
+    align-items: center;
+}
+
+/* Results info */
+.b2bsk-field-search-filters .b2bsk-results-info,
+.b2bsk-group-search-filters .b2bsk-results-info {
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: #f0f6fc;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #1d2327;
+}
+
+/* Legacy styles below - superseded by unified styles above */
+.b2bsk-search-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Enhanced Search Input */
+.b2bsk-search-input-wrapper {
+    position: relative;
+    min-width: 300px;
+    flex-shrink: 0;
+}
+
+.b2bsk-field-search-input {
+    width: 100%;
+    height: 36px;
+    padding: 8px 45px 8px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: 0 0 0 transparent;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.b2bsk-field-search-input:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: 2px solid transparent;
+}
+
+.b2bsk-search-submit {
+    position: absolute;
+    right: 2px;
+    top: 2px;
+    bottom: 2px;
+    width: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #50575e;
+    cursor: pointer;
+    transition: color 0.15s ease-in-out;
+}
+
+.b2bsk-search-submit:hover {
+    color: #2271b1;
+}
+
+.b2bsk-search-submit:focus {
+    outline: 2px solid #2271b1;
+    outline-offset: -2px;
+}
+
+/* Quick Filter Buttons */
+.b2bsk-quick-filter-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+}
+
+.b2bsk-quick-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1;
+    text-decoration: none;
+    border: 1px solid #c3c4c7;
+    border-radius: 3px;
+    background: #f6f7f7;
+    color: #2c3338;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    white-space: nowrap;
+}
+
+.b2bsk-quick-filter:hover {
+    border-color: #8c8f94;
+    background: #f0f0f0;
+    color: #000;
+}
+
+.b2bsk-quick-filter:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: 2px solid transparent;
+}
+
+/* button-primary styling and hover handled by global admin.css */
+
+.b2bsk-quick-filter .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    margin-top: -1px;
+}
+
+.b2bsk-clear-all-filters {
+    border-color: #d63638;
+    background: #d63638;
+    color: #fff;
+}
+
+.b2bsk-clear-all-filters:hover {
+    border-color: #b32d2e;
+    background: #b32d2e;
+    color: #fff;
+}
+
+/* Advanced Filters (renamed from Quick Filters) */
+.b2bsk-quick-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-grow: 1;
+}
+
+.b2bsk-filter-select {
+    height: 36px;
+    min-width: 150px;
+    padding: 6px 32px 6px 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    background: #fff url("data:image/svg+xml;charset=US-ASCII,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'><path fill='%23646970' d='m0 0 2 2 2-2'/></svg>") no-repeat right 8px center;
+    background-size: 10px 6px;
+    cursor: pointer;
+    transition: border-color 0.15s ease-in-out;
+}
+
+.b2bsk-filter-select:focus {
+    border-color: #2271b1;
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+/* Filter Actions */
+.b2bsk-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.b2bsk-clear-filters {
+    height: 36px;
+    padding: 8px 16px;
+    font-size: 13px;
+    line-height: 1;
+    text-decoration: none;
+    border: 1px solid #c3c4c7;
+    border-radius: 3px;
+    background: #f6f7f7;
+    color: #2c3338;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+}
+
+.b2bsk-clear-filters:hover {
+    border-color: #8c8f94;
+    background: #f0f0f0;
+    color: #000;
+}
+
+/* View Switch styling moved to unified CSS - removing duplicate styles */
+
+/* Enhanced Results Info */
+.b2bsk-results-info {
+    margin: 10px 0;
+    padding: 8px 12px;
+    background: #f0f6fc;
+    border: 1px solid #c3c4c7;
+    border-left: 4px solid #2271b1;
+    border-radius: 0 4px 4px 0;
+    font-size: 13px;
+    color: #2c3338;
+}
+
+/* Search Suggestions */
+.b2bsk-search-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+}
+
+.b2bsk-suggestion-item {
+    padding: 8px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    cursor: pointer;
+    border-top: 1px solid #f0f0f0;
+}
+
+.b2bsk-suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.b2bsk-suggestion-item:hover {
+    background: #f0f6fc;
+}
+
+.suggestion-label {
+    color: #646970;
+}
+
+/* Grouped Display Styles */
+.b2bsk-group-header {
+    background: #f6f7f7;
+    border-bottom: 1px solid #c3c4c7;
+}
+
+.b2bsk-group-header:hover {
+    background: #f0f0f0;
+}
+
+.b2bsk-group-header-cell {
+    padding: 12px 15px !important;
+}
+
+.b2bsk-group-header-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #2c3338;
+}
+
+.b2bsk-group-toggle {
+    color: #646970;
+    cursor: pointer;
+    transition: color 0.15s ease-in-out;
+}
+
+.b2bsk-group-toggle:hover {
+    color: #2271b1;
+}
+
+.b2bsk-group-name {
+    font-size: 14px;
+    color: #2c3338;
+}
+
+.b2bsk-group-count {
+    font-size: 12px;
+    font-weight: normal;
+    color: #646970;
+    margin-left: auto;
+}
+
+.b2bsk-group-fields {
+    display: table-row-group;
+}
+
+.b2bsk-group-fields tr {
+    border-left: 3px solid #dcdcde;
+}
+
+.b2bsk-group-fields tr:hover {
+    border-left-color: #2271b1;
+}
+
+/* Enhanced Column Styles */
+.b2bsk-context-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.b2bsk-context-registration {
+    background: #e3f2fd;
+    color: #0277bd;
+}
+
+.b2bsk-context-checkout {
+    background: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.b2bsk-context-quote {
+    background: #e8f5e8;
+    color: #388e3c;
+}
+
+.b2bsk-context-invalid {
+    background: #ffebee;
+    color: #d32f2f;
+}
+
+.b2bsk-field-type {
+    display: inline-block;
+    padding: 2px 6px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 12px;
+    color: #666;
+}
+
+
+.b2bsk-ungrouped-indicator {
+    color: #8c8f94;
+    font-style: italic;
+}
+
+/* Status Toggles */
+.b2bsk-status-toggle {
+    padding: 4px 12px;
+    border: none;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+}
+
+.b2bsk-status-enabled {
+    background: #c8e6c9;
+    color: #2e7d32;
+}
+
+.b2bsk-status-enabled:hover {
+    background: #a5d6a7;
+}
+
+.b2bsk-status-disabled {
+    background: #ffcdd2;
+    color: #c62828;
+}
+
+.b2bsk-status-disabled:hover {
+    background: #ef9a9a;
+}
+
+/* Required/Optional Icons */
+.b2bsk-required-icon {
+    color: #d32f2f;
+}
+
+.b2bsk-optional-icon {
+    color: #757575;
+}
+
+/* Sort Handle */
+.b2bsk-sort-handle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: move;
+    padding: 2px 4px;
+    border-radius: 3px;
+    transition: background 0.15s ease-in-out;
+}
+
+.b2bsk-sort-handle:hover {
+    background: #f0f0f0;
+}
+
+.b2bsk-sort-handle .dashicons {
+    color: #666;
+    font-size: 16px;
+}
+
+.b2bsk-order-number {
+    font-size: 12px;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Loading States - Fixed to prevent table spinning */
+.wp-list-table.b2bsk-loading {
+    position: relative;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Loading overlay background */
+.wp-list-table.b2bsk-loading::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.6);
+    z-index: 9;
+}
+
+/* Loading spinner - centered and only spins itself */
+.wp-list-table.b2bsk-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    border: 3px solid rgba(34, 113, 177, 0.3);
+    border-top-color: #2271b1;
+    border-radius: 50%;
+    animation: b2bsk-spinner 0.8s linear infinite;
+    z-index: 10;
+}
+
+/* Spinner animation - only rotates the spinner element */
+@keyframes b2bsk-spinner {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Enhanced Table Styles */
+.wp-list-table .column-context {
+    width: 120px;
+}
+
+.wp-list-table .column-field_type {
+    width: 100px;
+}
+
+.wp-list-table .column-group {
+    width: 140px;
+}
+
+.wp-list-table .column-required {
+    width: 80px;
+    text-align: center;
+}
+
+.wp-list-table .column-status {
+    width: 100px;
+    text-align: center;
+}
+
+.wp-list-table .column-sort_order {
+    width: 80px;
+    text-align: center;
+}
+
+.wp-list-table .column-modified {
+    width: 120px;
+}
+
+/* Sortable Enhancements */
+.wp-list-table tbody.ui-sortable tr {
+    transition: background-color 0.2s ease;
+}
+
+.wp-list-table tbody.ui-sortable tr.ui-sortable-helper {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.wp-list-table tbody.ui-sortable tr.ui-sortable-placeholder {
+    background: #f8f9fa;
+    border: 2px dashed #dee2e6;
+}
+
+/* No Items State */
+.b2bsk-no-fields {
+    text-align: center;
+    padding: 40px 20px;
+    color: #646970;
+}
+
+.b2bsk-no-fields-icon {
+    font-size: 48px;
+    color: #dcdcde;
+    margin-bottom: 16px;
+}
+
+.b2bsk-no-fields-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #50575e;
+}
+
+.b2bsk-no-fields-description {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Error States */
+.b2bsk-error-message {
+    padding: 10px 15px;
+    background: #ffebee;
+    border: 1px solid #ffcdd2;
+    border-radius: 4px;
+    color: #c62828;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+/* Success States */
+.b2bsk-success-message {
+    padding: 10px 15px;
+    background: #e8f5e8;
+    border: 1px solid #c8e6c9;
+    border-radius: 4px;
+    color: #2e7d32;
+    margin: 10px 0;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .b2bsk-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .b2bsk-search-input-wrapper {
+        min-width: auto;
+    }
+    
+    .b2bsk-quick-filters {
+        justify-content: flex-start;
+    }
+    
+    .b2bsk-quick-filter-buttons {
+        justify-content: center;
+        margin: 15px 0;
+    }
+    
+    .b2bsk-filter-actions {
+        margin-left: 0;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 782px) {
+    .b2bsk-field-search-filters {
+        padding: 10px 15px;
+    }
+    
+    .b2bsk-quick-filters {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    
+    .b2bsk-filter-select {
+        min-width: auto;
+    }
+    
+    .b2bsk-quick-filter-buttons {
+        gap: 6px;
+    }
+    
+    .b2bsk-quick-filter {
+        font-size: 12px;
+        padding: 6px 10px;
+        gap: 4px;
+    }
+    
+    .b2bsk-quick-filter .dashicons {
+        font-size: 14px;
+        width: 14px;
+        height: 14px;
+    }
+    
+    .wp-list-table .column-context,
+    .wp-list-table .column-field_type,
+    .wp-list-table .column-group,
+    .wp-list-table .column-sort_order {
+        display: none;
+    }
+    
+    .b2bsk-view-switch-wrapper {
+        justify-content: center;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .b2bsk-context-badge,
+    .b2bsk-field-type,
+    .b2bsk-group-tag {
+        border: 2px solid currentColor;
+    }
+    
+    .b2bsk-sort-handle:hover {
+        background: #000;
+        color: #fff;
+    }
+    
+    .b2bsk-group-toggle:hover {
+        background: #000;
+        color: #fff;
+    }
+}
+
+
+/* Column Width Optimization */
+.wp-list-table.b2bsk-fields-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.wp-list-table.b2bsk-fields-table th,
+.wp-list-table.b2bsk-fields-table td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Optimized column widths */
+.wp-list-table.b2bsk-fields-table .column-cb {
+    width: 40px;
+}
+
+.wp-list-table.b2bsk-fields-table .column-title {
+    width: 25%; 
+    min-width: 180px;
+    max-width: 300px;
+}
+
+/* Style for field label under name */
+.wp-list-table.b2bsk-fields-table .b2bsk-field-label {
+    display: inline-block;
+    margin-top: 3px;
+    color: #646970;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.wp-list-table.b2bsk-fields-table .column-context {
+    width: 15%;
+}
+
+.wp-list-table.b2bsk-fields-table .column-field_type {
+    width: 15%;
+}
+
+.wp-list-table.b2bsk-fields-table .column-group {
+    width: 25%;
+}
+
+.wp-list-table.b2bsk-fields-table .column-required {
+    width: 60px; /* Icon-only column */
+    text-align: center;
+}
+
+.wp-list-table.b2bsk-fields-table .column-status {
+    width: 60px; /* Icon-only column */
+    text-align: center;
+}
+
+.wp-list-table.b2bsk-fields-table .column-sort_order {
+    width: 80px;
+    text-align: center;
+}
+
+/* Enhanced title column styling */
+.b2bsk-field-label {
+    color: #646970;
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 2px;
+    display: block;
+    line-height: 1.4;
+}
+
+/* Compact icon columns */
+.wp-list-table.b2bsk-fields-table .column-required .dashicons,
+.wp-list-table.b2bsk-fields-table .column-status .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+/* Status toggle button styling */
+.b2bsk-status-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: none;
+    line-height: 1.2;
+    min-width: 60px;
+    justify-content: center;
+    transition: all 0.15s ease-in-out;
+    box-shadow: none;
+    background: none;
+    position: relative;
+}
+
+.b2bsk-status-enabled {
+    background: #d7f0e6;
+    color: #0d5d2d;
+}
+
+.b2bsk-status-disabled {
+    background: #f0f0f1;
+    color: #646970;
+}
+
+.b2bsk-status-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.b2bsk-status-toggle:focus {
+    outline: none;
+    box-shadow: 0 0 0 1px #fff, 0 0 0 3px #2271b1;
+}
+
+
+.b2bsk-ungrouped-indicator {
+    color: #646970;
+    font-style: italic;
+    font-size: 12px;
+}
+
+
+/* Nested Fields Table Styling */
+.fields-container-cell {
+    padding: 0 !important;
+}
+
+.b2bsk-nested-fields-table {
+    margin-top: 0;
+    border-top: none;
+    background-color: transparent;
+    table-layout: fixed;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+.b2bsk-nested-fields-table tr.field-item,
+.b2bsk-nested-fields-table tr.b2bsk-field-item {
+    width: 100%;
+    border: none;
+}
+
+/* Alternating row colors applied to the entire row */
+.b2bsk-nested-fields-table tbody tr.field-item:nth-child(odd),
+.b2bsk-nested-fields-table tbody tr.b2bsk-field-item:nth-child(odd) {
+    background-color: #fff !important;
+}
+
+.b2bsk-nested-fields-table tbody tr.field-item:nth-child(even),
+.b2bsk-nested-fields-table tbody tr.b2bsk-field-item:nth-child(even) {
+    background-color: #f6f7f7 !important;
+}
+
+/* Ensure all table cells inherit the row background - NO BORDERS */
+.b2bsk-nested-fields-table td {
+    padding: 8px 10px;
+    vertical-align: middle;
+    background-color: inherit !important;
+    border: none;
+}
+
+/* Column widths to match header */
+.b2bsk-nested-fields-table .field-handle-cell,
+.b2bsk-nested-fields-table th:first-child {
+    width: 30px;
+    min-width: 30px;
+    max-width: 30px;
+}
+
+.b2bsk-nested-fields-table .column-field_type,
+.b2bsk-nested-fields-table th.column-field_type {
+    width: 150px;
+}
+
+.b2bsk-nested-fields-table .column-required,
+.b2bsk-nested-fields-table th.column-required {
+    width: 80px;
+    text-align: center;
+}
+
+.b2bsk-nested-fields-table .column-title,
+.b2bsk-nested-fields-table th.column-title {
+    width: auto;
+}
+
+.b2bsk-nested-fields-table .field-handle-cell {
+    padding: 8px 0 8px 10px;
+    text-align: center;
+    cursor: move;
+    color: #a0a5aa;
+}
+
+.b2bsk-nested-fields-table .column-title .row-actions {
+    left: 0;
+    visibility: hidden;
+}
+
+.b2bsk-nested-fields-table tr.field-item:hover .row-actions {
+    visibility: visible;
+}
+
+.b2bsk-nested-fields-table thead th {
+    background: #f0f0f1;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #50575e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.b2bsk-nested-fields-table .b2bsk-required-icon {
+    color: #2271b1;
+}
+
+.b2bsk-nested-fields-table .b2bsk-optional-icon {
+    color: #a0a5aa;
+}
+
+/* Drag and Drop Styles */
+.b2bsk-field-placeholder {
+    background-color: #f0f6fc !important;
+    visibility: visible !important;
+    width: 100% !important;
+}
+
+.b2bsk-field-placeholder td {
+    border: 2px dashed #2271b1 !important;
+    background-color: #f0f6fc !important;
+    height: 40px !important;
+    padding: 8px 10px !important;
+}
+
+/* Dragging state for table rows */
+tr.b2bsk-field-dragging {
+    background: #fff !important;
+    box-shadow: 0 4px 12px rgba(34, 113, 177, 0.25) !important;
+    opacity: 0.95;
+    cursor: move !important;
+    width: 100% !important;
+}
+
+.b2bsk-field-dragging td {
+    background-color: #fff !important;
+    border-top: 1px solid #2271b1 !important;
+    border-bottom: 1px solid #2271b1 !important;
+}
+
+.b2bsk-field-dragging td:first-child {
+    border-left: 1px solid #2271b1 !important;
+}
+
+.b2bsk-field-dragging td:last-child {
+    border-right: 1px solid #2271b1 !important;
+}
+
+/* Sortable active states */
+.field-list.sortable-active {
+    background-color: rgba(240, 246, 252, 0.3);
+}
+
+.field-list.sortable-hover {
+    background-color: rgba(34, 113, 177, 0.05);
+    border: 2px dashed #2271b1;
+}
+
+/* Field handle hover state */
+.field-handle:hover,
+.dashicons-move:hover {
+    color: #2271b1 !important;
+    transform: scale(1.1);
+    transition: all 0.2s ease;
+}
+
+/* Ensure handles are always visible and clickable */
+.field-handle-cell {
+    position: relative;
+    z-index: 10;
+}
+
+.field-handle,
+.dashicons-move {
+    display: inline-block;
+    cursor: move !important;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* View Switch styling moved to unified CSS */
+
+/* Responsive adjustments */
+@media screen and (max-width: 1200px) {
+    .wp-list-table.b2bsk-fields-table .column-title {
+        width: 25%;
+    }
+    
+    .wp-list-table.b2bsk-fields-table .column-group {
+        width: 18%;
+    }
+}
+
+@media screen and (max-width: 980px) {
+    .wp-list-table.b2bsk-fields-table .column-group {
+        display: none;
+    }
+    
+    .wp-list-table.b2bsk-fields-table .column-title {
+        width: 30%;
+    }
+}
+
+/* Field badges styling to match Organize view */
+.b2bsk-field-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 600;
+    position: relative;
+    border: 2px solid transparent;
+}
+
+.b2bsk-field-badge.required {
+    background: #d63638;
+    color: #fff;
+}
+
+.b2bsk-field-badge.optional {
+    background: #dba617;
+    color: #fff;
+}
+
+.b2bsk-field-badge.disabled {
+    background: #646970;
+    color: #fff;
+}
+
+/* Use text instead of trying to fit letters in circles */
+.b2bsk-field-badge.required::after {
+    content: '!';
+}
+
+.b2bsk-field-badge.optional::after {
+    content: '?';
+}
+
+.b2bsk-field-badge.disabled::after {
+    content: '×';
+}
+
+/* Group tags container to prevent line breaks */
+.b2bsk-group-tags-container {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    align-items: center;
+}
+
+/* Enhanced group tag styling with icon support */
+.b2bsk-group-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    background: #f0f6fc;
+    border: 1px solid #c3c4c7;
+    border-radius: 12px;
+    font-size: 11px;
+    color: #2271b1;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.b2bsk-group-tag .b2bsk-group-icon {
+    font-size: 12px;
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+/* Ensure group column allows proper inline display */
+.wp-list-table .column-group {
+    white-space: nowrap;
+}
+
+/* Print Styles */
+@media print {
+    .b2bsk-field-search-filters,
+    .b2bsk-view-switch-wrapper,
+    .b2bsk-filter-actions {
+        display: none !important;
+    }
+    
+    .b2bsk-context-badge,
+    .b2bsk-field-type,
+    .b2bsk-status-toggle,
+    .b2bsk-group-tag,
+    .b2bsk-field-badge {
+        background: transparent !important;
+        border: 1px solid #000 !important;
+        color: #000 !important;
+    }
+}

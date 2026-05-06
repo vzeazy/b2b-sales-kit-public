@@ -1,0 +1,7 @@
+{
+  "type": "git",
+  "remote": "git@github.com:vzeazy/b2b-sales-kit-public.git",
+  "branch": "main",
+  "messageTemplate": "Release {version}",
+  "force": true
+}

@@ -1,0 +1,249 @@
+/**
+ * B2B Sales Kit - Admin Address Tools Styles
+ * 
+ * Styles for copy/paste functionality in admin order pages.
+ * 
+ * @package B2BSalesKit
+ * @since 1.0.0
+ */
+
+/* Admin Address Tools Container */
+.b2bsk-admin-address-tools {
+    margin-top: 10px;
+    padding: 8px 0;
+    border-top: 1px solid #ddd;
+    position: relative;
+    clear: both;
+}
+
+.b2bsk-admin-address-tools:first-child {
+    border-top: none;
+    margin-top: 0;
+}
+
+/* Fix positioning issues in WooCommerce order data columns */
+.order_data_column .b2bsk-admin-address-tools {
+    margin-top: 12px;
+    padding-top: 12px;
+    position: static; /* Override relative positioning for order columns */
+    clear: both;
+    display: block;
+}
+
+/* Ensure consistent positioning regardless of display/edit mode */
+.order_data_column_container .b2bsk-admin-address-tools {
+    margin-top: 15px !important;
+    margin-bottom: 10px;
+    padding: 10px 0;
+    border-top: 1px solid #e1e1e1;
+}
+
+/* Admin Address Tool Buttons */
+.b2bsk-admin-copy-address,
+.b2bsk-admin-paste-address {
+    margin-right: 8px !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    padding: 4px 8px !important;
+    height: auto !important;
+    min-height: 26px;
+    vertical-align: top;
+    flex-shrink: 0; /* Prevent buttons from shrinking */
+}
+
+.b2bsk-admin-copy-address:hover,
+.b2bsk-admin-paste-address:hover {
+    background-color: #f6f7f7 !important;
+    border-color: #c3c4c7 !important;
+}
+
+.b2bsk-admin-copy-address:focus,
+.b2bsk-admin-paste-address:focus {
+    border-color: #2271b1 !important;
+    box-shadow: 0 0 0 1px #2271b1 !important;
+    outline: 2px solid transparent !important;
+}
+
+/* Button Icons */
+.b2bsk-admin-copy-address:before {
+    content: '\f105';
+    font-family: dashicons;
+    margin-right: 4px;
+    font-size: 14px;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.b2bsk-admin-paste-address:before {
+    content: '\f504';
+    font-family: dashicons;
+    margin-right: 4px;
+    font-size: 14px;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+/* Integration with WooCommerce Order Data */
+.woocommerce_order_data .b2bsk-admin-address-tools {
+    margin-top: 15px !important;
+    padding: 10px;
+    border-top: 1px solid #e1e1e1;
+    background: #f9f9f9;
+    border-radius: 3px;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 782px) {
+    .b2bsk-admin-copy-address,
+    .b2bsk-admin-paste-address {
+        font-size: 14px !important;
+        padding: 6px 12px !important;
+        min-height: 32px;
+        margin-bottom: 4px;
+        display: inline-block;
+    }
+    
+    .b2bsk-admin-copy-address:before,
+    .b2bsk-admin-paste-address:before {
+        font-size: 16px;
+    }
+}
+
+/* Loading state */
+.b2bsk-admin-copy-address.loading,
+.b2bsk-admin-paste-address.loading {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.b2bsk-admin-copy-address.loading:before {
+    content: '\f463';
+    animation: rotation 1s infinite linear;
+}
+
+.b2bsk-admin-paste-address.loading:before {
+    content: '\f463';
+    animation: rotation 1s infinite linear;
+}
+
+@keyframes rotation {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(359deg);
+    }
+}
+
+/* Success/Error states */
+.b2bsk-admin-copy-address.success {
+    border-color: #00a32a !important;
+    background-color: #f0f8f0 !important;
+}
+
+.b2bsk-admin-copy-address.success:before {
+    content: '\f147';
+    color: #00a32a;
+}
+
+.b2bsk-admin-paste-address.success {
+    border-color: #00a32a !important;
+    background-color: #f0f8f0 !important;
+}
+
+.b2bsk-admin-paste-address.success:before {
+    content: '\f147';
+    color: #00a32a;
+}
+
+/* Error state */
+.b2bsk-admin-copy-address.error,
+.b2bsk-admin-paste-address.error {
+    border-color: #d63638 !important;
+    background-color: #fcf0f1 !important;
+}
+
+.b2bsk-admin-copy-address.error:before,
+.b2bsk-admin-paste-address.error:before {
+    content: '\f335';
+    color: #d63638;
+}
+
+/* Clear button states after interaction */
+.b2bsk-admin-copy-address.success,
+.b2bsk-admin-copy-address.error,
+.b2bsk-admin-paste-address.success,
+.b2bsk-admin-paste-address.error {
+    transition: all 0.3s ease;
+}
+
+/* Custom notice styling for address tools */
+.notice.b2bsk-address-notice {
+    margin: 10px 0;
+    padding: 8px 12px;
+}
+
+.notice.b2bsk-address-notice p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* Additional styling for better visual separation */
+.b2bsk-admin-address-tools {
+    text-align: left;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* Specific fixes for edit mode layout issues */
+.order_data_column .edit_address + .b2bsk-admin-address-tools {
+    margin-top: 15px !important;
+    position: relative;
+    z-index: 1;
+}
+
+.order_data_column .address + .edit_address + .b2bsk-admin-address-tools {
+    margin-top: 15px !important;
+}
+
+/* Ensure buttons are always visible and properly spaced */
+.order_data_column .b2bsk-admin-address-tools {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Edit mode transition notice */
+.b2bsk-edit-mode-notice {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Enhanced paste button feedback during edit mode transition */
+.b2bsk-admin-paste-address.triggering-edit {
+    background-color: #e3f2fd !important;
+    border-color: #2196f3 !important;
+}
+
+.b2bsk-admin-paste-address.triggering-edit:before {
+    content: '\f464';
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}

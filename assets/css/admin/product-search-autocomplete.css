@@ -1,0 +1,12 @@
+/**
+ * Product Search Autocomplete Styles
+ * 
+ * This file imports the shared admin search autocomplete styles
+ * to maintain consistency across all search interfaces.
+ * 
+ * @package B2BSalesKit
+ * @since 1.0.0
+ */
+
+/* Import shared admin search autocomplete styles */
+@import url('admin-search-autocomplete.css');
