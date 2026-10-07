@@ -1,0 +1,628 @@
+/**
+ * B2B Sales Kit Group Pricing Admin Styles
+ * WordPress-native styling that works WITH WooCommerce structure
+ */
+
+/* ===============================================
+   CORE OVERRIDES - Fix WooCommerce .short class
+   =============================================== */
+
+/* Override WooCommerce .short class within our panel */
+#b2bsk_product_pricing_panel input.short {
+    width: 180px !important;
+    max-width: none !important;
+}
+
+#b2bsk_product_pricing_panel input[type="number"].short {
+    width: 180px !important;
+    max-width: none !important;
+}
+
+/* ===============================================
+   PANEL STRUCTURE - WordPress Admin Native
+   =============================================== */
+
+#b2bsk_product_pricing_panel {
+    background: #fff;
+    padding: 0;
+    margin: 0;
+}
+
+#b2bsk_product_pricing_panel .options_group {
+    padding: 12px;
+    margin: 0;
+    border: none;
+}
+
+#b2bsk_product_pricing_panel .options_group:not(:last-child) {
+    border-bottom: 1px solid #eee;
+    margin-bottom: 0;
+    padding-bottom: 12px;
+}
+
+#b2bsk_product_pricing_panel h3 {
+    margin: 0 0 15px 0;
+    padding: 8px 12px;
+    background: #f9f9f9;
+    color: #23282d;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #ddd;
+}
+
+/* ===============================================
+   GROUP SECTIONS - Collapsible Design
+   =============================================== */
+
+.b2bsk-group-pricing-section {
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    background: #fff;
+    overflow: hidden;
+}
+
+.b2bsk-group-pricing-section.has-data {
+    border-left: 4px solid #00a32a;
+}
+
+.b2bsk-group-pricing-section h4 {
+    margin: 0;
+    padding: 12px 15px;
+    background: #f9f9f9;
+    color: #23282d;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.b2bsk-group-pricing-section h4:hover {
+    background: #f0f0f1;
+}
+
+.b2bsk-group-pricing-section h4::after {
+    content: "▼";
+    font-size: 12px;
+    transition: transform 0.2s ease;
+    color: #8c8f94;
+}
+
+.b2bsk-group-pricing-section.collapsed h4::after {
+    transform: rotate(-90deg);
+}
+
+.b2bsk-group-pricing-section.collapsed .b2bsk-group-content {
+    display: none;
+}
+
+.b2bsk-group-content {
+    padding: 15px;
+}
+
+/* ===============================================
+   FORM FIELDS - Work WITH WooCommerce Structure
+   =============================================== */
+
+/* Pricing Row - Use flexbox that works with <p class="form-field"> */
+.b2bsk-pricing-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.b2bsk-pricing-row .form-field {
+    flex: 1;
+    min-width: 200px;
+    margin: 0 !important;
+}
+
+.b2bsk-pricing-row .form-field label {
+    display: block;
+    font-weight: 600;
+    color: #1d2327;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+/* Ensure our inputs override WooCommerce defaults */
+.b2bsk-pricing-row .form-field input[type="text"],
+.b2bsk-pricing-row .form-field input[type="number"] {
+    width: 100% !important;
+    max-width: 200px !important;
+    padding: 6px 8px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    font-size: 13px;
+    color: #2c3338;
+    box-sizing: border-box;
+}
+
+.b2bsk-pricing-row .form-field input:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: 2px solid transparent;
+}
+
+/* ===============================================
+   QUANTITY RULES - Native WordPress Layout
+   =============================================== */
+
+.b2bsk-quantity-rules {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fafafa;
+    border: 1px solid #e5e5e5;
+    border-radius: 3px;
+}
+
+.b2bsk-quantity-rules h5 {
+    margin: 0 0 15px 0;
+    font-weight: 600;
+    color: #1d2327;
+    font-size: 13px;
+}
+
+.b2bsk-quantity-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.b2bsk-quantity-row .form-field {
+    flex: 1;
+    min-width: 120px;
+    margin: 0 !important;
+}
+
+.b2bsk-quantity-row .form-field input[type="number"] {
+    width: 100% !important;
+    max-width: 140px !important;
+}
+
+/* ===============================================
+   TIERED PRICING - Clean, Accessible Design
+   =============================================== */
+
+.b2bsk-tiered-pricing-section {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fafafa;
+    border: 1px solid #e5e5e5;
+    border-radius: 3px;
+}
+
+.b2bsk-tiered-pricing-section > label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1d2327;
+    font-size: 13px;
+}
+
+.b2bsk-tiered-prices {
+    margin-bottom: 10px;
+}
+
+.b2bsk-tier-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+
+.b2bsk-tier-row:last-child {
+    margin-bottom: 0;
+}
+
+.b2bsk-tier-row input[type="number"] {
+    width: 120px;
+    padding: 6px 8px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    font-size: 13px;
+    color: #2c3338;
+    box-sizing: border-box;
+}
+
+.b2bsk-tier-row input[type="number"]:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: 2px solid transparent;
+}
+
+/* ===============================================
+   BUTTONS - WordPress Admin Native
+   =============================================== */
+
+.add-tier,
+.add-variation-tier {
+    background: #2271b1;
+    color: white;
+    border: 1px solid #2271b1;
+    padding: 6px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.add-tier:hover,
+.add-variation-tier:hover {
+    background: #135e96;
+    border-color: #135e96;
+    color: white;
+}
+
+.b2bsk-tier-row .remove-tier,
+.b2bsk-tier-row .remove-variation-tier {
+    background: #f6f7f7;
+    color: #646970;
+    border: 1px solid #dcdcde;
+    padding: 4px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    min-width: 50px;
+    text-align: center;
+}
+
+.b2bsk-tier-row .remove-tier:hover,
+.b2bsk-tier-row .remove-variation-tier:hover {
+    background: #f0f0f1;
+    border-color: #c3c4c7;
+    color: #d63638;
+}
+
+.b2bsk-tier-row .remove-tier:focus,
+.b2bsk-tier-row .remove-variation-tier:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: 2px solid transparent;
+}
+
+/* ===============================================
+   EMPTY STATES - User Guidance
+   =============================================== */
+
+.b2bsk-tiered-prices:empty::before {
+    content: "No tiers configured. Click 'Add Tier' to set up volume pricing.";
+    display: block;
+    padding: 15px;
+    text-align: center;
+    color: #646970;
+    font-style: italic;
+    background: #fff;
+    border: 1px dashed #dcdcde;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+/* ===============================================
+   VARIATION PRICING - Nested Design
+   =============================================== */
+
+.b2bsk-variation-pricing {
+    margin: 15px 0;
+    padding: 15px;
+    background: #f0f6ff;
+    border: 1px solid #2271b1;
+    border-radius: 4px;
+}
+
+.b2bsk-variation-pricing h4 {
+    margin: 0 0 15px 0;
+    color: #2271b1;
+    font-size: 14px;
+}
+
+.b2bsk-variation-group-pricing {
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+
+.b2bsk-variation-group-pricing h5 {
+    margin: 0 0 10px 0;
+    font-size: 12px;
+    color: #333;
+}
+
+/* ===============================================
+   RESPONSIVE DESIGN - Mobile First
+   =============================================== */
+
+@media (max-width: 782px) {
+    .b2bsk-pricing-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .b2bsk-pricing-row .form-field {
+        min-width: auto;
+    }
+    
+    .b2bsk-quantity-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .b2bsk-quantity-row .form-field {
+        min-width: auto;
+    }
+    
+    .b2bsk-tier-row {
+        flex-direction: column;
+        gap: 8px;
+        align-items: stretch;
+    }
+    
+    .b2bsk-tier-row input[type="number"] {
+        width: 100%;
+        max-width: none;
+    }
+    
+    .b2bsk-tier-row .remove-tier,
+    .b2bsk-tier-row .remove-variation-tier {
+        width: 100%;
+        padding: 8px;
+    }
+    
+    .add-tier,
+    .add-variation-tier {
+        width: 100%;
+        padding: 10px;
+        text-align: center;
+    }
+}
+
+/* ===============================================
+   ACCESSIBILITY & PRINT
+   =============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .b2bsk-group-pricing-section h4::after {
+        transition: none;
+    }
+    
+    .b2bsk-tier-row {
+        transition: none;
+    }
+}
+
+@media print {
+    .add-tier,
+    .remove-tier,
+    .add-variation-tier,
+    .remove-variation-tier {
+        display: none;
+    }
+    
+    .b2bsk-group-pricing-section {
+        break-inside: avoid;
+    }
+}
+
+/* ===============================================
+   USERS METABOX - Enhanced Group Members Display
+   =============================================== */
+
+.b2bsk-users-section {
+    /* No extra styling needed - WordPress metabox provides container */
+}
+
+.b2bsk-users-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+.b2bsk-user-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.b2bsk-user-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-color: #2271b1;
+}
+
+.b2bsk-user-card.approved {
+    border-left: 4px solid #00a32a;
+}
+
+.b2bsk-user-card.pending {
+    border-left: 4px solid #dba617;
+}
+
+.b2bsk-user-card.rejected {
+    border-left: 4px solid #d63638;
+}
+
+.user-avatar {
+    flex-shrink: 0;
+}
+
+.user-avatar img {
+    border-radius: 50%;
+    border: 2px solid #ddd;
+}
+
+.user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.user-name {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.user-name a {
+    color: #1d2327;
+    text-decoration: none;
+}
+
+.user-name a:hover {
+    color: #2271b1;
+    text-decoration: underline;
+}
+
+.user-email {
+    font-size: 12px;
+    color: #646970;
+    margin-bottom: 6px;
+    word-break: break-word;
+}
+
+.user-status {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.status-approved {
+    background: #d5f2d5;
+    color: #00a32a;
+}
+
+.status-pending {
+    background: #fcf2cc;
+    color: #dba617;
+}
+
+.status-rejected {
+    background: #fdd8d8;
+    color: #d63638;
+}
+
+.b2bsk-users-footer {
+    padding: 15px 20px;
+    background: #f9f9f9;
+    border-top: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.b2bsk-users-footer p {
+    margin: 0;
+    color: #646970;
+    font-style: italic;
+}
+
+.b2bsk-users-empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: #646970;
+}
+
+.b2bsk-users-empty p {
+    margin: 0 0 20px 0;
+    font-size: 16px;
+}
+
+/* ===============================================
+   RESPONSIVE DESIGN - Users Metabox
+   =============================================== */
+
+@media (max-width: 1200px) {
+    .b2bsk-users-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 12px;
+    }
+}
+
+@media (max-width: 782px) {
+    .b2bsk-users-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 15px;
+    }
+    
+    .b2bsk-user-card {
+        padding: 12px;
+    }
+    
+    .b2bsk-users-footer {
+        padding: 12px 15px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .b2bsk-users-empty {
+        padding: 30px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .b2bsk-user-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .user-info {
+        text-align: center;
+    }
+    
+    .user-avatar img {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* ===============================================
+   ACCESSIBILITY - Users Metabox
+   =============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .b2bsk-user-card {
+        transition: none;
+    }
+    
+    .b2bsk-user-card:hover {
+        transform: none;
+    }
+}
+
+@media print {
+    .b2bsk-users-section {
+        break-inside: avoid;
+    }
+    
+    .b2bsk-user-card {
+        box-shadow: none;
+        border: 1px solid #000;
+        break-inside: avoid;
+    }
+    
+    .b2bsk-users-footer .button {
+        display: none;
+    }
+}

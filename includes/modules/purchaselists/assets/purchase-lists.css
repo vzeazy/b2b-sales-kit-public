@@ -1,0 +1,46 @@
+/*!
+ * B2B Sales Kit Purchase Lists Module - Minimal Styles
+ * Uses only WooCommerce native classes
+ * Version: 3.0.0
+ */
+
+/* ==========================================================================
+   Purchase List specific additions only
+   Everything else inherits from WooCommerce/theme
+   ========================================================================== */
+
+/* Cart save button */
+.purchase-lists-save-button {
+    background: #fff;
+    border-left: 4px solid #00a0d2;
+    box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
+    margin: 15px 0;
+    padding: 12px;
+}
+
+.purchase-lists-save-form {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-end;
+}
+
+.purchase-lists-save-form input[type="text"] {
+    flex: 1;
+}
+
+/* WordPress mobile breakpoint */
+@media screen and (max-width: 782px) {
+    .purchase-lists-save-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* Print styles */
+@media print {
+    .b2bsk-btn,
+    .purchase-lists-save-button,
+    .purchase-lists-actions {
+        display: none;
+    }
+}

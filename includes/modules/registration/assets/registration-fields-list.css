@@ -1,0 +1,390 @@
+/* WordPress Standard List Table Compatibility for Registration Fields */
+.wp-list-table .b2bsk-drag-handle {
+    cursor: move;
+    color: #787c82;
+    margin-right: 6px;
+    font-size: 16px;
+    vertical-align: middle;
+    display: inline-block;
+    width: 16px;
+    text-align: center;
+}
+
+.wp-list-table .b2bsk-drag-handle:hover {
+    color: #2271b1;
+}
+
+.wp-list-table.sortable tbody tr.b2bsk-dragging {
+    opacity: 0.6;
+    background-color: #f6f7f7;
+}
+
+.wp-list-table .b2bsk-drag-placeholder {
+    background-color: #f6f7f7;
+    border: 2px dashed #c3c4c7;
+    height: 45px;
+}
+
+.wp-list-table .b2bsk-drag-placeholder td {
+    border: none !important;
+    background: transparent !important;
+    padding: 8px 10px;
+}
+
+/* WordPress Standard Sortable Table Styling */
+.wp-list-table.sortable tbody tr {
+    cursor: move;
+    transition: background-color 0.1s ease-in-out;
+}
+
+.wp-list-table.sortable tbody tr:hover {
+    background-color: #f6f7f7;
+}
+
+.wp-list-table.sortable tbody tr:hover .row-actions {
+    left: 0;
+}
+
+.wp-list-table tbody tr:hover .b2bsk-drag-handle {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* WordPress Standard Column Spacing & Checkbox Alignment */
+.wp-list-table .column-cb {
+    width: 2.2em;
+    padding: 8px 3px 0 9px;
+    vertical-align: top;
+    text-align: center;
+}
+
+.wp-list-table .column-cb input[type="checkbox"] {
+    margin: 0;
+    vertical-align: top;
+}
+
+.wp-list-table thead .column-cb {
+    text-align: center;
+}
+
+.wp-list-table thead .column-cb input[type="checkbox"] {
+    margin: 1px 0 0 0;
+}
+
+/* Drag handle column adjustment */
+.wp-list-table .column-title .b2bsk-drag-handle {
+    margin-right: 8px;
+    visibility: visible;
+    opacity: 0.7;
+    transition: opacity 0.1s ease-in-out;
+}
+
+/* WordPress Standard Icon Alignment */
+.wp-list-table .dashicons {
+    vertical-align: text-top;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.wp-list-table .column-required .dashicons,
+.wp-list-table .column-enabled .dashicons {
+    display: inline-block;
+    text-align: center;
+}
+
+/* Column styling */
+.wp-list-table .column-enabled,
+.wp-list-table .column-required {
+    text-align: center;
+    width: 80px;
+}
+
+.wp-list-table .column-sort_order {
+    text-align: center;
+    width: 80px;
+}
+
+.wp-list-table .column-registration_role {
+    width: 140px;
+}
+
+.wp-list-table .column-field_label {
+    width: 180px;
+}
+
+/* Sort order number styling */
+.b2bsk-sort-order-number {
+    display: inline-block;
+    background: #f0f0f1;
+    color: #50575e;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Sort Info Box */
+.b2bsk-sort-info-box {
+    background: #f0f6fc;
+    border: 1px solid #c3c4c7;
+    border-left: 4px solid #72aee6;
+    margin: 5px 0 15px 0;
+    padding: 12px;
+    border-radius: 0 3px 3px 0;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.b2bsk-sort-info-box p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #1d2327;
+}
+
+.b2bsk-sort-info-box .dashicons {
+    color: #72aee6;
+    vertical-align: text-top;
+    margin-right: 4px;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+/* Loading indicator */
+.b2bsk-loading-indicator {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 999999;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 20px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.b2bsk-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #2271b1;
+    border-radius: 50%;
+    animation: b2bsk-spin 1s linear infinite;
+}
+
+@keyframes b2bsk-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Fix table row structure for sortable functionality */
+.wp-list-table tbody tr.ui-sortable-helper {
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.wp-list-table tbody tr.ui-sortable-helper td {
+    border-color: #c3c4c7;
+}
+
+/* Create from Template Button - matches quotes module */
+.b2bsk-create-template {
+    background: #2271b1;
+    color: #fff;
+    border: 1px solid #2271b1;
+    padding: 6px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-left: 8px;
+    line-height: 1.5;
+    text-decoration: none;
+    display: inline-block;
+    vertical-align: baseline;
+}
+
+.b2bsk-create-template:hover,
+.b2bsk-create-template:focus {
+    background: #135e96;
+    border-color: #135e96;
+    color: #fff;
+}
+
+/* Field templates modal - matches quotes module */
+.b2bsk-templates-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 999999;
+    display: none;
+}
+
+.b2bsk-templates-modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 4px;
+    min-width: 500px;
+    max-width: 90%;
+    max-height: 80%;
+    overflow-y: auto;
+}
+
+.b2bsk-templates-modal h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.b2bsk-template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.b2bsk-template-item {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.b2bsk-template-item:hover {
+    border-color: #2271b1;
+    background-color: #f9f9f9;
+}
+
+.b2bsk-template-item.selected {
+    border-color: #2271b1;
+    background-color: #e6f3ff;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+.b2bsk-template-item h3 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    color: #333;
+}
+
+.b2bsk-template-item p {
+    margin: 0;
+    font-size: 12px;
+    color: #666;
+    line-height: 1.4;
+}
+
+.b2bsk-template-item .template-fields {
+    margin-top: 10px;
+    font-size: 11px;
+    color: #999;
+}
+
+.b2bsk-templates-modal-footer {
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    text-align: right;
+}
+
+.b2bsk-templates-modal-footer button {
+    margin-left: 10px;
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.b2bsk-templates-modal-footer button.primary {
+    background: #2271b1;
+    color: white;
+    border-color: #2271b1;
+}
+
+.b2bsk-templates-modal-footer button:hover {
+    background: #f0f0f0;
+}
+
+.b2bsk-templates-modal-footer button.primary:hover {
+    background: #135e96;
+}
+
+/* Template loading/error states */
+.b2bsk-template-loading {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+    font-size: 14px;
+}
+
+.no-templates {
+    text-align: center;
+    color: #646970;
+    font-style: italic;
+    margin: 40px 0;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 782px) {
+    .b2bsk-drag-handle {
+        font-size: 20px;
+        margin-right: 10px;
+    }
+    
+    .b2bsk-sort-info-box {
+        margin: 10px 0;
+        padding: 10px;
+    }
+    
+    .b2bsk-modal-content {
+        width: 95%;
+        margin: 2% auto;
+        max-height: 90vh;
+    }
+    
+    .b2bsk-modal-header {
+        padding: 15px 20px;
+    }
+    
+    .b2bsk-modal-body {
+        padding: 15px 20px;
+    }
+    
+    .b2bsk-modal-footer {
+        padding: 15px 20px;
+        flex-direction: column;
+    }
+    
+    .b2bsk-modal-footer .button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .b2bsk-modal-footer .button:last-child {
+        margin-bottom: 0;
+    }
+    
+    .b2bsk-template-list {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .b2bsk-template-card {
+        padding: 15px;
+    }
+}

@@ -1,0 +1,541 @@
+/**
+ * B2B Sales Kit Quotes Admin - CSS Styles
+ * 
+ * Styles for the admin interface of quote requests
+ */
+
+/* Quote Actions Section */
+.b2bsk-quote-actions {
+    font-size: 13px;
+}
+
+.b2bsk-quote-actions .primary-actions,
+.b2bsk-quote-actions .customer-actions {
+    margin-bottom: 20px;
+}
+
+.b2bsk-quote-actions .primary-actions:last-child,
+.b2bsk-quote-actions .customer-actions:last-child {
+    margin-bottom: 0;
+}
+
+.b2bsk-quote-actions h4 {
+    margin: 0 0 10px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+.b2bsk-quote-actions .action-item {
+    margin: 0 0 16px 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.b2bsk-quote-actions .action-item:last-child {
+    margin-bottom: 0;
+}
+
+.b2bsk-quote-actions .action-item .button {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 8px;
+    line-height: 1;
+    vertical-align: top;
+    min-height: 30px;
+    padding: 6px 12px;
+    text-decoration: none;
+}
+
+.b2bsk-quote-actions .action-item .button .dashicons {
+    margin-right: 6px;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 1;
+    vertical-align: baseline;
+    flex-shrink: 0;
+}
+
+.b2bsk-quote-actions .action-item .button:hover {
+    transform: none;
+}
+
+.b2bsk-quote-actions .action-item .button:focus {
+    box-shadow: 0 0 0 1px #5b9dd9, 0 0 2px 1px rgba(30, 140, 190, 0.8);
+}
+
+.b2bsk-quote-actions .action-description {
+    display: block;
+    color: #666;
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.4;
+    padding-left: 2px;
+}
+
+.b2bsk-create-order-section {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.b2bsk-create-order-section h4 {
+    margin-top: 0;
+    color: #333;
+    font-size: 1.1em;
+}
+
+.b2bsk-create-order-section p {
+    margin-bottom: 15px;
+    color: #666;
+    font-size: 0.9em;
+}
+
+/* Quote Response Section */
+#quote-response-result .notice {
+    margin: 0;
+    padding: 10px;
+}
+
+#create-order-result .notice {
+    margin: 0;
+    padding: 10px;
+}
+
+/* Quote Items Display */
+.woocommerce-order-items {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.woocommerce-order-items thead {
+    background: #f7f7f7;
+}
+
+.woocommerce-order-items th,
+.woocommerce-order-items td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.woocommerce-order-items tr:last-child td {
+    border-bottom: none;
+}
+
+.item-name-link {
+    color: #0073aa;
+    text-decoration: none;
+}
+
+.item-name-link:hover {
+    color: #005a87;
+}
+
+.item-meta {
+    margin-top: 5px;
+}
+
+.item-meta small {
+    color: #666;
+    font-size: 0.85em;
+}
+
+.item-cost-wrapper,
+.item-total-wrapper {
+    text-align: right;
+}
+
+.item-cost-current {
+    margin-top: 5px;
+    font-size: 0.85em;
+}
+
+.price-increase-indicator {
+    color: #d63638;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.price-decrease-indicator {
+    color: #46b450;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.quantity-wrapper {
+    text-align: center;
+}
+
+/* Quote Details */
+.quote-items-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+}
+
+.quote-items-empty .dashicons {
+    display: block;
+    margin: 0 auto 15px;
+}
+
+/* Address Display */
+.b2bsk-quote-addresses {
+    margin-top: 20px;
+}
+
+.address-display {
+    font-family: monospace;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+/* Form Styling */
+.form-table th {
+    width: 150px;
+    font-weight: 600;
+}
+
+.form-table td {
+    padding: 15px 10px;
+}
+
+/* Quote Number */
+.b2bsk-quote-number {
+    font-size: 1.2em;
+    color: #0073aa;
+}
+
+/* Initial Message Box */
+.b2bsk-initial-message {
+    background: #f9f9f9;
+    padding: 10px;
+    border-left: 4px solid #0073aa;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+/* Quote Empty State Icon */
+.b2bsk-empty-cart-icon {
+    font-size: 32px;
+    color: #c3c4c7;
+    margin-bottom: 10px;
+}
+
+/* Wide Textarea */
+.b2bsk-full-width {
+    width: 100%;
+}
+
+/* Spacing Helpers */
+.b2bsk-mt-10 {
+    margin-top: 10px;
+}
+
+.b2bsk-mt-20 {
+    margin-top: 20px;
+}
+
+/* Hidden Elements */
+.b2bsk-hidden {
+    display: none;
+}
+
+/* Address Section */
+.b2bsk-quote-addresses {
+    margin-top: 20px;
+}
+
+/* Create Order Section */
+.b2bsk-create-order-section {
+    padding: 10px 0;
+    border-top: 1px solid #ddd;
+    margin-top: 10px;
+}
+
+/* WordPress Standard Context Badge */
+.wp-list-table .b2bsk-quote-context-badge {
+    background: #dcdcde;
+    color: #50575e;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    margin-left: 6px;
+    font-weight: 500;
+    display: inline-block;
+    vertical-align: baseline;
+}
+
+/* WordPress Standard Text Colors */
+.wp-list-table .b2bsk-text-muted {
+    color: #646970;
+    font-size: 13px;
+}
+
+.wp-list-table .b2bsk-text-light {
+    color: #8c8f94;
+    font-style: italic;
+}
+
+/* Status indicators with WordPress colors */
+.wp-list-table .quote-status-pending {
+    color: #d63638;
+    font-weight: 600;
+}
+
+.wp-list-table .quote-status-approved {
+    color: #00a32a;
+    font-weight: 600;
+}
+
+.wp-list-table .quote-status-processing {
+    color: #996800;
+    font-weight: 600;
+}
+
+.wp-list-table .quote-status-completed {
+    color: #135e96;
+    font-weight: 600;
+}
+
+/* Quote Items Table Styles (from inline <style> block) */
+.quote-items-empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+}
+
+.woocommerce-order-items-wrapper {
+    margin-top: 10px;
+}
+
+.woocommerce-order-items {
+    border: 1px solid #ddd;
+}
+
+.woocommerce-order-items th {
+    background: #f8f9fa;
+    font-weight: 600;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.woocommerce-order-items td {
+    padding: 12px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: top;
+}
+
+.woocommerce-order-items tr:last-child td {
+    border-bottom: none;
+}
+
+.item-name-wrapper {
+    min-width: 250px;
+}
+
+.item-name-link {
+    font-weight: 600;
+    color: #2271b1;
+    text-decoration: none;
+}
+
+.item-name-link:hover {
+    color: #135e96;
+}
+
+.item-meta {
+    margin-top: 5px;
+    color: #666;
+}
+
+.item-meta small {
+    display: block;
+    margin-top: 2px;
+}
+
+.item-status-error {
+    color: #d63638;
+}
+
+.item-cost-wrapper {
+    text-align: right;
+}
+
+.item-cost-current {
+    margin-top: 5px;
+    font-size: 11px;
+    color: #666;
+}
+
+.price-increase-indicator {
+    color: #d63638;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.price-decrease-indicator {
+    color: #00a32a;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+.quantity-wrapper {
+    text-align: center;
+}
+
+.quantity-amount {
+    display: inline-block;
+    min-width: 30px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.item-total-wrapper {
+    text-align: right;
+}
+
+.item-total-amount {
+    font-weight: 600;
+}
+
+.order-total {
+    background: #f8f9fa;
+}
+
+.order-total .label {
+    text-align: right;
+    padding-right: 20px;
+}
+
+.order-total .total {
+    text-align: right;
+    font-size: 14px;
+}
+
+/* WordPress Standard Admin Column Styles */
+.wp-list-table .quote-info .quote-number {
+    color: #2271b1;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 2px;
+}
+
+.wp-list-table .quote-info .quote-number:hover {
+    color: #135e96;
+}
+
+.wp-list-table .quote-context-badge {
+    background: #dcdcde;
+    color: #50575e;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    margin-left: 6px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.wp-list-table .column-quote {
+    width: 220px;
+    max-width: 220px;
+}
+
+.wp-list-table .column-status {
+    width: 120px;
+    text-align: center;
+}
+
+.wp-list-table .column-items_count,
+.wp-list-table .column-request_value {
+    text-align: center;
+    width: 80px;
+}
+
+.wp-list-table .column-submission_date,
+.wp-list-table .column-last_updated {
+    width: 100px;
+    white-space: nowrap;
+}
+
+/* Quote Management Widget - Vertical Layout */
+#b2bsk-quote-management .form-table th {
+    width: 100%;
+    display: block;
+    padding: 8px 0 4px 0;
+    font-weight: 600;
+    text-align: left;
+}
+
+#b2bsk-quote-management .form-table td {
+    width: 100%;
+    display: block;
+    padding: 0 0 12px 0;
+}
+
+#b2bsk-quote-management .form-table tr {
+    display: block;
+    margin-bottom: 8px;
+}
+
+#b2bsk-quote-management select[name="quote_status"] {
+    width: 100%;
+}
+
+#b2bsk-quote-management textarea {
+    resize: vertical;
+}
+
+/* Button States */
+.button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Success/Error Messages */
+.notice {
+    border-left: 4px solid #46b450;
+    padding: 10px;
+    margin: 10px 0;
+    background: #fff;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+}
+
+.notice-error {
+    border-left-color: #d63638;
+}
+
+.notice-success {
+    border-left-color: #46b450;
+}
+
+.notice-warning {
+    border-left-color: #ffb900;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .woocommerce-order-items {
+        font-size: 0.9em;
+    }
+    
+    .item-details {
+        flex-direction: column;
+    }
+    
+    .item-meta {
+        justify-content: center;
+    }
+    
+    .form-table th {
+        width: 100px;
+    }
+}

@@ -1,0 +1,258 @@
+.visibility-manager-interface .content-header {
+	padding: 18px 20px;
+	border-bottom: 1px solid #e2e4e7;
+}
+
+.visibility-manager-interface .content-header h3 {
+	margin: 0 0 8px;
+}
+
+.visibility-manager-interface .content-header p {
+	margin: 0;
+	color: #50575e;
+}
+
+.visibility-manager-interface .content-body {
+	padding: 16px 20px 20px;
+}
+
+.visibility-manager-interface .tablenav.top {
+	margin: 0 0 12px;
+}
+
+.visibility-manager-interface .tablenav .alignleft.actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.visibility-manager-interface .tablenav .alignleft.actions select,
+.visibility-manager-interface .tablenav .alignleft.actions input[type="search"] {
+	min-width: 180px;
+}
+
+.visibility-manager-interface .tablenav .alignright.actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.visibility-manager-table .loading,
+.visibility-manager-table .error,
+.visibility-manager-table .no-products {
+	text-align: center;
+	padding: 16px;
+}
+
+.visibility-manager-table .product-column {
+	width: 30%;
+}
+
+.visibility-manager-table .sku-column {
+	width: 15%;
+}
+
+.visibility-manager-table .category-column {
+	width: 20%;
+}
+
+.visibility-manager-table .visibility-column {
+	width: 14%;
+}
+
+.visibility-manager-table .actions-column {
+	width: 16%;
+}
+
+.visibility-manager-table .check-column {
+	width: 2.2em;
+}
+
+.visibility-manager-table .row-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.visibility-manager-table .row-actions .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+	line-height: 14px;
+	margin-top: 3px;
+}
+
+.visibility-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 3px 10px;
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1;
+}
+
+.visibility-badge .dashicons {
+	font-size: 14px;
+	width: 14px;
+	height: 14px;
+}
+
+.visibility-state-toggle {
+	text-decoration: none;
+	padding: 0;
+	border: 0;
+	cursor: pointer;
+}
+
+.visibility-state-toggle:focus .visibility-badge,
+.visibility-state-toggle:hover .visibility-badge {
+	filter: brightness(0.96);
+}
+
+.visibility-selected-count {
+	color: #50575e;
+	font-size: 12px;
+}
+
+.visibility-badge.visible {
+	background: #d4edda;
+	color: #155724;
+	border: 1px solid #c3e6cb;
+}
+
+.visibility-badge.hidden {
+	background: #f8d7da;
+	color: #721c24;
+	border: 1px solid #f5c6cb;
+}
+
+.visibility-badge.inherited {
+	background: #e2e3e5;
+	color: #383d41;
+	border: 1px solid #d6d8db;
+}
+
+.visibility-toggle-btn.updating {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.visibility-inspector-content .loading,
+.visibility-inspector-content .error {
+	padding: 12px;
+}
+
+.visibility-inspector-header h3 {
+	margin: 0 0 4px;
+}
+
+.visibility-inspector-header .product-info {
+	margin: 0;
+	color: #646970;
+}
+
+.visibility-inspector-state {
+	margin: 12px 0 16px;
+}
+
+.visibility-inspector-reasons,
+.visibility-inspector-steps {
+	margin-bottom: 14px;
+}
+
+.visibility-inspector-reasons h4,
+.visibility-inspector-steps h4 {
+	margin: 0 0 8px;
+}
+
+.visibility-inspector-reasons .reason-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 8px 10px;
+	border: 1px solid #e2e4e7;
+	border-radius: 4px;
+	margin-bottom: 8px;
+	background: #fff;
+}
+
+.visibility-inspector-reasons .reason-icon {
+	line-height: 1;
+	margin-top: 1px;
+}
+
+.visibility-inspector-reasons .reason-icon .dashicons {
+	color: #3858e9;
+}
+
+.visibility-inspector-reasons .reason-content p {
+	margin: 4px 0;
+	color: #50575e;
+}
+
+.visibility-inspector-reasons .reason-content code {
+	display: inline-block;
+	padding: 2px 6px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 3px;
+}
+
+.visibility-inspector-steps .step-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 0;
+}
+
+.visibility-inspector-meta-snapshot {
+	margin-top: 14px;
+	border-top: 1px solid #e2e4e7;
+	padding-top: 12px;
+}
+
+.visibility-inspector-meta-snapshot summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.visibility-inspector-meta-snapshot pre {
+	margin-top: 10px;
+	max-height: 190px;
+	overflow: auto;
+	background: #f6f7f7;
+	padding: 10px;
+	border: 1px solid #dcdcde;
+}
+
+.visibility-manager-interface .b2bsk-admin-notice {
+	margin: 12px 20px 0;
+}
+
+@media (max-width: 960px) {
+	.visibility-manager-interface .tablenav .alignleft.actions,
+	.visibility-manager-interface .tablenav .alignright.actions {
+		float: none;
+	}
+
+	.visibility-manager-interface .tablenav .alignleft.actions {
+		margin-bottom: 8px;
+	}
+
+	.visibility-manager-interface .tablenav .alignleft.actions select,
+	.visibility-manager-interface .tablenav .alignleft.actions input[type="search"],
+	.visibility-manager-interface .tablenav .alignleft.actions .button {
+		width: 100%;
+	}
+
+	.visibility-manager-table .row-actions {
+		flex-wrap: wrap;
+	}
+
+	.visibility-manager-interface .tablenav .alignright.actions {
+		flex-wrap: wrap;
+	}
+}

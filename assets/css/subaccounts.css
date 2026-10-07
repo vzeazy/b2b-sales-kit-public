@@ -1,0 +1,418 @@
+/**
+ * B2B Sales Kit Subaccounts Styles
+ *
+ * Frontend styles for subaccount management interface
+ */
+
+/* Subaccounts page layout */
+.b2bsk-subaccounts {
+    margin: 20px 0;
+}
+
+.b2bsk-subaccounts-actions {
+    margin-bottom: 20px;
+}
+
+/* Subaccounts table */
+.b2bsk-subaccounts-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.b2bsk-subaccounts-table th,
+.b2bsk-subaccounts-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.b2bsk-subaccounts-table th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+}
+
+.b2bsk-subaccounts-table tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+.b2bsk-subaccount-actions {
+    white-space: nowrap;
+}
+
+.b2bsk-subaccount-actions .button {
+    margin-right: 5px;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+/* Modal styles */
+.b2bsk-modal {
+    position: fixed;
+    z-index: 999999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.b2bsk-modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.b2bsk-modal-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid #ddd;
+    background-color: #f5f5f5;
+    border-radius: 4px 4px 0 0;
+    position: relative;
+}
+
+.b2bsk-modal-header h4 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.b2bsk-modal-close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.b2bsk-modal-close:hover {
+    color: #000;
+}
+
+.b2bsk-modal-body {
+    padding: 20px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.b2bsk-modal-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #ddd;
+    background-color: #f5f5f5;
+    border-radius: 0 0 4px 4px;
+    text-align: right;
+}
+
+.b2bsk-modal-footer .button {
+    margin-left: 10px;
+}
+
+/* Form styles */
+#subaccount-form .form-row {
+    margin-bottom: 15px;
+}
+
+#subaccount-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+#subaccount-form input[type="text"],
+#subaccount-form input[type="email"],
+#subaccount-form input[type="password"],
+#subaccount-form input[type="tel"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+#subaccount-form input[type="text"]:focus,
+#subaccount-form input[type="email"]:focus,
+#subaccount-form input[type="password"]:focus,
+#subaccount-form input[type="tel"]:focus {
+    border-color: #0073aa;
+    outline: none;
+    box-shadow: 0 0 0 1px #0073aa;
+}
+
+#subaccount-form .required {
+    color: #d63638;
+}
+
+.permissions-checkboxes {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    background-color: #f9f9f9;
+}
+
+.permissions-checkboxes label {
+    font-weight: normal;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.permissions-checkboxes input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+/* Switch back bar */
+#b2bsk-switch-back-bar {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+#b2bsk-switch-back-btn {
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+}
+
+#b2bsk-switch-back-btn:hover {
+    background-color: #f0f0f0 !important;
+    transform: translateY(-1px);
+}
+
+/* Subaccount info page */
+.b2bsk-subaccount-info {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.b2bsk-subaccount-info h3 {
+    margin-top: 0;
+    color: #333;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.b2bsk-subaccount-info h4 {
+    color: #555;
+    margin-top: 20px;
+}
+
+.b2bsk-subaccount-info ul {
+    list-style-type: disc;
+    margin-left: 20px;
+}
+
+.b2bsk-subaccount-info ul li {
+    margin-bottom: 5px;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .b2bsk-modal-content {
+        width: 95%;
+        margin: 10px auto;
+    }
+    
+    .b2bsk-subaccounts-table {
+        font-size: 14px;
+    }
+    
+    .b2bsk-subaccounts-table,
+    .b2bsk-subaccounts-table thead,
+    .b2bsk-subaccounts-table tbody,
+    .b2bsk-subaccounts-table th,
+    .b2bsk-subaccounts-table td,
+    .b2bsk-subaccounts-table tr {
+        display: block;
+    }
+    
+    .b2bsk-subaccounts-table thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+    
+    .b2bsk-subaccounts-table tr {
+        border: 1px solid #ccc;
+        margin-bottom: 10px;
+        padding: 10px;
+        border-radius: 4px;
+    }
+    
+    .b2bsk-subaccounts-table td {
+        border: none;
+        position: relative;
+        padding-left: 50% !important;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+    
+    .b2bsk-subaccounts-table td:before {
+        content: attr(data-title) ": ";
+        position: absolute;
+        left: 6px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        font-weight: bold;
+    }
+    
+    .b2bsk-subaccount-actions {
+        text-align: center;
+        margin-top: 10px;
+    }
+    
+    .b2bsk-subaccount-actions .button {
+        display: block;
+        width: 100%;
+        margin: 5px 0;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .b2bsk-modal-content {
+        width: 98%;
+        margin: 5px auto;
+    }
+    
+    .b2bsk-modal-body {
+        padding: 15px;
+        max-height: 70vh;
+    }
+    
+    #subaccount-form input[type="text"],
+    #subaccount-form input[type="email"],
+    #subaccount-form input[type="password"],
+    #subaccount-form input[type="tel"] {
+        padding: 10px;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+    
+    #b2bsk-switch-back-bar {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
+    
+    #b2bsk-switch-back-btn {
+        padding: 4px 12px;
+        margin-left: 10px;
+    }
+}
+
+/* Loading states */
+.b2bsk-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.b2bsk-loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #0073aa;
+    border-radius: 50%;
+    animation: b2bsk-spin 1s linear infinite;
+}
+
+@keyframes b2bsk-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Error states */
+.b2bsk-error {
+    color: #d63638;
+    background-color: #fcf2f3;
+    border: 1px solid #f0b7b8;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+/* Success states */
+.b2bsk-success {
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+/* Parent enrollment controls */
+.b2bsk-enrollment-management {
+    margin: 20px 0 30px;
+    padding: 20px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.b2bsk-enrollment-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px 18px;
+    align-items: end;
+}
+
+.b2bsk-enrollment-form p {
+    margin: 0;
+}
+
+.b2bsk-enrollment-form input,
+.b2bsk-enrollment-form select {
+    max-width: 100%;
+    width: 100%;
+}
+
+.b2bsk-enrollment-result {
+    grid-column: 1 / -1;
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.b2bsk-enrollment-result.success {
+    color: #155724;
+}
+
+.b2bsk-enrollment-result.error {
+    color: #b32d2e;
+}
+
+.b2bsk-enrollment-created-url {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.b2bsk-enrollment-table {
+    margin-top: 15px;
+}
+
+.b2bsk-enrollment-audit-row td {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.b2bsk-enrollment-audit-row details {
+    font-size: 0.9em;
+}
+
+.b2bsk-enrollment-audit-row ul {
+    margin: 8px 0 0 20px;
+}

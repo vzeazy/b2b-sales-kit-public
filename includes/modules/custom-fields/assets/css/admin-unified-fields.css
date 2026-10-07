@@ -1,0 +1,940 @@
+/**
+ * Unified Custom Fields Admin Interface Styles
+ * 
+ * Consolidates styling for the tab-based unified interface, field lists, 
+ * and group management following WordPress standards.
+ *
+ * @package B2BSalesKit
+ * @subpackage Modules\CustomFields\Assets
+ */
+
+/* ===========================================================================
+   1. UNIFIED ADMIN LAYOUT & TABS
+   =========================================================================== */
+
+/* Custom Fields specific tab customizations only */
+/* Main tab navigation now uses global b2bsk-tabs-nav system */
+
+/* Tab content container */
+.b2bsk-tab-content-wrapper {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-top: none;
+    margin: 0 0 20px 0;
+    position: relative; /* For loading overlay */
+}
+
+.b2bsk-tab-content {
+    padding: 20px;
+    outline: none;
+}
+
+/* Remove default padding for list tables inside tabs */
+.b2bsk-tab-content .wrap {
+    margin: 0;
+}
+
+.b2bsk-tab-content .wp-header-end {
+    display: none;
+}
+
+/* ===========================================================================
+   2. PAGE HEADER & ACTIONS
+   =========================================================================== */
+
+/* Unified header for actions and view switcher */
+.b2bsk-unified-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 0 20px 0;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.b2bsk-page-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Primary action buttons - using global styles */
+
+/* View Switcher for "All Fields" vs "Field Groups" */
+.b2bsk-view-switch-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.b2bsk-view-switch-wrapper .view-switch {
+    background: #f1f1f1;
+    border: 1px solid #c3c4c7;
+    border-radius: 3px;
+    display: inline-flex;
+    overflow: hidden;
+}
+
+.b2bsk-view-switch-wrapper .view-switch a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    color: #50575e;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    min-width: auto;
+    width: auto;
+    height: 32px;
+}
+
+.b2bsk-view-switch-wrapper .view-switch a .dashicons {
+    display: block;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.b2bsk-view-switch-wrapper .view-switch a .view-text {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.b2bsk-view-switch-wrapper .view-switch a:hover {
+    background: #f6f7f7;
+    color: #135e96;
+}
+
+.b2bsk-view-switch-wrapper .view-switch a.current {
+    background: #2271b1;
+    color: #fff;
+}
+
+/* ===========================================================================
+   3. SEARCH & FILTERING INTERFACE
+   =========================================================================== */
+
+/* Main container for search and filters */
+.b2bsk-search-filters,
+.b2bsk-group-search-filters {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f6f7f7;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+}
+
+.b2bsk-search-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Search input field */
+.b2bsk-search-input-wrapper {
+    position: relative;
+    min-width: 300px;
+    flex-grow: 1;
+}
+
+.b2bsk-search-input-wrapper input[type="search"] {
+    width: 100%;
+    height: 36px;
+    padding: 8px 40px 8px 12px;
+    border: 1px solid #8c8f94;
+}
+
+.b2bsk-search-input-wrapper input[type="search"]:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: 2px solid transparent;
+}
+
+/* Search submit button */
+.b2bsk-search-submit {
+    position: absolute;
+    right: 2px;
+    top: 2px;
+    bottom: 2px;
+    width: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #50575e;
+    cursor: pointer;
+    transition: color 0.15s ease-in-out;
+}
+
+.b2bsk-search-submit:hover {
+    color: #2271b1;
+}
+
+/* Filter dropdowns */
+.b2bsk-quick-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.b2bsk-filter-select {
+    height: 36px;
+    min-width: 150px;
+}
+
+/* Filter action buttons */
+.b2bsk-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+/* Quick filter links (e.g., contexts) */
+.b2bsk-quick-filter-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #dcdcde;
+}
+
+.b2bsk-quick-filter,
+.b2bsk-clear-all-filters {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 3px;
+    background: #f0f0f1;
+    border: 1px solid #c3c4c7;
+    color: #50575e;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.b2bsk-quick-filter:hover,
+.b2bsk-clear-all-filters:hover {
+    background: #e5e5e5;
+    border-color: #8c8f94;
+    color: #1d2327;
+}
+
+/* button-primary styling handled by global admin.css */
+
+.b2bsk-clear-all-filters {
+    color: #d63638;
+}
+
+.b2bsk-clear-all-filters:hover {
+    background: #d63638;
+    border-color: #d63638;
+    color: #fff;
+}
+
+/* Results info bar */
+.b2bsk-results-info {
+    margin: 0 0 15px 0;
+    padding: 8px 12px;
+    background: #f0f6fc;
+    border-left: 4px solid #2271b1;
+    font-size: 13px;
+}
+
+/* Search results counter */
+.b2bsk-search-results {
+    margin: 10px 0 15px 0;
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border: 1px solid #e1e4e8;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #586069;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* ===========================================================================
+   4. FIELD LIST TABLE
+   =========================================================================== */
+
+.wp-list-table.b2bsk-fields-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* Column Widths */
+.wp-list-table.b2bsk-fields-table .column-cb { width: 40px; }
+.wp-list-table.b2bsk-fields-table .column-title { width: 35%; min-width: 200px; }
+.wp-list-table.b2bsk-fields-table .column-field_type { width: 15%; }
+.wp-list-table.b2bsk-fields-table .column-group { width: 25%; }
+.wp-list-table.b2bsk-fields-table .column-required { width: 80px; text-align: center; }
+.wp-list-table.b2bsk-fields-table .column-status { width: 80px; text-align: center; }
+.wp-list-table.b2bsk-fields-table .column-sort_order { width: 80px; text-align: center; }
+
+/* Field Label under Title */
+.b2bsk-field-label {
+    color: #646970;
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 2px;
+    display: block;
+}
+
+/* Context Badges */
+.b2bsk-context-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+.b2bsk-context-registration { background: #e3f2fd; color: #0277bd; }
+.b2bsk-context-checkout { background: #f3e5f5; color: #7b1fa2; }
+.b2bsk-context-quote { background: #e8f5e8; color: #388e3c; }
+.b2bsk-context-invalid { background: #ffebee; color: #d32f2f; }
+
+/* Field Type Indicator */
+.b2bsk-field-type {
+    display: inline-block;
+    padding: 2px 6px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 11px;
+    color: #666;
+}
+
+/* Group Tags */
+.b2bsk-group-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #f0f6fc;
+    border: 1px solid #c3c4c7;
+    border-radius: 12px;
+    font-size: 11px;
+    color: #2271b1;
+    text-decoration: none;
+    margin-right: 4px;
+}
+.b2bsk-ungrouped-indicator { color: #8c8f94; font-style: italic; }
+
+/* Status & Required Icons */
+.b2bsk-required-icon { color: #d32f2f; }
+.b2bsk-optional-icon { color: #757575; }
+
+.b2bsk-status-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: none;
+    line-height: 1.2;
+    min-width: 60px;
+    justify-content: center;
+    transition: all 0.15s ease-in-out;
+    box-shadow: none;
+    background: none;
+    position: relative;
+}
+
+.b2bsk-status-enabled { 
+    background: #d7f0e6; 
+    color: #0d5d2d; 
+}
+
+.b2bsk-status-disabled { 
+    background: #f0f0f1; 
+    color: #646970; 
+}
+
+.b2bsk-status-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.b2bsk-status-toggle:focus {
+    outline: none;
+    box-shadow: 0 0 0 1px #fff, 0 0 0 3px #2271b1;
+}
+
+/* ===========================================================================
+   5. DRAG & DROP SORTING
+   =========================================================================== */
+
+/* Sort Handle */
+.b2bsk-sort-handle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: move;
+    padding: 2px 4px;
+    border-radius: 3px;
+    transition: background 0.15s ease-in-out;
+}
+.b2bsk-sort-handle:hover { background: #f0f0f0; }
+.b2bsk-sort-handle .dashicons { color: #666; font-size: 16px; }
+.b2bsk-order-number { font-size: 12px; font-weight: 500; color: #333; }
+
+/* Sortable Placeholder & Helper */
+.wp-list-table tbody.ui-sortable tr.ui-sortable-placeholder {
+    background: #f0f6fc;
+    border: 2px dashed #2271b1;
+    visibility: visible !important;
+}
+.wp-list-table tbody.ui-sortable tr.ui-sortable-helper {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* ===========================================================================
+   6. GROUPED VIEW & NESTED TABLES (Field Groups Management)
+   =========================================================================== */
+
+/* Main container for group management */
+.b2bsk-group-management-container {
+    margin-top: 24px;
+    padding-bottom: 64px;
+    min-height: 400px;
+}
+
+/* Fix column widths for group list table */
+.wp-list-table.b2bsk-groups-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.wp-list-table.b2bsk-groups-table .column-cb { width: 40px; }
+.wp-list-table.b2bsk-groups-table .column-title { width: 35%; min-width: 250px; }
+.wp-list-table.b2bsk-groups-table .column-field_type { width: 15%; min-width: 120px; }
+.wp-list-table.b2bsk-groups-table .column-required { width: 80px; text-align: center; }
+.wp-list-table.b2bsk-groups-table .column-status { width: 100px; text-align: center; }
+.wp-list-table.b2bsk-groups-table .column-fields_count { width: 15%; min-width: 100px; }
+
+/* Fix field prefix spacing - inline with field name */
+.wp-list-table.b2bsk-groups-table .field-title-prefix {
+    display: inline !important;
+    color: #8c8f94;
+    margin-right: 4px;
+    font-weight: normal;
+    white-space: nowrap;
+    float: none !important;
+    clear: none !important;
+    width: auto !important;
+    vertical-align: baseline;
+}
+
+/* Ensure the strong element after the prefix also stays inline */
+.wp-list-table.b2bsk-groups-table .field-title-prefix + strong {
+    display: inline !important;
+    vertical-align: baseline;
+}
+
+/* Field row styling */
+.wp-list-table.b2bsk-groups-table tr.field-item {
+    border-left: 3px solid #dcdcde;
+}
+
+.wp-list-table.b2bsk-groups-table tr.field-item:hover {
+    border-left-color: #2271b1;
+}
+
+/* Group row styling */
+.wp-list-table.b2bsk-groups-table tr.field-group-row,
+.wp-list-table.b2bsk-groups-table tr.ungrouped-row {
+    background: #f6f7f7;
+    font-weight: 600;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.wp-list-table.b2bsk-groups-table tr.field-group-row:hover,
+.wp-list-table.b2bsk-groups-table tr.ungrouped-row:hover {
+    background: #f0f0f0;
+}
+
+.wp-list-table.b2bsk-groups-table tr.ungrouped-row {
+    background-color: #fafafa;
+    border-left: 3px solid #d0d0d0;
+}
+
+/* Ensure field rows are indented visually */
+.wp-list-table.b2bsk-groups-table tr.field-item td.column-title {
+    padding-left: 20px;
+}
+
+/* Field handle styling */
+.wp-list-table.b2bsk-groups-table .field-handle {
+    color: #a0a5aa;
+    cursor: move;
+}
+
+.wp-list-table.b2bsk-groups-table .field-handle:hover {
+    color: #2271b1;
+}
+
+/* Status toggle buttons */
+.wp-list-table.b2bsk-groups-table .b2bsk-status-toggle {
+    padding: 2px 6px;
+    font-size: 11px;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.wp-list-table.b2bsk-groups-table .b2bsk-status-enabled {
+    background: #00a32a;
+    color: #fff;
+}
+
+.wp-list-table.b2bsk-groups-table .b2bsk-status-disabled {
+    background: #dcdcde;
+    color: #646970;
+}
+
+/* Field type styling */
+.wp-list-table.b2bsk-groups-table .b2bsk-field-type {
+    display: inline-block;
+    padding: 2px 6px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 12px;
+    color: #666;
+}
+
+/* Required/Optional icons */
+.wp-list-table.b2bsk-groups-table .b2bsk-required-icon {
+    color: #d32f2f;
+}
+
+.wp-list-table.b2bsk-groups-table .b2bsk-optional-icon {
+    color: #757575;
+}
+
+/* Group name container styling */
+.b2bsk-group-name-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: move;
+}
+
+.b2bsk-group-name-container .b2bsk-group-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.b2bsk-group-name-container strong {
+    font-weight: 600;
+}
+
+/* Fields count column styling */
+.b2bsk-fields-count {
+    font-weight: 500;
+    color: #555;
+}
+
+.b2bsk-toggle-fields {
+    margin-left: 8px;
+    border: none;
+    background: none;
+    color: #666;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.b2bsk-toggle-fields:hover {
+    color: #0073aa;
+    background-color: rgba(0, 115, 170, 0.1);
+}
+
+.b2bsk-toggle-fields .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s ease;
+}
+
+/* Row expansion state */
+.field-group-row.is-expanded .b2bsk-toggle-fields .dashicons {
+    transform: rotate(90deg);
+}
+
+/* Expandable fields container */
+.fields-container-row {
+    background-color: #f9f9f9;
+    border-top: 1px solid #e5e5e5;
+}
+
+.fields-container-cell {
+    padding: 16px 24px !important;
+}
+
+.b2bsk-group-fields {
+    background: white;
+    border-radius: 6px;
+    padding: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Group Header Row (legacy styles) */
+.b2bsk-group-header {
+    background: #f6f7f7;
+    border-bottom: 1px solid #c3c4c7;
+}
+.b2bsk-group-header:hover { background: #f0f0f0; }
+.b2bsk-group-header-cell { padding: 12px 15px !important; }
+
+.b2bsk-group-header-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+.b2bsk-group-toggle { cursor: pointer; }
+.b2bsk-group-name { font-size: 14px; }
+.b2bsk-group-count { font-size: 12px; font-weight: normal; color: #646970; margin-left: auto; }
+
+/* Container for nested fields */
+.b2bsk-group-fields tr {
+    border-left: 3px solid #dcdcde;
+}
+.b2bsk-group-fields tr:hover {
+    border-left-color: #2271b1;
+}
+
+/* Nested table specific styles */
+.fields-container-cell { padding: 0 !important; }
+.b2bsk-nested-fields-table {
+    margin-top: 0;
+    border-top: none;
+    background-color: transparent;
+}
+.b2bsk-nested-fields-table thead { display: none; } /* Headers are in the main table */
+.b2bsk-nested-fields-table td {
+    background-color: inherit !important;
+    border-bottom: 1px solid #f0f0f0;
+}
+.b2bsk-nested-fields-table tr:last-child td { border-bottom: none; }
+
+/* Simple drag and drop styles for field tbody elements */
+tbody.field-list {
+    display: table-row-group;
+}
+
+/* Clearfix for layout issues */
+.b2bsk-group-management-container::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* ===========================================================================
+   7. LOADING, EMPTY, AND NOTIFICATION STATES
+   =========================================================================== */
+
+/* Loading Overlay */
+.b2bsk-loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    min-height: 200px;
+}
+.b2bsk-loading-overlay .spinner {
+    visibility: visible;
+    margin: 0;
+}
+
+/* No Items State */
+.b2bsk-no-fields {
+    text-align: center;
+    padding: 60px 20px;
+}
+.b2bsk-no-fields-icon { font-size: 48px; color: #dcdcde; margin-bottom: 16px; }
+.b2bsk-no-fields-title { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.b2bsk-no-fields-description { font-size: 14px; margin-bottom: 20px; }
+
+/* Error & Success Messages */
+.b2bsk-error-message, .b2bsk-success-message {
+    padding: 10px 15px;
+    border-radius: 4px;
+    margin: 10px 0;
+    font-size: 13px;
+}
+.b2bsk-error-message { background: #ffebee; border: 1px solid #ffcdd2; color: #c62828; }
+.b2bsk-success-message { background: #e8f5e8; border: 1px solid #c8e6c9; color: #2e7d32; }
+
+/* Empty States for Groups */
+.b2bsk-empty-group {
+    text-align: center;
+    padding: 24px;
+    color: #666;
+    background: #f9f9f9;
+    border: 2px dashed #ddd;
+    border-radius: 6px;
+}
+
+.b2bsk-empty-group p {
+    margin: 0 0 8px 0;
+}
+
+.b2bsk-empty-group .description {
+    font-size: 12px;
+    color: #999;
+}
+
+/* Empty state for no groups */
+.b2bsk-empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin: 24px 0;
+}
+
+.b2bsk-empty-state .b2bsk-empty-icon {
+    font-size: 48px;
+    color: #ccc;
+    margin-bottom: 16px;
+}
+
+.b2bsk-empty-state h3 {
+    color: #666;
+    margin: 0 0 12px 0;
+}
+
+.b2bsk-empty-state p {
+    color: #999;
+    margin: 0 0 24px 0;
+}
+
+/* Modal Styling */
+.b2bsk-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    z-index: 160000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.b2bsk-modal-overlay {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.b2bsk-modal-content {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15), 0 4px 20px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: modalFadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.b2bsk-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid #f0f0f0;
+    background: linear-gradient(to bottom, #fafafa 0%, #fff 100%);
+    border-radius: 12px 12px 0 0;
+}
+
+.b2bsk-modal-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e1e1e;
+}
+
+.b2bsk-modal-close {
+    background: none;
+    border: none;
+    font-size: 16px;
+    color: #646970;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.b2bsk-modal-close:hover {
+    color: #d63638;
+    background-color: rgba(214, 54, 56, 0.1);
+    transform: scale(1.1);
+}
+
+.b2bsk-modal-body {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.b2bsk-modal-body .form-table {
+    margin: 0;
+}
+
+.b2bsk-modal-body .form-table th {
+    padding: 15px 0 15px 0;
+    width: 150px;
+}
+
+.b2bsk-modal-body .form-table td {
+    padding: 15px 0 15px 20px;
+}
+
+.b2bsk-modal-body input[type="text"],
+.b2bsk-modal-body input[type="color"],
+.b2bsk-modal-body textarea,
+.b2bsk-modal-body select {
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.b2bsk-modal-body input[type="text"]:focus,
+.b2bsk-modal-body input[type="color"]:focus,
+.b2bsk-modal-body textarea:focus,
+.b2bsk-modal-body select:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: 2px solid transparent;
+}
+
+.b2bsk-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    padding: 20px 24px;
+    border-top: 1px solid #f0f0f0;
+    background: linear-gradient(to top, #fafafa 0%, #fff 100%);
+    border-radius: 0 0 12px 12px;
+}
+
+/* ===========================================================================
+   8. RESPONSIVE & ACCESSIBILITY
+   =========================================================================== */
+
+@media (max-width: 1200px) {
+    .b2bsk-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 782px) {
+    .b2bsk-tab-content { padding: 15px; }
+    .b2bsk-unified-page-header { flex-direction: column; align-items: flex-start; gap: 15px; }
+    .b2bsk-page-actions { flex-wrap: wrap; }
+    
+    .wp-list-table .column-field_type,
+    .wp-list-table .column-group,
+    .wp-list-table .column-sort_order {
+        display: none;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .b2bsk-context-badge,
+    .b2bsk-field-type,
+    .b2bsk-group-tag {
+        border: 2px solid currentColor;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .b2bsk-unified-fields-admin .nav-tab-wrapper,
+    .b2bsk-field-search-filters,
+    .b2bsk-page-actions,
+    .tablenav {
+        display: none !important;
+    }
+    
+    .b2bsk-tab-content-wrapper { border: none; }
+}
+
+/* ===========================================================================
+   CONTEXT NAVIGATION (Used by both tabs)
+   =========================================================================== */
+
+.b2bsk-context-navigation-wrapper {
+    margin: 16px 0;
+    margin-bottom: 0;
+}
+
+.b2bsk-context-tabs-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d2327;
+    margin: 0 0 10px 0;
+    padding: 0;
+}
+
+/* Context tabs now use global b2bsk-tabs-nav system */
+/* Custom Fields context-specific styles only */
+
+/* Hidden context input */
+#context-filter {
+    display: none;
+}

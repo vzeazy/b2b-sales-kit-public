@@ -1,0 +1,1 @@
+/* Tweaks admin JavaScript moved to main admin.js - this file kept for compatibility */

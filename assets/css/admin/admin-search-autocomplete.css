@@ -1,0 +1,675 @@
+/**
+ * Admin Search Autocomplete Styles (Shared)
+ * 
+ * Unified styling for all B2B Sales Kit admin autocomplete interfaces
+ * including Order Search and Product Search functionality.
+ * 
+ * @package B2BSalesKit
+ * @subpackage Assets\CSS\Admin
+ * @since 1.0.0
+ */
+
+/* ===================================================================
+   Autocomplete Container (Shared for all search types)
+   =================================================================== */
+
+.b2bsk-order-search-suggestions,
+.b2bsk-product-autocomplete-menu {
+    border: 1px solid #c3c4c7 !important;
+    border-radius: 0 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+    background: #fff !important;
+    max-height: 280px !important;
+    overflow: hidden !important;
+    overflow-y: auto !important;
+    z-index: 999999 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    margin-top: 1px !important;
+    scrollbar-width: thin !important; /* Firefox */
+    scrollbar-color: #c3c4c7 #f0f0f1 !important; /* Firefox */
+    
+    /* Viewport constraints */
+    max-width: 90vw !important; /* Never wider than 90% of viewport */
+    min-width: 250px !important; /* Minimum readable width */
+    box-sizing: border-box !important;
+    
+    /* Ensure dropdown stays within viewport bounds */
+    position: absolute !important;
+}
+
+/* Webkit scrollbar styling for Chrome/Edge */
+.b2bsk-order-search-suggestions::-webkit-scrollbar,
+.b2bsk-product-autocomplete-menu::-webkit-scrollbar {
+    width: 8px !important;
+}
+
+.b2bsk-order-search-suggestions::-webkit-scrollbar-track,
+.b2bsk-product-autocomplete-menu::-webkit-scrollbar-track {
+    background: #f0f0f1 !important;
+}
+
+.b2bsk-order-search-suggestions::-webkit-scrollbar-thumb,
+.b2bsk-product-autocomplete-menu::-webkit-scrollbar-thumb {
+    background: #c3c4c7 !important;
+    border-radius: 4px !important;
+}
+
+.b2bsk-order-search-suggestions::-webkit-scrollbar-thumb:hover,
+.b2bsk-product-autocomplete-menu::-webkit-scrollbar-thumb:hover {
+    background: #a0a0a0 !important;
+}
+
+/* Remove default jQuery UI styling that conflicts */
+.b2bsk-order-search-suggestions.ui-menu,
+.b2bsk-product-autocomplete-menu.ui-menu {
+    padding: 4px 0 !important;
+    margin: 0 !important;
+}
+
+/* ===================================================================
+   Individual Search Items (Shared structure)
+   =================================================================== */
+
+.b2bsk-order-search-suggestions .b2bsk-search-item,
+.b2bsk-product-autocomplete-menu .ui-menu-item {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: pointer !important;
+    /* Ensure items don't overflow */
+    word-wrap: break-word !important;
+    overflow: hidden !important;
+}
+
+.b2bsk-order-search-suggestions .b2bsk-search-item:not(:last-child) .b2bsk-search-item-content,
+.b2bsk-product-autocomplete-menu .ui-menu-item:not(:last-child) .ui-menu-item-wrapper {
+    border-bottom: 1px solid #f0f0f1 !important;
+}
+
+/* Target the actual active class used for keyboard navigation */
+.b2bsk-order-search-suggestions .ui-menu-item-wrapper.ui-state-active,
+.b2bsk-product-autocomplete-menu .ui-menu-item-wrapper.ui-state-active {
+    background-color: #0073aa !important;
+    background-image: none !important;
+    background: #0073aa !important;
+    border: none !important;
+    color: #fff !important;
+}
+
+.b2bsk-order-search-suggestions .ui-menu-item-wrapper.ui-state-active .b2bsk-search-value,
+.b2bsk-product-autocomplete-menu .ui-menu-item-wrapper.ui-state-active .b2bsk-search-value {
+    color: #fff !important;
+}
+
+.b2bsk-order-search-suggestions .ui-menu-item-wrapper.ui-state-active .b2bsk-search-type,
+.b2bsk-product-autocomplete-menu .ui-menu-item-wrapper.ui-state-active .b2bsk-search-type {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Maximum specificity override for jQuery UI keyboard navigation */
+body .ui-autocomplete.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item.ui-state-focus .ui-menu-item-wrapper,
+body .ui-autocomplete.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item.ui-state-active .ui-menu-item-wrapper,
+body .ui-autocomplete.ui-menu.b2bsk-product-autocomplete-menu .ui-menu-item.ui-state-focus .ui-menu-item-wrapper,
+body .ui-autocomplete.ui-menu.b2bsk-product-autocomplete-menu .ui-menu-item.ui-state-active .ui-menu-item-wrapper,
+html body .ui-autocomplete.b2bsk-product-autocomplete-menu .ui-menu-item.ui-state-focus .ui-menu-item-wrapper,
+html body .ui-autocomplete.b2bsk-product-autocomplete-menu .ui-menu-item.ui-state-active .ui-menu-item-wrapper {
+    background-color: #0073aa !important;
+    background-image: none !important;
+    background: #0073aa !important;
+    border: none !important;
+    color: #fff !important;
+}
+
+/* Hover and focus states - High specificity to override jQuery UI */
+.b2bsk-order-search-suggestions.ui-menu .b2bsk-search-item.ui-state-focus .b2bsk-search-item-content,
+.b2bsk-order-search-suggestions.ui-menu .b2bsk-search-item.ui-menu-item-wrapper.ui-state-focus,
+.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item.ui-state-focus .ui-menu-item-wrapper,
+.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item.ui-state-active .ui-menu-item-wrapper,
+.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item.ui-state-hover .ui-menu-item-wrapper {
+    background-color: #0073aa !important;
+    background-image: none !important;
+    border: none !important;
+    color: #fff !important;
+}
+
+/* Keyboard navigation states - All possible jQuery UI focus classes */
+.b2bsk-order-search-suggestions.ui-menu .b2bsk-search-item.ui-menu-item.ui-state-focus .b2bsk-search-item-content,
+.b2bsk-order-search-suggestions.ui-menu li.ui-menu-item.ui-state-focus .b2bsk-search-item-content,
+.b2bsk-product-autocomplete-menu.ui-menu li.ui-menu-item.ui-state-focus .ui-menu-item-wrapper,
+.b2bsk-product-autocomplete-menu.ui-menu li.ui-state-focus .ui-menu-item-wrapper {
+    background-color: #0073aa !important;
+    background-image: none !important;
+    border: none !important;
+    color: #fff !important;
+}
+
+/* Maximum specificity text colors for keyboard navigation */
+html body .ui-autocomplete.b2bsk-product-autocomplete-menu .ui-menu-item.ui-state-focus .b2bsk-search-value,
+html body .ui-autocomplete.b2bsk-product-autocomplete-menu .ui-menu-item.ui-state-active .b2bsk-search-value,
+body .ui-autocomplete.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item.ui-state-focus .b2bsk-search-value,
+body .ui-autocomplete.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item.ui-state-active .b2bsk-search-value {
+    color: #fff !important;
+}
+
+html body .ui-autocomplete.b2bsk-product-autocomplete-menu .ui-menu-item.ui-state-focus .b2bsk-search-type,
+html body .ui-autocomplete.b2bsk-product-autocomplete-menu .ui-menu-item.ui-state-active .b2bsk-search-type,
+body .ui-autocomplete.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item.ui-state-focus .b2bsk-search-type,
+body .ui-autocomplete.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item.ui-state-active .b2bsk-search-type {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Override text colors for focused state */
+.b2bsk-order-search-suggestions.ui-menu .b2bsk-search-item.ui-state-focus .b2bsk-search-value,
+.b2bsk-order-search-suggestions.ui-menu li.ui-state-focus .b2bsk-search-value,
+.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item.ui-state-focus .b2bsk-search-value,
+.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item.ui-state-active .b2bsk-search-value,
+.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item.ui-state-hover .b2bsk-search-value,
+.b2bsk-product-autocomplete-menu.ui-menu li.ui-state-focus .b2bsk-search-value {
+    color: #fff !important;
+}
+
+.b2bsk-order-search-suggestions.ui-menu .b2bsk-search-item.ui-state-focus .b2bsk-search-type,
+.b2bsk-order-search-suggestions.ui-menu li.ui-state-focus .b2bsk-search-type,
+.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item.ui-state-focus .b2bsk-search-type,
+.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item.ui-state-active .b2bsk-search-type,
+.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item.ui-state-hover .b2bsk-search-type,
+.b2bsk-product-autocomplete-menu.ui-menu li.ui-state-focus .b2bsk-search-type {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Additional hover state for mouse interactions - High specificity */
+.b2bsk-order-search-suggestions.ui-menu .b2bsk-search-item:hover .b2bsk-search-item-content,
+.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item:hover .ui-menu-item-wrapper {
+    background-color: #005177 !important;
+    background-image: none !important;
+    border: none !important;
+    color: #fff !important;
+    transition: background-color 0.1s ease !important;
+}
+
+.b2bsk-order-search-suggestions.ui-menu .b2bsk-search-item:hover .b2bsk-search-value,
+.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item:hover .b2bsk-search-value {
+    color: #fff !important;
+}
+
+.b2bsk-order-search-suggestions.ui-menu .b2bsk-search-item:hover .b2bsk-search-type,
+.b2bsk-product-autocomplete-menu.ui-menu .ui-menu-item:hover .b2bsk-search-type {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* ===================================================================
+   Search Item Content (Unified styling)
+   =================================================================== */
+
+.b2bsk-search-item-content,
+.ui-menu-item-wrapper {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 8px 12px !important;
+    min-height: 36px !important;
+    box-sizing: border-box !important;
+}
+
+.b2bsk-search-link {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: inherit !important;
+    color: inherit !important;
+    text-decoration: none !important;
+}
+
+.b2bsk-search-link:focus,
+.b2bsk-search-link:hover,
+.b2bsk-search-link:visited,
+.b2bsk-search-link:active {
+    color: inherit !important;
+    text-decoration: none !important;
+}
+
+.b2bsk-search-value {
+    flex: 1 !important;
+    font-weight: normal !important;
+    color: #1d2327 !important;
+    margin-right: 8px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    min-width: 0 !important; /* Allow flex shrinking */
+    max-width: calc(100% - 80px) !important; /* Reserve space for type badge */
+}
+
+.b2bsk-search-type {
+    background: #f0f0f1 !important;
+    color: #50575e !important;
+    padding: 2px 6px !important;
+    border-radius: 2px !important;
+    font-size: 11px !important;
+    font-weight: normal !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+
+/* ===================================================================
+   Type-specific Colors (Unified for all search types)
+   =================================================================== */
+
+/* Order# type - direct navigation */
+.b2bsk-search-type[data-type="Order#"] {
+    background: #e8f5e9 !important;
+    color: #2e7d32 !important;
+}
+
+/* Product types */
+.b2bsk-search-type[data-type="Product"] {
+    background: #e8f5e9 !important;
+    color: #2e7d32 !important;
+}
+
+.b2bsk-search-type[data-type="Product#"] {
+    background: #e1ecf4 !important;
+    color: #0073aa !important;
+}
+
+/* SKU type (used by both order and product search) */
+.b2bsk-search-type[data-type="SKU"] {
+    background: #fce4ec !important;
+    color: #c2185b !important;
+}
+
+/* Category type */
+.b2bsk-search-type[data-type="Category"] {
+    background: #f3e5f5 !important;
+    color: #7b1fa2 !important;
+}
+
+/* Tag type */
+.b2bsk-search-type[data-type="Tag"] {
+    background: #fff3e0 !important;
+    color: #ef6c00 !important;
+}
+
+/* Company type (order search) */
+.b2bsk-search-type[data-type="Company"] {
+    background: #fff3e0 !important;
+    color: #ef6c00 !important;
+}
+
+/* Group type (order search) */
+.b2bsk-search-type[data-type="Group"] {
+    background: #f3e5f5 !important;
+    color: #7b1fa2 !important;
+}
+
+/* Customer type (order search) */
+.b2bsk-search-type[data-type="Customer"] {
+    background: #e8eaf6 !important;
+    color: #3f51b5 !important;
+}
+
+/* Search type (failsafe option) - distinctive blue */
+.b2bsk-search-type[data-type="Search"] {
+    background: #e3f2fd !important;
+    color: #1976d2 !important;
+    font-style: italic !important;
+    border: 1px dashed #1976d2 !important;
+}
+
+/* ===================================================================
+   Loading and Empty States
+   =================================================================== */
+
+.b2bsk-order-search-suggestions .b2bsk-search-loading,
+.b2bsk-product-autocomplete-menu .b2bsk-search-loading {
+    padding: 15px 12px !important;
+    text-align: center !important;
+    color: #646970 !important;
+    font-style: italic !important;
+}
+
+.b2bsk-order-search-suggestions .b2bsk-search-no-results,
+.b2bsk-product-autocomplete-menu .b2bsk-search-no-results {
+    padding: 15px 12px !important;
+    text-align: center !important;
+    color: #646970 !important;
+    font-style: italic !important;
+}
+
+/* ===================================================================
+   Product Search Specific Enhancements
+   =================================================================== */
+
+.b2bsk-product-search-enhanced {
+    position: relative;
+}
+
+.b2bsk-product-autocomplete-menu {
+    max-height: 340px !important;
+}
+
+.search-box .b2bsk-product-search-input-wrap {
+    position: relative !important;
+    display: inline-block !important;
+}
+
+.search-box input.b2bsk-product-search-enhanced {
+    width: min(560px, 56vw) !important;
+    padding-right: 28px !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-search-row-wrapper {
+    padding: 0 !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-search-row-content {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    padding: 8px 12px !important;
+    box-sizing: border-box !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-result-checkbox-wrap {
+    width: 16px !important;
+    display: flex !important;
+    justify-content: center !important;
+    margin-top: 2px !important;
+    flex-shrink: 0 !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-result-checkbox {
+    margin: 0 !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-result-checkbox-placeholder {
+    visibility: hidden !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-search-main {
+    min-width: 0 !important;
+    flex: 1 !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-search-side {
+    display: flex !important;
+    align-items: center !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-product-metadata {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    margin-top: 4px !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-product-meta-chip {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+    background: #f6f7f7 !important;
+    color: #50575e !important;
+    border: 1px solid #dcdcde !important;
+    border-radius: 2px !important;
+    padding: 1px 5px !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-product-search-item.b2bsk-is-selected .ui-menu-item-wrapper {
+    background: #edf7ff !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-product-search-item.b2bsk-is-selected .b2bsk-product-meta-chip {
+    background: #e3f2fd !important;
+    border-color: #c4dcf5 !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-search-row-shortcut .b2bsk-product-metadata {
+    display: none !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-autocomplete-footer {
+    position: sticky !important;
+    bottom: 0 !important;
+    background: #fff !important;
+    border-top: 1px solid #dcdcde !important;
+    padding: 8px 10px !important;
+    z-index: 2 !important;
+    list-style: none !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-shortcuts-row {
+    color: #50575e !important;
+    font-size: 11px !important;
+    margin-bottom: 6px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-bulk-actions-row {
+    display: flex !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-bulk-actions-row .button[disabled] {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+}
+
+.b2bsk-product-autocomplete-menu .b2bsk-bulk-flash {
+    display: none;
+    margin-top: 6px !important;
+    font-size: 11px !important;
+    color: #2271b1 !important;
+}
+
+.b2bsk-search-loading {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.b2bsk-product-search-input-wrap .b2bsk-search-loading {
+    right: 8px !important;
+    top: 50% !important;
+}
+
+.b2bsk-search-loading .spinner {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    float: none;
+}
+
+/* Position loading spinner correctly for search box */
+.search-box {
+    position: relative;
+}
+
+.search-box .b2bsk-search-loading {
+    right: 8px;
+}
+
+.b2bsk-product-search-enhanced:focus {
+    border-color: #0073aa !important;
+    box-shadow: 0 0 0 1px #0073aa !important;
+    outline: 2px solid transparent !important;
+}
+
+/* ===================================================================
+   Responsive Design
+   =================================================================== */
+
+@media (max-width: 782px) {
+    .b2bsk-order-search-suggestions,
+    .b2bsk-product-autocomplete-menu {
+        max-height: 250px !important;
+    }
+
+    .search-box input.b2bsk-product-search-enhanced {
+        width: min(420px, 52vw) !important;
+    }
+    
+    .b2bsk-search-item-content,
+    .ui-menu-item-wrapper {
+        padding: 10px !important;
+        min-height: 40px !important;
+    }
+}
+
+/* ===================================================================
+   Print Styles (hide autocomplete in print)
+   =================================================================== */
+
+@media print {
+    .b2bsk-order-search-suggestions,
+    .b2bsk-product-autocomplete-menu,
+    .b2bsk-search-loading {
+        display: none !important;
+    }
+}
+
+/* ===================================================================
+   Admin Bar Search Integration Styles (Order Search)
+   =================================================================== */
+
+/* Admin bar search container */
+.b2bsk-admin-bar-search-node {
+    background: transparent !important;
+}
+
+.b2bsk-admin-bar-search-container {
+    position: relative !important;
+    display: inline-block !important;
+    margin-top: 0 !important;
+    padding: 0 !important;
+}
+
+/* Admin bar search input */
+#b2bsk-admin-bar-search-input {
+    width: 200px !important;
+    height: 28px !important;
+    padding: 4px 8px !important;
+    margin: 0 !important;
+    border: 1px solid #464646 !important;
+    border-radius: 3px !important;
+    background: #32373c !important;
+    color: #eee !important;
+    font-size: 13px !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
+    line-height: 1.4 !important;
+    box-sizing: border-box !important;
+    vertical-align: top !important;
+}
+
+#b2bsk-admin-bar-search-input::placeholder {
+    color: #a0a5aa !important;
+    font-style: italic !important;
+}
+
+#b2bsk-admin-bar-search-input:focus {
+    border-color: #00a0d2 !important;
+    background: #1d2327 !important;
+    color: #fff !important;
+    outline: none !important;
+    box-shadow: 0 0 0 1px #00a0d2 !important;
+}
+
+/* Admin bar autocomplete dropdown positioning */
+.b2bsk-admin-bar-search-node .b2bsk-order-search-suggestions {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    min-width: 300px !important;
+    max-width: 400px !important;
+    z-index: 100000 !important; /* Higher than standard admin bar */
+    margin-top: 2px !important;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Mobile admin bar search styles */
+@media screen and (max-width: 782px) {
+    /* WordPress admin bar is taller on mobile */
+    #b2bsk-admin-bar-search-input {
+        width: 180px !important;
+        height: 32px !important;
+        padding: 6px 8px !important;
+        font-size: 14px !important;
+    }
+    
+    .b2bsk-admin-bar-search-node .b2bsk-order-search-suggestions {
+        min-width: 280px !important;
+        max-width: 320px !important;
+    }
+    
+    /* Ensure dropdown doesn't get cut off on smaller screens */
+    .b2bsk-admin-bar-search-node .b2bsk-order-search-suggestions {
+        max-height: 200px !important;
+    }
+}
+
+/* Ensure admin bar search doesn't interfere with admin bar mobile menu */
+@media screen and (max-width: 600px) {
+    #wpadminbar #wp-admin-bar-b2bsk-admin-bar-search {
+        display: block !important;
+    }
+    
+    #b2bsk-admin-bar-search-input {
+        width: 160px !important;
+    }
+}
+
+/* Dark theme support (matches WordPress admin bar dark theme) */
+.admin-color-midnight .b2bsk-admin-bar-search-node #b2bsk-admin-bar-search-input {
+    border-color: #464646 !important;
+    background: #363b3f !important;
+}
+
+.admin-color-blue .b2bsk-admin-bar-search-node #b2bsk-admin-bar-search-input {
+    border-color: #52accc !important;
+}
+
+.admin-color-coffee .b2bsk-admin-bar-search-node #b2bsk-admin-bar-search-input {
+    border-color: #c7a589 !important;
+}
+
+.admin-color-ectoplasm .b2bsk-admin-bar-search-node #b2bsk-admin-bar-search-input {
+    border-color: #a3b745 !important;
+}
+
+.admin-color-sunrise .b2bsk-admin-bar-search-node #b2bsk-admin-bar-search-input {
+    border-color: #dd823b !important;
+}
+
+.admin-color-ocean .b2bsk-admin-bar-search-node #b2bsk-admin-bar-search-input {
+    border-color: #9ebaa0 !important;
+}
+
+/* Accessibility improvements */
+#b2bsk-admin-bar-search-input:focus {
+    /* High contrast focus for accessibility */
+    box-shadow: 0 0 0 2px #00a0d2, 0 0 0 3px rgba(0, 160, 210, 0.3) !important;
+}
+
+/* RTL support */
+.rtl .b2bsk-admin-bar-search-node .b2bsk-order-search-suggestions {
+    left: auto !important;
+    right: 0 !important;
+}

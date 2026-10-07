@@ -1,0 +1,562 @@
+/**
+ * Enhanced B2B Payment Page - Stylesheet
+ * 
+ * Provides styling for B2B-specific payment page enhancements including
+ * payment notes, reference numbers, and payment link management.
+ * 
+ * @package B2BSalesKit
+ * @subpackage Assets/CSS
+ * @since 1.0.0
+ */
+
+/* ==========================================
+   B2B PAYMENT ENHANCEMENTS
+   ========================================== */
+
+.b2bsk-b2b-payment-enhancements {
+    background: var(--b2bsk-background-white, #ffffff);
+    border: 1px solid var(--b2bsk-border-subtle, #e6e7e8);
+    border-radius: var(--b2bsk-border-radius, 3px);
+    padding: var(--b2bsk-space-20, 1.25rem);
+    margin-bottom: var(--b2bsk-space-24, 1.5rem);
+    font-family: var(--b2bsk-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+}
+
+.b2bsk-b2b-payment-enhancements h3 {
+    color: var(--b2bsk-text-primary, #1d2327);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 var(--b2bsk-space-16, 1rem) 0;
+    border-bottom: 1px solid var(--b2bsk-border-ultralight, #f0f0f1);
+    padding-bottom: var(--b2bsk-space-8, 0.5rem);
+}
+
+/* ==========================================
+   PAYMENT FIELDS
+   ========================================== */
+
+.b2bsk-payment-fields {
+    margin-bottom: var(--b2bsk-space-20, 1.25rem);
+}
+
+.b2bsk-field-group {
+    margin-bottom: var(--b2bsk-space-16, 1rem);
+}
+
+.b2bsk-field-group:last-child {
+    margin-bottom: 0;
+}
+
+.b2bsk-field-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--b2bsk-text-primary, #1d2327);
+    margin-bottom: var(--b2bsk-space-6, 0.375rem);
+    font-size: 13px;
+}
+
+.b2bsk-field-group input[type="text"],
+.b2bsk-field-group textarea {
+    width: 100%;
+    padding: var(--b2bsk-space-8, 0.5rem) var(--b2bsk-space-12, 0.75rem);
+    border: 1px solid var(--b2bsk-border-light, #c3c4c7);
+    border-radius: var(--b2bsk-border-radius, 3px);
+    font-size: 14px;
+    color: var(--b2bsk-text-primary, #1d2327);
+    background: var(--b2bsk-background-white, #ffffff);
+    transition: border-color var(--b2bsk-transition, 0.2s ease), box-shadow var(--b2bsk-transition, 0.2s ease);
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.b2bsk-field-group input[type="text"]:focus,
+.b2bsk-field-group textarea:focus {
+    border-color: var(--b2bsk-primary, #2271b1);
+    box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.1);
+    outline: none;
+}
+
+.b2bsk-field-group textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.4;
+}
+
+.b2bsk-field-group .description {
+    color: var(--b2bsk-text-muted, #8c8f94);
+    font-size: 12px;
+    margin-top: var(--b2bsk-space-4, 0.25rem);
+    line-height: 1.4;
+}
+
+/* ==========================================
+   PAYMENT ACTIONS
+   ========================================== */
+
+.b2bsk-payment-actions {
+    border-top: 1px solid var(--b2bsk-border-ultralight, #f0f0f1);
+    padding-top: var(--b2bsk-space-16, 1rem);
+}
+
+.b2bsk-quick-actions {
+    display: flex;
+    gap: var(--b2bsk-space-12, 0.75rem);
+    flex-wrap: wrap;
+}
+
+.b2bsk-quick-actions .button {
+    background: var(--b2bsk-background-white, #ffffff);
+    border: 1px solid var(--b2bsk-border-light, #c3c4c7);
+    color: var(--b2bsk-text-primary, #1d2327);
+    padding: var(--b2bsk-space-8, 0.5rem) var(--b2bsk-space-16, 1rem);
+    border-radius: var(--b2bsk-border-radius, 3px);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--b2bsk-transition, 0.2s ease);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    box-sizing: border-box;
+}
+
+.b2bsk-quick-actions .button:hover {
+    background: var(--b2bsk-background-light, #f6f7f7);
+    border-color: var(--b2bsk-border-strong, #8c8f94);
+    color: var(--b2bsk-text-primary, #1d2327);
+}
+
+.b2bsk-quick-actions .button:active {
+    transform: translateY(1px);
+}
+
+.b2bsk-quick-actions .button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.b2bsk-quick-actions .button.loading {
+    position: relative;
+    color: transparent;
+}
+
+.b2bsk-quick-actions .button.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--b2bsk-border-light, #c3c4c7);
+    border-top-color: var(--b2bsk-primary, #2271b1);
+    border-radius: 50%;
+    animation: b2bsk-spin 1s linear infinite;
+}
+
+@keyframes b2bsk-spin {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* ==========================================
+   PAYMENT COMPLETION
+   ========================================== */
+
+.b2bsk-b2b-payment-completion {
+    background: var(--b2bsk-success-ultralight, #edfaef);
+    border: 1px solid var(--b2bsk-success-light, #46b450);
+    border-radius: var(--b2bsk-border-radius, 3px);
+    padding: var(--b2bsk-space-20, 1.25rem);
+    margin-bottom: var(--b2bsk-space-24, 1.5rem);
+}
+
+.b2bsk-b2b-payment-completion h3 {
+    color: var(--b2bsk-success, #00a32a);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 var(--b2bsk-space-12, 0.75rem) 0;
+}
+
+.b2bsk-completion-actions {
+    display: flex;
+    gap: var(--b2bsk-space-12, 0.75rem);
+    flex-wrap: wrap;
+    margin-top: var(--b2bsk-space-16, 1rem);
+}
+
+.b2bsk-completion-actions .button {
+    background: var(--b2bsk-success, #00a32a);
+    border: 1px solid var(--b2bsk-success, #00a32a);
+    color: var(--b2bsk-text-inverse, #ffffff);
+    padding: var(--b2bsk-space-8, 0.5rem) var(--b2bsk-space-16, 1rem);
+    border-radius: var(--b2bsk-border-radius, 3px);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--b2bsk-transition, 0.2s ease);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+}
+
+.b2bsk-completion-actions .button:hover {
+    background: var(--b2bsk-success-hover, #007928);
+    border-color: var(--b2bsk-success-hover, #007928);
+}
+
+/* ==========================================
+   GATEWAY-SPECIFIC INFO
+   ========================================== */
+
+.b2bsk-gateway-info {
+    background: var(--b2bsk-info-ultralight, #f0f8ff);
+    border: 1px solid var(--b2bsk-info-light, #b5d9f7);
+    border-radius: var(--b2bsk-border-radius, 3px);
+    padding: var(--b2bsk-space-16, 1rem);
+    margin-top: var(--b2bsk-space-16, 1rem);
+}
+
+.b2bsk-gateway-info h4 {
+    color: var(--b2bsk-info, #72aee6);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 var(--b2bsk-space-8, 0.5rem) 0;
+}
+
+.b2bsk-gateway-info p {
+    color: var(--b2bsk-text-secondary, #50575e);
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Invoice Gateway */
+.b2bsk-invoice-info {
+    background: var(--b2bsk-warning-ultralight, #fff8e5);
+    border-color: var(--b2bsk-warning-light, #ffb900);
+}
+
+.b2bsk-invoice-info h4 {
+    color: var(--b2bsk-warning, #dba617);
+}
+
+/* Purchase Order Gateway */
+.b2bsk-po-info {
+    background: var(--b2bsk-primary-ultralight, #e9f2fb);
+    border-color: var(--b2bsk-primary-light, #72aee6);
+}
+
+.b2bsk-po-info h4 {
+    color: var(--b2bsk-primary, #2271b1);
+}
+
+/* Company Approval Gateway */
+.b2bsk-approval-info {
+    background: var(--b2bsk-warning-ultralight, #fff8e5);
+    border-color: var(--b2bsk-warning-light, #ffb900);
+}
+
+.b2bsk-approval-info h4 {
+    color: var(--b2bsk-warning, #dba617);
+}
+
+/* ==========================================
+   QR CODE SMART CONDITIONAL
+   ========================================== */
+
+.b2bsk-qr-smart {
+    position: relative;
+}
+
+/* Desktop: Floating Right */
+.b2bsk-qr-desktop {
+    display: block;
+}
+
+.b2bsk-qr-float {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--b2bsk-background-white, #ffffff);
+    border: 1px solid var(--b2bsk-border-subtle, #e6e7e8);
+    border-radius: var(--b2bsk-border-radius, 3px);
+    padding: var(--b2bsk-space-12, 0.75rem);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    width: 180px;
+    text-align: center;
+}
+
+.b2bsk-qr-float .b2bsk-qr-info h4 {
+    color: var(--b2bsk-text-primary, #1d2327);
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 var(--b2bsk-space-4, 0.25rem) 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.b2bsk-qr-float .b2bsk-qr-info p {
+    margin: 0 0 var(--b2bsk-space-8, 0.5rem) 0;
+    color: var(--b2bsk-text-secondary, #50575e);
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+.b2bsk-qr-float .b2bsk-qr-code-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--b2bsk-space-8, 0.5rem);
+    background: var(--b2bsk-background-white, #ffffff);
+    border: 1px solid var(--b2bsk-border-subtle, #e6e7e8);
+    border-radius: var(--b2bsk-border-radius, 3px);
+    min-width: 144px; /* 120px QR + padding */
+    min-height: 144px;
+}
+
+/* Mobile: Accordion (Hidden on Desktop) */
+.b2bsk-qr-mobile {
+    display: none;
+    margin-top: var(--b2bsk-space-12, 0.75rem);
+    border: 1px solid var(--b2bsk-border-subtle, #e6e7e8);
+    border-radius: var(--b2bsk-border-radius, 3px);
+    overflow: hidden;
+}
+
+.b2bsk-qr-toggle {
+    width: 100%;
+    background: var(--b2bsk-background-subtle, #fbfbfc);
+    border: none;
+    padding: var(--b2bsk-space-12, 0.75rem) var(--b2bsk-space-16, 1rem);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--b2bsk-text-primary, #1d2327);
+    transition: background-color var(--b2bsk-transition, 0.2s ease);
+}
+
+.b2bsk-qr-toggle:hover {
+    background: var(--b2bsk-background-light, #f6f7f7);
+}
+
+.b2bsk-qr-toggle.expanded {
+    background: var(--b2bsk-primary-light, #e1ecf4);
+    color: var(--b2bsk-primary, #2271b1);
+}
+
+.b2bsk-qr-toggle-text {
+    font-weight: 500;
+}
+
+.b2bsk-qr-toggle-icon {
+    font-size: 12px;
+    transition: transform var(--b2bsk-transition, 0.2s ease);
+    color: var(--b2bsk-text-secondary, #50575e);
+}
+
+.b2bsk-qr-toggle.expanded .b2bsk-qr-toggle-icon {
+    transform: rotate(180deg);
+}
+
+.b2bsk-qr-content {
+    border-top: 1px solid var(--b2bsk-border-subtle, #e6e7e8);
+}
+
+.b2bsk-qr-section {
+    background: var(--b2bsk-background-white, #ffffff);
+    padding: var(--b2bsk-space-20, 1.25rem);
+    display: flex;
+    align-items: center;
+    gap: var(--b2bsk-space-20, 1.25rem);
+}
+
+.b2bsk-qr-info {
+    flex: 1;
+}
+
+.b2bsk-qr-info p {
+    margin: 0;
+    color: var(--b2bsk-text-secondary, #50575e);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.b2bsk-qr-code-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--b2bsk-space-12, 0.75rem);
+    background: var(--b2bsk-background-white, #ffffff);
+    border: 1px solid var(--b2bsk-border-subtle, #e6e7e8);
+    border-radius: var(--b2bsk-border-radius, 3px);
+    min-width: 174px; /* 150px QR + padding */
+    min-height: 174px;
+}
+
+.b2bsk-qr-code-container canvas,
+.b2bsk-qr-code-container img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.b2bsk-qr-loading {
+    color: var(--b2bsk-text-secondary, #50575e);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 768px) {
+    .b2bsk-b2b-payment-enhancements,
+    .b2bsk-b2b-payment-completion {
+        padding: var(--b2bsk-space-16, 1rem);
+        margin-bottom: var(--b2bsk-space-16, 1rem);
+    }
+
+    .b2bsk-quick-actions,
+    .b2bsk-completion-actions {
+        flex-direction: column;
+        gap: var(--b2bsk-space-8, 0.5rem);
+    }
+
+    .b2bsk-quick-actions .button,
+    .b2bsk-completion-actions .button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    /* QR Smart Conditional - Mobile shows accordion, desktop hides */
+    .b2bsk-qr-desktop {
+        display: none !important;
+    }
+    
+    .b2bsk-qr-mobile {
+        display: block !important;
+    }
+    
+    /* QR Accordion responsive adjustments */
+    .b2bsk-qr-section {
+        flex-direction: column;
+        text-align: center;
+        padding: var(--b2bsk-space-16, 1rem);
+        gap: var(--b2bsk-space-16, 1rem);
+    }
+    
+    .b2bsk-qr-toggle {
+        font-size: 13px;
+        padding: var(--b2bsk-space-10, 0.625rem) var(--b2bsk-space-12, 0.75rem);
+    }
+    
+    .b2bsk-qr-code-container {
+        min-width: 150px;
+        min-height: 150px;
+    }
+
+}
+
+/* Desktop: Show floating QR, hide mobile accordion */
+@media (min-width: 769px) {
+    .b2bsk-qr-desktop {
+        display: block !important;
+    }
+    
+    .b2bsk-qr-mobile {
+        display: none !important;
+    }
+}
+
+/* ==========================================
+   THEME COMPATIBILITY & RESETS
+   ========================================== */
+
+/* Ensure proper box-sizing for all elements */
+.b2bsk-b2b-payment-enhancements,
+.b2bsk-b2b-payment-enhancements *,
+.b2bsk-b2b-payment-completion,
+.b2bsk-b2b-payment-completion * {
+    box-sizing: border-box;
+}
+
+/* Reset any theme interference with form elements */
+.b2bsk-field-group input[type="text"],
+.b2bsk-field-group textarea {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: none;
+    text-shadow: none;
+    line-height: normal;
+    min-width: auto;
+    min-height: auto;
+}
+
+/* Reset button styles that themes might override */
+.b2bsk-quick-actions .button,
+.b2bsk-completion-actions .button {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: none;
+    text-shadow: none;
+    box-shadow: none;
+    border-image: none;
+    outline: none;
+    min-width: auto;
+    min-height: auto;
+    line-height: normal;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+/* Focus states for accessibility */
+.b2bsk-quick-actions .button:focus,
+.b2bsk-completion-actions .button:focus {
+    box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.3);
+    outline: none;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .b2bsk-b2b-payment-enhancements,
+    .b2bsk-b2b-payment-completion {
+        border-width: 2px;
+    }
+
+    .b2bsk-field-group input[type="text"],
+    .b2bsk-field-group textarea {
+        border-width: 2px;
+    }
+
+    .b2bsk-quick-actions .button,
+    .b2bsk-completion-actions .button {
+        border-width: 2px;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .b2bsk-field-group input[type="text"],
+    .b2bsk-field-group textarea,
+    .b2bsk-quick-actions .button,
+    .b2bsk-completion-actions .button,
+    .b2bsk-saved-payments .button {
+        transition: none;
+    }
+
+    .b2bsk-quick-actions .button.loading::after {
+        animation: none;
+    }
+}

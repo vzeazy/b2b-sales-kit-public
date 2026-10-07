@@ -1,0 +1,154 @@
+.b2bsk-groups-checkboxes {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 10px;
+    background: #f9f9f9;
+}
+
+.b2bsk-groups-checkboxes label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: normal;
+}
+
+.b2bsk-groups-checkboxes input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+#b2bsk-field-choices textarea {
+    font-family: monospace;
+}
+
+.form-table th {
+    width: 150px;
+}
+
+.dashicons.dashicons-yes-alt {
+    font-size: 16px;
+}
+
+.dashicons.dashicons-dismiss {
+    font-size: 16px;
+}
+
+.dashicons.dashicons-minus {
+    font-size: 16px;
+}
+
+/* Field Preview Styles */
+#b2bsk-field-preview-section {
+    margin-top: 20px;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+}
+
+#b2bsk-field-preview-section h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#b2bsk-field-preview {
+    border: 1px solid #ddd;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 4px;
+    min-height: 80px;
+    max-width: 500px;
+}
+
+.b2bsk-preview-content {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    line-height: 1.4;
+}
+
+.b2bsk-preview-content label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+.b2bsk-preview-content input,
+.b2bsk-preview-content textarea,
+.b2bsk-preview-content select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.b2bsk-preview-content textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.b2bsk-preview-content input:disabled,
+.b2bsk-preview-content textarea:disabled,
+.b2bsk-preview-content select:disabled {
+    background-color: #f6f7f7;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* Address field grid styling */
+.b2bsk-preview-content .address-grid {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.b2bsk-preview-content .address-grid.two-columns {
+    grid-template-columns: 1fr 1fr;
+}
+
+.b2bsk-preview-content .address-grid.three-columns {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+/* Required field indicator */
+.b2bsk-preview-content .required {
+    color: #d63384;
+    font-weight: bold;
+}
+
+/* Checkbox styling in preview */
+.b2bsk-preview-content input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+.b2bsk-preview-content .checkbox-group {
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 4px;
+    background: #fafafa;
+}
+
+.b2bsk-preview-content .checkbox-group label {
+    font-weight: normal;
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* File input styling */
+.b2bsk-preview-content input[type="file"] {
+    padding: 6px;
+    border: 2px dashed #ddd;
+    background: #fafafa;
+}
+
+/* Select styling */
+.b2bsk-preview-content select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path fill="%23666" d="M6 9L1.5 4.5h9z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 30px;
+}

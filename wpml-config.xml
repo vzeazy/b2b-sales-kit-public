@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wpml-config>
+    <custom-fields>
+        <!-- 
+        B2B Sales Kit Pricing Meta Keys
+        This configuration ensures that B2B pricing data is properly copied
+        when products are translated using WPML.
+        -->
+        
+        <!-- Base B2B pricing meta keys -->
+        <custom-field action="copy">_b2bsk_is_b2b</custom-field>
+        <custom-field action="copy">_b2bsk_group_id</custom-field>
+        <custom-field action="copy">_b2bsk_account_type</custom-field>
+        <custom-field action="copy">_b2bsk_parent_account_id</custom-field>
+        <custom-field action="copy">_b2bsk_account_approved</custom-field>
+        <custom-field action="copy">_b2bsk_customergroup</custom-field>
+        
+        <!-- Dynamic pricing rules -->
+        <custom-field action="copy">_b2bsk_rule_type</custom-field>
+        <custom-field action="copy">_b2bsk_rule_value</custom-field>
+        <custom-field action="copy">_b2bsk_applies_to_who_type</custom-field>
+        <custom-field action="copy">_b2bsk_applies_to_who_ids</custom-field>
+        
+        <!-- Group-specific pricing (covers all groups) -->
+        <custom-field action="copy">_b2bsk_custom_pricing_</custom-field>
+        
+        <!-- 
+        Multi-currency B2B pricing meta keys
+        This wildcard will copy all currency-specific pricing:
+        - _b2b_pricing_group_123_usd
+        - _b2b_pricing_group_456_eur
+        - _b2b_pricing_group_789_gbp
+        etc.
+        -->
+        <custom-field action="copy">_b2b_pricing_group_</custom-field>
+        
+        <!-- Additional B2B-related meta keys -->
+        <custom-field action="copy">_b2bsk_field_</custom-field>
+        <custom-field action="copy">_b2bsk_visibility</custom-field>
+        <custom-field action="copy">_b2bsk_payment_methods</custom-field>
+        <custom-field action="copy">_b2bsk_shipping_methods</custom-field>
+        <custom-field action="copy">_b2bsk_min_quantity</custom-field>
+        <custom-field action="copy">_b2bsk_max_quantity</custom-field>
+        <custom-field action="copy">_b2bsk_step_quantity</custom-field>
+        
+        <!-- Tiered pricing -->
+        <custom-field action="copy">_b2bsk_tiered_pricing</custom-field>
+        <custom-field action="copy">_b2bsk_group_tiered_</custom-field>
+        <custom-field action="copy">_b2bsk_b2c_tiered</custom-field>
+        
+        <!-- Offer-related meta keys -->
+        <custom-field action="copy">_b2bsk_offer_type</custom-field>
+        <custom-field action="copy">_b2bsk_offer_value</custom-field>
+        <custom-field action="copy">_b2bsk_offer_conditions</custom-field>
+        <custom-field action="copy">_b2bsk_offer_groups</custom-field>
+        
+        <!-- Quote-related meta keys -->
+        <custom-field action="copy">_b2bsk_quote_enabled</custom-field>
+        <custom-field action="copy">_b2bsk_quote_only</custom-field>
+        <custom-field action="copy">_b2bsk_quote_fields</custom-field>
+    </custom-fields>
+</wpml-config>

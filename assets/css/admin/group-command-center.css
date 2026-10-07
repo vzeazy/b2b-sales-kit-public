@@ -1,0 +1,1010 @@
+/**
+ * B2B Sales Kit Group Command Center Admin Styles
+ *
+ * @package B2B Sales Kit
+ * @since 1.0.0
+ */
+
+/* ========================================
+   Group Switcher Header Styles
+   ======================================== */
+
+/* Ensure proper alignment with WordPress admin header */
+.wrap.b2bsk-command-center {
+	position: relative;
+	/* Fix for footer floating over content: establish BFC to contain floats */
+	display: flow-root;
+	/* Ensure content doesn't hit the bottom edge/footer */
+	padding-bottom: 65px;
+}
+
+.wrap.b2bsk-command-center .wp-heading-inline {
+	margin-right: 5px;
+}
+
+.b2bsk-group-switcher {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-left: 15px;
+	padding: 0;
+	vertical-align: middle;
+	position: relative;
+	top: -5px;
+	/* Fine-tune vertical alignment with page-title-action */
+}
+
+.group-switcher-dropdown {
+	min-width: 200px;
+	max-width: 300px;
+	font-size: 13px;
+	height: 32px;
+	/* Match page-title-action button height */
+	line-height: 1.4;
+	padding: 4px 8px;
+	border: 1px solid #8c8f94;
+	border-radius: 3px;
+	background: #fff;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.07);
+}
+
+.group-switcher-dropdown:focus {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+	outline: 2px solid transparent;
+}
+
+#group-switcher-go {
+	height: 32px;
+	/* Match page-title-action button height */
+	padding: 0 12px;
+	font-size: 13px;
+	line-height: 30px;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	white-space: nowrap;
+}
+
+#group-switcher-go:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+#group-switcher-go .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	margin-top: -1px;
+}
+
+/* Animation for spinning icon */
+@keyframes spin {
+	from {
+		transform: rotate(0deg);
+	}
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 782px) {
+	.b2bsk-group-switcher {
+		display: block;
+		margin: 10px 0;
+		width: 100%;
+	}
+
+	.group-switcher-dropdown {
+		width: 100%;
+		max-width: none;
+		margin-bottom: 8px;
+	}
+
+	#group-switcher-go {
+		width: 100%;
+		justify-content: center;
+	}
+}
+
+/* ========================================
+   Offers & Promotions Interface Styles
+   ======================================== */
+
+#offers .offers-content {
+	padding: 20px;
+	background: #fff;
+	border-radius: 4px;
+	margin-top: 15px;
+}
+
+#offers .button-group {
+	position: relative;
+	display: inline-block;
+}
+
+#offers .dropdown-toggle {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+
+#offers .dropdown-toggle .dashicons-arrow-down-alt2 {
+	transition: transform 0.2s ease;
+}
+
+#offers .dropdown-toggle.active .dashicons-arrow-down-alt2 {
+	transform: rotate(180deg);
+}
+
+.promotion-dropdown-menu {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	background: #fff;
+	border: 1px solid #ccd0d4;
+	border-radius: 4px;
+	box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+	min-width: 280px;
+	z-index: 1000;
+	margin-top: 2px;
+}
+
+#offers .dropdown-item {
+	display: block;
+	padding: 12px 16px;
+	text-decoration: none;
+	color: #444;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+#offers .dropdown-item:last-child {
+	border-bottom: none;
+}
+
+#offers .dropdown-item:hover {
+	background-color: #f6f7f7;
+	color: #135e96;
+}
+
+#offers .dropdown-item .dashicons {
+	margin-right: 8px;
+	color: #72aee6;
+}
+
+#offers .dropdown-item small {
+	display: block;
+	color: #666;
+	margin-top: 4px;
+	font-size: 11px;
+}
+
+.promotions-filters {
+	margin: 20px 0;
+}
+
+.promotions-filters .tablenav {
+	padding: 0;
+}
+
+.promotions-filters select {
+	margin-right: 10px;
+}
+
+.type-badge {
+	display: inline-block;
+	padding: 3px 8px;
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.type-b2bsk_offer {
+	background-color: #e1f5fe;
+	color: #0277bd;
+}
+
+.type-woocommerce_coupon {
+	background-color: #f3e5f5;
+	color: #7b1fa2;
+}
+
+.status-indicator {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 3px;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.status-active {
+	background-color: #d4edda;
+	color: #155724;
+}
+
+.status-draft {
+	background-color: #fff3cd;
+	color: #856404;
+}
+
+.discount-amount {
+	font-weight: 600;
+	color: #d63384;
+}
+
+#offers .loading,
+#offers .no-items,
+#offers .error {
+	text-align: center;
+	padding: 20px;
+	color: #666;
+	font-style: italic;
+}
+
+#offers .error {
+	color: #dc3545;
+}
+
+
+
+/* Modern Admin Notice Styling */
+.b2bsk-admin-notice {
+	margin: 15px 0;
+	padding: 12px 16px;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	position: relative;
+	z-index: 1000;
+	opacity: 0;
+	transform: translateY(-10px);
+	transition: all 0.3s ease-in-out;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+/* When notice is inside a tab panel */
+.b2bsk-tab-content .b2bsk-admin-notice {
+	margin: 0 0 20px 0;
+	max-width: 100%;
+}
+
+/* When notice is inside the order actions panel */
+.order-actions-panel .b2bsk-admin-notice {
+	margin: 15px 0 20px 0;
+	clear: both;
+}
+
+.b2bsk-admin-notice.show {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.b2bsk-admin-notice.notice-success {
+	border-left: 4px solid #46b450;
+	background: linear-gradient(135deg, #f0f9f0 0%, #e8f5e8 100%);
+}
+
+.b2bsk-admin-notice.notice-success::before {
+	content: "✓";
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	line-height: 20px;
+	text-align: center;
+	background: #46b450;
+	color: white;
+	border-radius: 50%;
+	font-size: 12px;
+	font-weight: bold;
+	margin-right: 10px;
+	vertical-align: middle;
+}
+
+.b2bsk-admin-notice.notice-error {
+	border-left: 4px solid #dc3232;
+	background: linear-gradient(135deg, #fef7f7 0%, #fdeaea 100%);
+}
+
+.b2bsk-admin-notice.notice-error::before {
+	content: "✕";
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	line-height: 20px;
+	text-align: center;
+	background: #dc3232;
+	color: white;
+	border-radius: 50%;
+	font-size: 12px;
+	font-weight: bold;
+	margin-right: 10px;
+	vertical-align: middle;
+}
+
+.b2bsk-admin-notice.notice-info {
+	border-left: 4px solid #00a0d2;
+	background: linear-gradient(135deg, #f0f8ff 0%, #e8f4fd 100%);
+}
+
+.b2bsk-admin-notice.notice-info::before {
+	content: "i";
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	line-height: 20px;
+	text-align: center;
+	background: #00a0d2;
+	color: white;
+	border-radius: 50%;
+	font-size: 12px;
+	font-weight: bold;
+	margin-right: 10px;
+	vertical-align: middle;
+}
+
+.b2bsk-admin-notice p {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.5;
+	display: inline-block;
+	vertical-align: middle;
+	color: #333;
+	font-weight: 500;
+}
+
+.b2bsk-admin-notice .notice-dismiss {
+	position: absolute;
+	top: 50%;
+	right: 12px;
+	transform: translateY(-50%);
+	border: none;
+	margin: 0;
+	padding: 4px;
+	background: rgba(0, 0, 0, 0.1);
+	border-radius: 50%;
+	cursor: pointer;
+	color: #666;
+	width: 24px;
+	height: 24px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background-color 0.2s ease;
+}
+
+.b2bsk-admin-notice .notice-dismiss:hover {
+	background: rgba(0, 0, 0, 0.2);
+}
+
+.b2bsk-admin-notice .notice-dismiss::before {
+	content: "×";
+	font-size: 16px;
+	line-height: 1;
+}
+
+/* SelectWoo/Select2 Styling Fixes */
+.b2bsk-command-center .select2-container {
+	width: 100% !important;
+	max-width: 100%;
+}
+
+.b2bsk-command-center .select2-container .select2-selection--single {
+	height: 32px;
+	line-height: 30px;
+	border: 1px solid #ddd;
+	border-radius: 3px;
+}
+
+.b2bsk-command-center .select2-container .select2-selection__rendered {
+	padding-left: 8px;
+	padding-right: 20px;
+	color: #555;
+}
+
+.b2bsk-command-center .select2-container .select2-selection__arrow {
+	height: 30px;
+	right: 8px;
+}
+
+.b2bsk-command-center .customer-select {
+	width: 100%;
+	min-height: 32px;
+}
+
+/* Main Container */
+.b2bsk-command-center {
+	margin-top: 20px;
+}
+
+/* Groups Command Center uses global tab system */
+
+/* Tab Content - Groups specific styling */
+.b2bsk-command-center-content .widget {
+	width: 100%;
+}
+
+/* Dashboard Tab - styles moved to bottom of file */
+
+	line-height: 1.4;
+}
+
+/* Create Order Tab */
+.b2bsk-create-order .quickorder-container {
+	margin-top: 20px;
+}
+
+/* Loading states */
+.b2bsk-loading {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.b2bsk-spinner {
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	border: 3px solid #f3f3f3;
+	border-top: 3px solid #3498db;
+	border-radius: 50%;
+	animation: b2bsk-spin 1s linear infinite;
+	margin-left: 10px;
+	vertical-align: middle;
+}
+
+@keyframes b2bsk-spin {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+/* Shop As Group Tab - Match Settings Management Style */
+.b2bsk-shop-as-group {
+	max-width: 1200px;
+	margin: 20px 0;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.b2bsk-shop-as-group .settings-header {
+	padding: 20px 25px;
+	background: #f6f7f7;
+	border-bottom: 1px solid #c3c4c7;
+}
+
+.b2bsk-shop-as-group .settings-header h3 {
+	margin: 0 0 8px 0;
+	color: #1d2327;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.b2bsk-shop-as-group .settings-header p {
+	margin: 0;
+	color: #646970;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.b2bsk-shop-as-group .shop-as-content {
+	padding: 0;
+}
+
+.b2bsk-shop-as-group .shop-as-section {
+	padding: 25px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.b2bsk-shop-as-group .shop-as-section:last-child {
+	border-bottom: none;
+}
+
+.b2bsk-shop-as-group .shop-as-section h4 {
+	margin: 0 0 12px 0;
+	color: #1d2327;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.b2bsk-shop-as-group .shop-as-card {
+	background: #f8f9fa;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	padding: 20px;
+	margin-top: 15px;
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 30px;
+	align-items: start;
+}
+
+.b2bsk-shop-as-group .shop-as-info h5 {
+	margin: 0 0 15px 0;
+	color: #1d2327;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.b2bsk-shop-as-group .shop-as-info p {
+	margin: 0 0 15px 0;
+	color: #646970;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.b2bsk-shop-as-group .shop-as-info ul {
+	margin: 0;
+	padding-left: 0;
+	list-style: none;
+}
+
+.b2bsk-shop-as-group .shop-as-info li {
+	margin: 8px 0;
+	color: #646970;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.b2bsk-shop-as-group .shop-as-actions {
+	text-align: center;
+}
+
+.b2bsk-shop-as-group .shop-as-actions .button-large {
+	padding: 12px 20px;
+	height: auto;
+	line-height: 1.4;
+	font-size: 14px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.b2bsk-shop-as-group .shop-as-actions .button-large .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.b2bsk-shop-as-group .shop-as-actions .description {
+	margin: 10px 0 0 0;
+	font-size: 12px;
+	color: #646970;
+	text-align: center;
+	font-style: italic;
+}
+
+.b2bsk-shop-as-group .shop-as-security-note {
+	background: #f0f6fc;
+	border: 1px solid #c5d9ed;
+	border-radius: 4px;
+	padding: 15px 20px;
+	margin-top: 15px;
+}
+
+.b2bsk-shop-as-group .shop-as-security-note ul {
+	margin: 0;
+	padding-left: 0;
+	list-style: none;
+}
+
+.b2bsk-shop-as-group .shop-as-security-note li {
+	margin: 8px 0;
+	color: #2c5aa0;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+/* Loading state for impersonation button */
+.b2bsk-loading .dashicons.spin {
+	animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+	from {
+		transform: rotate(0deg);
+	}
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+
+/* Dashboard Widget Styles - Reusing main dashboard patterns */
+/* Dashboard widgets now use unified .b2bsk-content-collection classes from admin.css */
+
+/* Quick Actions with better spacing */
+.quick-actions {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 15px;
+}
+
+.quick-action-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 14px 18px;
+	text-decoration: none;
+	border-radius: 3px;
+	font-size: 13px;
+	font-weight: 500;
+	min-height: 48px;
+	transition: all 0.2s ease;
+}
+
+.quick-action-btn .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+/* Recent Members - cleaner spacing */
+.recent-members ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.recent-members li {
+	margin: 0;
+	padding: 15px 0;
+	border-bottom: 1px solid #e1e3e6;
+}
+
+.recent-members li:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+.member-info {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.member-name {
+	text-decoration: none;
+	font-weight: 500;
+	color: #2271b1;
+	font-size: 14px;
+}
+
+.member-name:hover {
+	color: #135e96;
+}
+
+.user-email {
+	font-size: 12px;
+	color: #646970;
+}
+
+.member-since {
+	font-size: 11px;
+	color: #8a8b8c;
+}
+
+.widget-footer {
+	margin-top: 20px;
+	padding-top: 20px;
+	border-top: 1px solid #e1e3e6;
+	text-align: center;
+}
+
+.view-all-link {
+	color: #2271b1;
+	text-decoration: none;
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.view-all-link:hover {
+	color: #135e96;
+}
+
+/* Recent Activity - improved spacing */
+.recent-activity ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.activity-item {
+	margin: 0;
+	padding: 15px 0;
+	border-bottom: 1px solid #e1e3e6;
+}
+
+.activity-item:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+.activity-content {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.activity-text {
+	font-size: 13px;
+	color: #23282d;
+	line-height: 1.5;
+}
+
+.activity-text strong {
+	color: #2271b1;
+}
+
+.activity-text a {
+	color: #2271b1;
+	text-decoration: none;
+}
+
+.activity-text a:hover {
+	color: #135e96;
+}
+
+.activity-time {
+	font-size: 11px;
+	color: #8a8b8c;
+}
+
+.activity-order .activity-text {
+	border-left: 3px solid #00a32a;
+	padding-left: 12px;
+}
+
+.activity-member .activity-text {
+	border-left: 3px solid #2271b1;
+	padding-left: 12px;
+}
+
+.no-activity {
+	color: #646970;
+	font-style: italic;
+	text-align: center;
+	margin: 0;
+	padding: 20px 0;
+}
+
+.dashicons.spin {
+	animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+	0% {
+		transform: rotate(0deg);
+	}
+
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+.b2bsk-price-input.wc_input_price {
+	max-width: 120px;
+	text-align: right;
+}
+
+
+/* ========================================
+   Assign to Group Modal Styles
+   ======================================== */
+
+.b2bsk-modal {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 100100;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.b2bsk-modal.b2bsk-modal-open {
+	opacity: 1;
+	visibility: visible;
+}
+
+.b2bsk-modal-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0, 0, 0, 0.5);
+	backdrop-filter: blur(2px);
+}
+
+.b2bsk-modal-content {
+	position: relative;
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+	max-width: 480px;
+	width: 90%;
+	max-height: 90vh;
+	overflow: hidden;
+	transform: translateY(-20px) scale(0.95);
+	transition: transform 0.2s ease;
+}
+
+.b2bsk-modal.b2bsk-modal-open .b2bsk-modal-content {
+	transform: translateY(0) scale(1);
+}
+
+.b2bsk-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 20px;
+	border-bottom: 1px solid #ddd;
+	background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+}
+
+.b2bsk-modal-header h3 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+	color: #1d2327;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.b2bsk-modal-header h3 .dashicons {
+	color: #2271b1;
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+}
+
+.b2bsk-modal-close {
+	background: none;
+	border: none;
+	font-size: 24px;
+	color: #646970;
+	cursor: pointer;
+	padding: 4px 8px;
+	line-height: 1;
+	border-radius: 4px;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.b2bsk-modal-close:hover {
+	background: #f0f0f1;
+	color: #d63638;
+}
+
+.b2bsk-modal-body {
+	padding: 20px;
+}
+
+.assign-modal-description {
+	margin: 0 0 16px;
+	color: #50575e;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.assign-modal-description strong {
+	color: #1d2327;
+}
+
+.assign-modal-field {
+	margin-bottom: 8px;
+}
+
+.assign-group-dropdown {
+	width: 100%;
+	min-height: 40px;
+	padding: 8px 12px;
+	font-size: 14px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+	cursor: pointer;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.assign-group-dropdown:focus {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+	outline: none;
+}
+
+.assign-group-dropdown:hover {
+	border-color: #646970;
+}
+
+.b2bsk-modal-footer {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px;
+	padding: 16px 20px;
+	border-top: 1px solid #ddd;
+	background: #f8f9fa;
+}
+
+.b2bsk-modal-footer .button {
+	min-height: 36px;
+	padding: 6px 16px;
+	font-size: 13px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.b2bsk-modal-footer .button .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+}
+
+.b2bsk-modal-footer .button-primary:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+/* Spin animation for loading state */
+.b2bsk-spin {
+	animation: b2bsk-spin 1s linear infinite;
+}
+
+@keyframes b2bsk-spin {
+	from {
+		transform: rotate(0deg);
+	}
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Responsive adjustments for modal */
+@media screen and (max-width: 480px) {
+	.b2bsk-modal-content {
+		width: 95%;
+		margin: 10px;
+	}
+
+	.b2bsk-modal-header {
+		padding: 12px 16px;
+	}
+
+	.b2bsk-modal-header h3 {
+		font-size: 14px;
+	}
+
+	.b2bsk-modal-body {
+		padding: 16px;
+	}
+
+	.b2bsk-modal-footer {
+		padding: 12px 16px;
+		flex-direction: column-reverse;
+	}
+
+	.b2bsk-modal-footer .button {
+		width: 100%;
+		justify-content: center;
+	}
+}

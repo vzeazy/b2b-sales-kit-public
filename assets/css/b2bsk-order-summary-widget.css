@@ -1,0 +1,229 @@
+/**
+ * B2B Sales Kit - Order Summary Widget
+ * 
+ * Essential styles for the order summary widget extracted from deprecated backup.
+ * Focuses on critical button styling and layout issues.
+ * 
+ * @package B2B Sales Kit
+ * @version 1.0.0
+ */
+
+/* ==========================================
+   PRIMARY ACTION BUTTON - SUBMIT ORDER
+   ========================================== */
+
+.b2bsk-submit-order-btn {
+    width: 100% !important;
+    padding: var(--b2bsk-space-16) var(--b2bsk-space-20);
+    background-color: var(--b2bsk-success) !important;
+    color: white !important;
+    border: none;
+    border-radius: var(--b2bsk-border-radius-lg);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all var(--b2bsk-transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--b2bsk-space-8);
+    height: 48px;
+    position: relative;
+    overflow: hidden;
+    min-width: auto !important;
+    min-height: auto !important;
+    text-transform: none !important;
+}
+
+.b2bsk-submit-order-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #007928 0%, #005a1f 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 163, 42, 0.35);
+}
+
+.b2bsk-submit-order-btn:active:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0, 163, 42, 0.3);
+}
+
+.b2bsk-submit-order-btn:disabled {
+    background: var(--b2bsk-text-muted);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.b2bsk-submit-order-btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* ==========================================
+   SECONDARY ACTION BUTTONS - PROPER LAYOUT
+   ========================================== */
+
+.b2bsk-order-actions-secondary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--b2bsk-space-8);
+    margin-top: var(--b2bsk-space-8);
+}
+
+.b2bsk-secondary-btn {
+    background: var(--b2bsk-background-subtle) !important;
+    color: var(--b2bsk-text-secondary) !important;
+    border: 1px solid var(--b2bsk-border-light);
+    border-radius: var(--b2bsk-border-radius);
+    padding: var(--b2bsk-space-8) var(--b2bsk-space-12);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--b2bsk-transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--b2bsk-space-4);
+    height: 36px;
+    min-width: auto !important;
+    min-height: auto !important;
+    text-transform: none !important;
+    line-height: 1.2;
+}
+
+.b2bsk-secondary-btn svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+.b2bsk-secondary-btn:hover:not(:disabled) {
+    background: var(--b2bsk-background-white);
+    border-color: var(--b2bsk-primary);
+    color: var(--b2bsk-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(34, 113, 177, 0.15);
+}
+
+.b2bsk-secondary-btn:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 1px 4px rgba(34, 113, 177, 0.2);
+}
+
+.b2bsk-secondary-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================================
+   REMOVE BUTTON - DANGER STYLING
+   ========================================== */
+
+.b2bsk-remove-item-btn {
+    background: none !important;
+    border: none;
+    color: var(--b2bsk-text-muted) !important;
+    cursor: pointer;
+    padding: var(--b2bsk-space-4);
+    border-radius: var(--b2bsk-border-radius);
+    transition: all var(--b2bsk-transition);
+    min-width: auto !important;
+    min-height: auto !important;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    opacity: 0.6;
+    text-transform: none !important;
+}
+
+.b2bsk-remove-item-btn svg {
+    width: 14px;
+    height: 14px;
+    transition: all var(--b2bsk-transition);
+}
+
+.b2bsk-remove-item-btn:hover {
+    background: rgba(214, 54, 56, 0.08) !important;
+    color: var(--b2bsk-error) !important;
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.b2bsk-remove-item-btn:hover svg {
+    transform: scale(1.1);
+}
+
+.b2bsk-remove-item-btn:active {
+    transform: scale(0.95);
+    background: rgba(214, 54, 56, 0.12) !important;
+}
+
+/* ==========================================
+   CART ACTIONS CONTAINER
+   ========================================== */
+
+.b2bsk-cart-actions {
+    padding: var(--b2bsk-space-16);
+    border-top: 1px solid var(--b2bsk-border-subtle);
+    background: var(--b2bsk-background-white);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 480px) {
+    .b2bsk-submit-order-btn {
+        height: 44px;
+        font-size: 13px;
+        padding: var(--b2bsk-space-12) var(--b2bsk-space-16);
+    }
+    
+    .b2bsk-order-actions-secondary {
+        grid-template-columns: 1fr;
+        gap: var(--b2bsk-space-6);
+    }
+    
+    .b2bsk-secondary-btn {
+        font-size: 10px;
+        padding: var(--b2bsk-space-6) var(--b2bsk-space-8);
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY & FOCUS STATES
+   ========================================== */
+
+.b2bsk-submit-order-btn:focus,
+.b2bsk-secondary-btn:focus,
+.b2bsk-remove-item-btn:focus {
+    outline: 2px solid var(--b2bsk-primary);
+    outline-offset: 2px;
+}
+
+/* ==========================================
+   LOADING STATES
+   ========================================== */
+
+.b2bsk-submit-order-btn.submitting {
+    color: rgba(255, 255, 255, 0.7);
+    cursor: wait;
+}
+
+.b2bsk-submit-order-btn.submitting .submit-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: b2bsk-spin 1s linear infinite;
+}
+
+@keyframes b2bsk-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

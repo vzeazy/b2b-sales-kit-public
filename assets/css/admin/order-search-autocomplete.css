@@ -1,0 +1,322 @@
+/**
+ * WooCommerce Order Search Autocomplete Styles
+ * 
+ * Minimal, clean styling for the autocomplete dropdown that integrates
+ * seamlessly with WordPress admin and WooCommerce aesthetics.
+ * 
+ * @package B2BSalesKit
+ * @subpackage Assets\CSS\Admin
+ * @since 1.0.0
+ */
+
+/* ===================================================================
+   Autocomplete Container
+   =================================================================== */
+
+.b2bsk-order-search-suggestions {
+    border: 1px solid #c3c4c7 !important;
+    border-radius: 0 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+    background: #fff !important;
+    max-height: 280px !important;
+    overflow: hidden !important;
+    overflow-y: auto !important;
+    z-index: 999999 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    margin-top: 1px !important;
+    scrollbar-width: thin !important; /* Firefox */
+    scrollbar-color: #c3c4c7 #f0f0f1 !important; /* Firefox */
+}
+
+/* Webkit scrollbar styling for Chrome/Edge */
+.b2bsk-order-search-suggestions::-webkit-scrollbar {
+    width: 8px !important;
+}
+
+.b2bsk-order-search-suggestions::-webkit-scrollbar-track {
+    background: #f0f0f1 !important;
+}
+
+.b2bsk-order-search-suggestions::-webkit-scrollbar-thumb {
+    background: #c3c4c7 !important;
+    border-radius: 4px !important;
+}
+
+.b2bsk-order-search-suggestions::-webkit-scrollbar-thumb:hover {
+    background: #a0a0a0 !important;
+}
+
+/* Remove default jQuery UI styling that conflicts */
+.b2bsk-order-search-suggestions.ui-menu {
+    padding: 4px 0 !important;
+    margin: 0 !important;
+}
+
+/* ===================================================================
+   Individual Search Items
+   =================================================================== */
+
+.b2bsk-order-search-suggestions .b2bsk-search-item {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: pointer !important;
+}
+
+.b2bsk-order-search-suggestions .b2bsk-search-item:not(:last-child) .b2bsk-search-item-content {
+    border-bottom: 1px solid #f0f0f1 !important;
+}
+
+/* Hover and focus states */
+.b2bsk-order-search-suggestions .b2bsk-search-item.ui-state-focus .b2bsk-search-item-content {
+    background-color: #f0f0f1 !important;
+}
+
+/* ===================================================================
+   Search Item Content
+   =================================================================== */
+
+.b2bsk-search-item-content {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 8px 12px !important;
+    min-height: 36px !important;
+    box-sizing: border-box !important;
+}
+
+.b2bsk-search-value {
+    flex: 1 !important;
+    font-weight: normal !important;
+    color: #1d2327 !important;
+    margin-right: 8px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.b2bsk-search-type {
+    background: #f0f0f1 !important;
+    color: #50575e !important;
+    padding: 2px 6px !important;
+    border-radius: 2px !important;
+    font-size: 11px !important;
+    font-weight: normal !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+
+/* Type-specific styling for suggestions */
+
+/* Order# type - direct navigation */
+.b2bsk-search-type[data-type="Order#"] {
+    background: #e8f5e9 !important;
+    color: #2e7d32 !important;
+}
+
+/* Company type */
+.b2bsk-search-type[data-type="Company"] {
+    background: #fff3e0 !important;
+    color: #ef6c00 !important;
+}
+
+/* Group type */
+.b2bsk-search-type[data-type="Group"] {
+    background: #f3e5f5 !important;
+    color: #7b1fa2 !important;
+}
+
+/* Customer type */
+.b2bsk-search-type[data-type="Customer"] {
+    background: #e8eaf6 !important;
+    color: #3f51b5 !important;
+}
+
+/* SKU type */
+.b2bsk-search-type[data-type="SKU"] {
+    background: #fce4ec !important;
+    color: #c2185b !important;
+}
+
+/* Search type (failsafe option) - distinctive blue */
+.b2bsk-search-type[data-type="Search"] {
+    background: #e3f2fd !important;
+    color: #1976d2 !important;
+    font-style: italic !important;
+    border: 1px dashed #1976d2 !important;
+}
+
+/* ===================================================================
+   Loading and Empty States
+   =================================================================== */
+
+.b2bsk-order-search-suggestions .b2bsk-search-loading {
+    padding: 15px 12px !important;
+    text-align: center !important;
+    color: #646970 !important;
+    font-style: italic !important;
+}
+
+.b2bsk-order-search-suggestions .b2bsk-search-no-results {
+    padding: 15px 12px !important;
+    text-align: center !important;
+    color: #646970 !important;
+    font-style: italic !important;
+}
+
+/* ===================================================================
+   Responsive Design
+   =================================================================== */
+
+@media (max-width: 782px) {
+    .b2bsk-order-search-suggestions {
+        max-height: 250px !important;
+    }
+    
+    .b2bsk-search-item-content {
+        padding: 10px !important;
+        min-height: 40px !important;
+    }
+}
+
+
+
+/* ===================================================================
+   Print Styles (hide autocomplete in print)
+   =================================================================== */
+
+@media print {
+    .b2bsk-order-search-suggestions {
+        display: none !important;
+    }
+}
+
+/* ===================================================================
+   Admin Bar Search Integration Styles
+   =================================================================== */
+
+/* Admin bar search container */
+.b2bsk-admin-bar-search-node {
+    background: transparent !important;
+}
+
+.b2bsk-admin-bar-search-container {
+    position: relative !important;
+    display: inline-block !important;
+    margin-top: 0 !important;
+    padding: 0 !important;
+}
+
+/* Admin bar search input */
+#b2bsk-admin-bar-search-input {
+    width: 200px !important;
+    height: 28px !important;
+    padding: 4px 8px !important;
+    margin: 0 !important;
+    border: 1px solid #464646 !important;
+    border-radius: 3px !important;
+    background: #32373c !important;
+    color: #eee !important;
+    font-size: 13px !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important;
+    line-height: 1.4 !important;
+    box-sizing: border-box !important;
+    vertical-align: top !important;
+}
+
+#b2bsk-admin-bar-search-input::placeholder {
+    color: #a0a5aa !important;
+    font-style: italic !important;
+}
+
+#b2bsk-admin-bar-search-input:focus {
+    border-color: #00a0d2 !important;
+    background: #1d2327 !important;
+    color: #fff !important;
+    outline: none !important;
+    box-shadow: 0 0 0 1px #00a0d2 !important;
+}
+
+/* Admin bar autocomplete dropdown positioning */
+.b2bsk-admin-bar-search-node .b2bsk-order-search-suggestions {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    min-width: 300px !important;
+    max-width: 400px !important;
+    z-index: 100000 !important; /* Higher than standard admin bar */
+    margin-top: 2px !important;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Mobile admin bar search styles */
+@media screen and (max-width: 782px) {
+    /* WordPress admin bar is taller on mobile */
+    #b2bsk-admin-bar-search-input {
+        width: 180px !important;
+        height: 32px !important;
+        padding: 6px 8px !important;
+        font-size: 14px !important;
+    }
+    
+    .b2bsk-admin-bar-search-node .b2bsk-order-search-suggestions {
+        min-width: 280px !important;
+        max-width: 320px !important;
+    }
+    
+    /* Ensure dropdown doesn't get cut off on smaller screens */
+    .b2bsk-admin-bar-search-node .b2bsk-order-search-suggestions {
+        max-height: 200px !important;
+    }
+}
+
+/* Ensure admin bar search doesn't interfere with admin bar mobile menu */
+@media screen and (max-width: 600px) {
+    #wpadminbar #wp-admin-bar-b2bsk-admin-bar-search {
+        display: block !important;
+    }
+    
+    #b2bsk-admin-bar-search-input {
+        width: 160px !important;
+    }
+}
+
+/* Dark theme support (matches WordPress admin bar dark theme) */
+.admin-color-midnight .b2bsk-admin-bar-search-node #b2bsk-admin-bar-search-input {
+    border-color: #464646 !important;
+    background: #363b3f !important;
+}
+
+.admin-color-blue .b2bsk-admin-bar-search-node #b2bsk-admin-bar-search-input {
+    border-color: #52accc !important;
+}
+
+.admin-color-coffee .b2bsk-admin-bar-search-node #b2bsk-admin-bar-search-input {
+    border-color: #c7a589 !important;
+}
+
+.admin-color-ectoplasm .b2bsk-admin-bar-search-node #b2bsk-admin-bar-search-input {
+    border-color: #a3b745 !important;
+}
+
+.admin-color-sunrise .b2bsk-admin-bar-search-node #b2bsk-admin-bar-search-input {
+    border-color: #dd823b !important;
+}
+
+.admin-color-ocean .b2bsk-admin-bar-search-node #b2bsk-admin-bar-search-input {
+    border-color: #9ebaa0 !important;
+}
+
+/* Accessibility improvements */
+#b2bsk-admin-bar-search-input:focus {
+    /* High contrast focus for accessibility */
+    box-shadow: 0 0 0 2px #00a0d2, 0 0 0 3px rgba(0, 160, 210, 0.3) !important;
+}
+
+/* RTL support */
+.rtl .b2bsk-admin-bar-search-node .b2bsk-order-search-suggestions {
+    left: auto !important;
+    right: 0 !important;
+}

@@ -1,0 +1,393 @@
+/**
+ * B2B Sales Kit Tweaks Module - Frontend Styles
+ *
+ * @package B2BSalesKit
+ * @subpackage Tweaks
+ * @since 1.0.0
+ */
+
+/* ==========================================================================
+   Guest Conversion Tools
+   ========================================================================== */
+
+.b2bsk-guest-conversion-notice {
+	background: #e7f3ff;
+	border: 1px solid #0073aa;
+	border-radius: 5px;
+	padding: 20px;
+	margin: 20px 0;
+	text-align: center;
+}
+
+.b2bsk-guest-conversion-notice h3 {
+	margin: 0 0 10px 0;
+	color: #0073aa;
+	font-size: 18px;
+}
+
+.b2bsk-guest-conversion-notice p {
+	margin: 0 0 15px 0;
+	color: #666;
+	font-size: 14px;
+}
+
+.b2bsk-conversion-button {
+	background: #0073aa;
+	color: #fff;
+	border: none;
+	padding: 12px 24px;
+	border-radius: 4px;
+	font-size: 16px;
+	cursor: pointer;
+	transition: background-color 0.3s ease;
+}
+
+.b2bsk-conversion-button:hover {
+	background: #005a87;
+}
+
+.b2bsk-conversion-button:disabled {
+	background: #ccc;
+	cursor: not-allowed;
+}
+
+.b2bsk-conversion-loading {
+	opacity: 0.7;
+}
+
+.b2bsk-conversion-loading .b2bsk-conversion-button {
+	position: relative;
+}
+
+.b2bsk-conversion-loading .b2bsk-conversion-button:after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 16px;
+	height: 16px;
+	margin: -8px 0 0 -8px;
+	border: 2px solid transparent;
+	border-top: 2px solid #fff;
+	border-radius: 50%;
+	animation: spin 1s linear infinite;
+}
+
+/* ==========================================================================
+   Address Tools
+   ========================================================================== */
+
+.b2bsk-address-tools {
+	background: #f8f9fa;
+	border: 1px solid #dee2e6;
+	border-radius: 5px;
+	padding: 15px;
+	margin: 15px 0;
+}
+
+.b2bsk-address-tools h4 {
+	margin: 0 0 15px 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: #333;
+}
+
+.b2bsk-address-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+.b2bsk-address-buttons:last-child {
+	margin-bottom: 0;
+}
+
+.b2bsk-copy-buttons,
+.b2bsk-paste-buttons,
+.b2bsk-cross-copy-buttons {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.b2bsk-address-tools .button {
+	font-size: 12px;
+	padding: 6px 12px;
+	height: auto;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+
+.b2bsk-copy-address {
+	background: #0073aa;
+	color: #fff;
+	border-color: #0073aa;
+}
+
+.b2bsk-copy-address:hover {
+	background: #005a87;
+	border-color: #005a87;
+	color: #fff;
+}
+
+.b2bsk-paste-address {
+	background: #00a32a;
+	color: #fff;
+	border-color: #00a32a;
+}
+
+.b2bsk-paste-address:hover {
+	background: #007a20;
+	border-color: #007a20;
+	color: #fff;
+}
+
+.b2bsk-cross-copy-address {
+	background: #f0b849;
+	color: #fff;
+	border-color: #f0b849;
+}
+
+.b2bsk-cross-copy-address:hover {
+	background: #e6a52a;
+	border-color: #e6a52a;
+	color: #fff;
+}
+
+/* ==========================================================================
+   Address Tools Messages
+   ========================================================================== */
+
+.b2bsk-address-message {
+	padding: 8px 12px;
+	border-radius: 3px;
+	margin: 10px 0;
+	font-size: 13px;
+}
+
+.b2bsk-address-message.success {
+	background: #d4edda;
+	color: #155724;
+	border: 1px solid #c3e6cb;
+}
+
+.b2bsk-address-message.error {
+	background: #f8d7da;
+	color: #721c24;
+	border: 1px solid #f1b0b7;
+}
+
+.b2bsk-address-message.info {
+	background: #d1ecf1;
+	color: #0c5460;
+	border: 1px solid #bee5eb;
+}
+
+/* ==========================================================================
+   Paste Modal
+   ========================================================================== */
+
+.b2bsk-paste-modal {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.5);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	z-index: 999999;
+}
+
+.b2bsk-paste-modal-content {
+	background: #fff;
+	border-radius: 5px;
+	padding: 20px;
+	max-width: 500px;
+	width: 90%;
+	max-height: 80vh;
+	overflow-y: auto;
+}
+
+.b2bsk-paste-modal h4 {
+	margin: 0 0 15px 0;
+	font-size: 16px;
+	color: #333;
+}
+
+.b2bsk-paste-textarea {
+	width: 100%;
+	height: 150px;
+	padding: 10px;
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	font-family: monospace;
+	font-size: 12px;
+	resize: vertical;
+	margin-bottom: 15px;
+}
+
+.b2bsk-paste-buttons {
+	display: flex;
+	gap: 10px;
+	justify-content: flex-end;
+}
+
+.b2bsk-paste-apply {
+	background: #0073aa;
+	color: #fff;
+	border: none;
+	padding: 8px 16px;
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.b2bsk-paste-apply:hover {
+	background: #005a87;
+}
+
+.b2bsk-paste-cancel {
+	background: #f1f1f1;
+	color: #333;
+	border: 1px solid #ccc;
+	padding: 8px 16px;
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.b2bsk-paste-cancel:hover {
+	background: #e8e8e8;
+}
+
+/* ==========================================================================
+   Admin Address Tools
+   ========================================================================== */
+
+.b2bsk-admin-address-tools {
+	display: inline-block;
+	margin-left: 10px;
+}
+
+.b2bsk-admin-address-tools button {
+	font-size: 11px;
+	padding: 2px 8px;
+	height: auto;
+	line-height: 1.2;
+	margin-left: 5px;
+}
+
+/* ==========================================================================
+   Loading Animations
+   ========================================================================== */
+
+@keyframes spin {
+	0% { transform: rotate(0deg); }
+	100% { transform: rotate(360deg); }
+}
+
+.b2bsk-loading {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.b2bsk-spinner {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	border: 2px solid #f3f3f3;
+	border-top: 2px solid #0073aa;
+	border-radius: 50%;
+	animation: spin 1s linear infinite;
+	margin-left: 5px;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media (max-width: 768px) {
+	.b2bsk-address-buttons {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	
+	.b2bsk-copy-buttons,
+	.b2bsk-paste-buttons,
+	.b2bsk-cross-copy-buttons {
+		flex-direction: column;
+	}
+	
+	.b2bsk-address-tools .button {
+		text-align: center;
+		justify-content: center;
+	}
+	
+	.b2bsk-paste-modal-content {
+		margin: 10px;
+		padding: 15px;
+	}
+	
+	.b2bsk-paste-buttons {
+		flex-direction: column;
+	}
+	
+	.b2bsk-guest-conversion-notice {
+		margin: 15px 0;
+		padding: 15px;
+	}
+}
+
+/* ==========================================================================
+   Integration with WooCommerce Styles
+   ========================================================================== */
+
+.woocommerce .b2bsk-address-tools {
+	margin-top: 20px;
+}
+
+.woocommerce-checkout .b2bsk-address-tools {
+	margin-bottom: 20px;
+}
+
+.woocommerce-account .b2bsk-address-tools {
+	margin-bottom: 15px;
+}
+
+/* Ensure tools don't interfere with checkout flow */
+.woocommerce-checkout .b2bsk-address-tools {
+	border-color: #e2e2e2;
+	background-color: #fafafa;
+}
+
+/* Style for address validation messages */
+.b2bsk-validation-message {
+	display: none;
+	padding: 8px 12px;
+	margin: 10px 0;
+	border-radius: 3px;
+	font-size: 13px;
+}
+
+.b2bsk-validation-message.show {
+	display: block;
+}
+
+.b2bsk-validation-message.warning {
+	background: #fff3cd;
+	color: #856404;
+	border: 1px solid #ffeaa7;
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+	.b2bsk-address-tools,
+	.b2bsk-guest-conversion-notice,
+	.b2bsk-paste-modal {
+		display: none !important;
+	}
+}

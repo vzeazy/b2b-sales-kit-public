@@ -1,0 +1,615 @@
+/**
+ * Registration Roles Enhanced Admin List Styles
+ * 
+ * Styles for the enhanced admin interface with analytics columns
+ */
+
+/* Admin Table Enhancements */
+.post-type-b2bsk_reg_role .wp-list-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.post-type-b2bsk_reg_role .wp-list-table th,
+.post-type-b2bsk_reg_role .wp-list-table td {
+    border-bottom: 1px solid #e1e1e1;
+    vertical-align: middle;
+}
+
+/* WordPress Standard List Table Compatibility for Registration Roles */
+.wp-list-table .b2bsk-drag-handle {
+    cursor: move;
+    color: #787c82;
+    margin-right: 6px;
+    font-size: 16px;
+    vertical-align: middle;
+    display: inline-block;
+    width: 16px;
+    text-align: center;
+}
+
+.wp-list-table .b2bsk-drag-handle:hover {
+    color: #2271b1;
+}
+
+.wp-list-table.sortable tbody tr.b2bsk-dragging {
+    opacity: 0.6;
+    background-color: #f6f7f7;
+}
+
+.wp-list-table .b2bsk-drag-placeholder {
+    background-color: #f6f7f7;
+    border: 2px dashed #c3c4c7;
+    height: 45px;
+}
+
+.wp-list-table .b2bsk-drag-placeholder td {
+    border: none !important;
+    background: transparent !important;
+    padding: 8px 10px;
+}
+
+/* WordPress Standard Sortable Table Styling */
+.wp-list-table.sortable tbody tr {
+    cursor: move;
+    transition: background-color 0.1s ease-in-out;
+}
+
+.wp-list-table.sortable tbody tr:hover {
+    background-color: #f6f7f7;
+}
+
+.wp-list-table.sortable tbody tr:hover .row-actions {
+    left: 0;
+}
+
+.wp-list-table tbody tr:hover .b2bsk-drag-handle {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* WordPress Standard Column Spacing & Checkbox Alignment */
+.wp-list-table .column-cb {
+    width: 2.2em;
+    padding: 8px 3px 0 9px;
+    vertical-align: top;
+    text-align: center;
+}
+
+.wp-list-table .column-cb input[type="checkbox"] {
+    margin: 0;
+    vertical-align: top;
+}
+
+.wp-list-table thead .column-cb {
+    text-align: center;
+}
+
+.wp-list-table thead .column-cb input[type="checkbox"] {
+    margin: 1px 0 0 0;
+}
+
+/* Drag handle column adjustment */
+.wp-list-table .column-title .b2bsk-drag-handle {
+    margin-right: 8px;
+    visibility: visible;
+    opacity: 0.7;
+    transition: opacity 0.1s ease-in-out;
+}
+
+/* WordPress Standard Icon Alignment */
+.wp-list-table .dashicons {
+    vertical-align: text-top;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.wp-list-table .column-enabled .dashicons {
+    display: inline-block;
+    text-align: center;
+}
+
+/* Column styling with proper width distribution */
+.wp-list-table .column-title {
+    width: 30%;
+    min-width: 200px;
+}
+
+.wp-list-table .column-approval {
+    width: 20%;
+    min-width: 120px;
+    text-align: center;
+}
+
+.wp-list-table .column-auto_group {
+    width: 25%;
+    min-width: 150px;
+}
+
+.wp-list-table .column-sort_order {
+    width: 12%;
+    min-width: 80px;
+    text-align: center;
+}
+
+.wp-list-table .column-enabled {
+    width: 13%;
+    min-width: 80px;
+    text-align: center;
+}
+
+/* Sort order number styling */
+.b2bsk-sort-order-number {
+    display: inline-block;
+    background: #f0f0f1;
+    color: #50575e;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Sort Info Box */
+.b2bsk-sort-info-box {
+    background: #f0f6fc;
+    border: 1px solid #c3c4c7;
+    border-left: 4px solid #72aee6;
+    margin: 5px 0 15px 0;
+    padding: 12px;
+    border-radius: 0 3px 3px 0;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.b2bsk-sort-info-box p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #1d2327;
+}
+
+.b2bsk-sort-info-box .dashicons {
+    color: #72aee6;
+    vertical-align: text-top;
+    margin-right: 4px;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+/* Status icons styling with WordPress colors */
+.wp-list-table .column-enabled .dashicons-yes-alt {
+    color: #00a32a;
+}
+
+.wp-list-table .column-enabled .dashicons-dismiss {
+    color: #d63638;
+}
+
+/* Loading indicator */
+.b2bsk-loading-indicator {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 999999;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 20px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.b2bsk-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #2271b1;
+    border-radius: 50%;
+    animation: b2bsk-spin 1s linear infinite;
+}
+
+@keyframes b2bsk-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Fix table row structure for sortable functionality */
+.wp-list-table tbody tr.ui-sortable-helper {
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.wp-list-table tbody tr.ui-sortable-helper td {
+    border-color: #c3c4c7;
+}
+
+/* Table layout optimization */
+.wp-list-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.wp-list-table .column-title strong {
+    display: block;
+    max-width: calc(100% - 30px); /* Account for drag handle */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Better text wrapping for auto group column */
+.wp-list-table .column-auto_group {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 1200px) {
+    .wp-list-table .column-title {
+        width: 25%;
+        min-width: 180px;
+    }
+    
+    .wp-list-table .column-approval {
+        width: 22%;
+    }
+    
+    .wp-list-table .column-auto_group {
+        width: 28%;
+    }
+}
+
+@media screen and (max-width: 782px) {
+    .b2bsk-drag-handle {
+        font-size: 20px;
+        margin-right: 10px;
+    }
+    
+    .b2bsk-sort-info-box {
+        margin: 10px 0;
+        padding: 10px;
+    }
+    
+    .wp-list-table {
+        table-layout: auto;
+    }
+    
+    .wp-list-table .column-title,
+    .wp-list-table .column-approval,
+    .wp-list-table .column-auto_group,
+    .wp-list-table .column-sort_order,
+    .wp-list-table .column-enabled {
+        width: auto !important;
+        min-width: 0 !important;
+    }
+}
+
+/* ===== ENHANCED ANALYTICS COLUMNS STYLES ===== */
+
+/* Metric Badges */
+.b2bsk-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    min-width: 20px;
+}
+
+.b2bsk-badge-warning {
+    background: #f56565;
+    color: white;
+}
+
+.b2bsk-badge-neutral {
+    background: #e2e8f0;
+    color: #4a5568;
+}
+
+/* Metric Values */
+.b2bsk-metric-total {
+    font-weight: 600;
+    color: #2563eb;
+}
+
+.b2bsk-metric-approved {
+    font-weight: 600;
+    color: #059669;
+}
+
+/* Conversion Rate Indicators */
+.b2bsk-conversion-rate {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.b2bsk-rate-excellent {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.b2bsk-rate-good {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.b2bsk-rate-needs-attention {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Fields Count */
+.b2bsk-fields-count {
+    display: inline-block;
+    background: #f3f4f6;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* Last Registration */
+.b2bsk-last-registration {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.b2bsk-no-registrations {
+    color: #9ca3af;
+    font-style: italic;
+    font-size: 12px;
+}
+
+/* Template Badges */
+.b2bsk-template-badge {
+    display: inline-block;
+    background: #ede9fe;
+    color: #5b21b6;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid #c4b5fd;
+}
+
+.b2bsk-no-template {
+    color: #6b7280;
+    font-size: 11px;
+    font-style: italic;
+}
+
+/* Approval Type */
+.b2bsk-approval-type {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.b2bsk-approval-auto {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.b2bsk-approval-manual {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* Performance Indicator */
+.b2bsk-performance-indicator {
+    position: relative;
+    width: 60px;
+    height: 16px;
+    background: #f3f4f6;
+    border-radius: 8px;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.b2bsk-performance-bar {
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.3s ease;
+    position: relative;
+}
+
+.b2bsk-performance-excellent {
+    background: linear-gradient(90deg, #10b981, #059669);
+}
+
+.b2bsk-performance-good {
+    background: linear-gradient(90deg, #f59e0b, #d97706);
+}
+
+.b2bsk-performance-poor {
+    background: linear-gradient(90deg, #ef4444, #dc2626);
+}
+
+.b2bsk-performance-score {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 9px;
+    font-weight: 600;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Status Badges */
+.b2bsk-status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.b2bsk-status-enabled {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.b2bsk-status-disabled {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Enhanced Column Width Optimization */
+.post-type-b2bsk_reg_role .column-registrations,
+.post-type-b2bsk_reg_role .column-pending,
+.post-type-b2bsk_reg_role .column-approved {
+    width: 80px;
+    text-align: center;
+}
+
+.post-type-b2bsk_reg_role .column-conversion_rate {
+    width: 100px;
+    text-align: center;
+}
+
+.post-type-b2bsk_reg_role .column-fields_count {
+    width: 80px;
+    text-align: center;
+}
+
+.post-type-b2bsk_reg_role .column-last_registration {
+    width: 120px;
+}
+
+.post-type-b2bsk_reg_role .column-template_used {
+    width: 120px;
+}
+
+.post-type-b2bsk_reg_role .column-performance {
+    width: 80px;
+    text-align: center;
+}
+
+/* Enhanced Responsive Design for Analytics */
+@media screen and (max-width: 1400px) {
+    .post-type-b2bsk_reg_role .column-last_registration,
+    .post-type-b2bsk_reg_role .column-template_used {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .post-type-b2bsk_reg_role .column-fields_count,
+    .post-type-b2bsk_reg_role .column-performance {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    .post-type-b2bsk_reg_role .column-conversion_rate {
+        display: none;
+    }
+}
+
+/* Enhanced Row Styles */
+.post-type-b2bsk_reg_role .wp-list-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.post-type-b2bsk_reg_role .wp-list-table tbody tr.status-draft {
+    background: #fef7f7;
+}
+
+/* Loading States */
+.b2bsk-metric-loading {
+    background: #f3f4f6;
+    color: #9ca3af;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Virtual B2C Role Styles */
+.b2bsk-role-card.virtual-role {
+    border: 2px solid #10b981;
+    background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+    position: relative;
+}
+
+.b2bsk-role-card.virtual-role::before {
+    content: "Virtual";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #10b981;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.b2bsk-role-card.virtual-role .role-icon {
+    color: #10b981 !important;
+}
+
+.b2bsk-role-card.virtual-role .role-title {
+    color: #047857;
+}
+
+.b2bsk-role-card.virtual-role .virtual-role-title {
+    color: #047857;
+    font-weight: 600;
+}
+
+.b2bsk-role-card.virtual-role .role-description {
+    background: rgba(16, 185, 129, 0.1);
+    padding: 12px;
+    border-radius: 6px;
+    margin: 10px 0;
+    border-left: 3px solid #10b981;
+    font-style: italic;
+}
+
+.b2bsk-virtual-role {
+    background: #10b981 !important;
+    color: white !important;
+    border: none !important;
+}
+
+/* Virtual role field mapping styles */
+.field-mapper-container .role-column[data-role-id="b2c"] {
+    background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+    border: 2px solid #10b981;
+}
+
+.field-mapper-container .role-column[data-role-id="b2c"] .role-header {
+    background: #10b981;
+    color: white;
+}
+
+.field-mapper-container .role-column[data-role-id="b2c"] .role-header::after {
+    content: " (Virtual)";
+    font-size: 12px;
+    opacity: 0.9;
+}

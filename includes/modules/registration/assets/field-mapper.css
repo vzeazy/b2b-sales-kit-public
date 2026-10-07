@@ -1,0 +1,1351 @@
+/**
+ * Registration Field Mapping Interface Styles
+ * 
+ * Following custom fields module design patterns:
+ * - WordPress list table standards with subtle enhancements
+ * - Professional UI matching the organize and group management interfaces
+ * - Clean, minimalist approach with proper visual hierarchy
+ */
+
+/* ===========================================================================
+   MAIN LAYOUT - Following custom fields tab content pattern
+   =========================================================================== */
+
+.b2bsk-field-mapper-content {
+    background: #fff;
+    margin: 0;
+    min-height: 400px;
+}
+
+/* ===========================================================================
+   FOCUSED MODE HEADER - Role-specific field mapping
+   =========================================================================== */
+
+.b2bsk-focused-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.focused-title-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.focused-title-section .wp-heading-inline {
+    margin: 0;
+    color: #1d2327;
+}
+
+.focused-role-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.focused-role-badge.virtual-role {
+    background: #e7f3ff;
+    color: #0073aa;
+    border: 1px solid #c3e4ff;
+}
+
+.focused-role-badge.regular-role {
+    background: #f0f6fc;
+    color: #0a84ff;
+    border: 1px solid #d0e7ff;
+}
+
+.focused-navigation {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Button styling handled by global admin.css */
+.focused-navigation .button {
+    white-space: nowrap;
+}
+
+/* Focused mode table adjustments */
+.b2bsk-focused-header + hr + .description {
+    margin-bottom: 20px;
+    font-style: italic;
+    background: #f8f9fa;
+    padding: 12px 15px;
+    border-left: 3px solid #0073aa;
+    border-radius: 0 3px 3px 0;
+}
+
+/* Single role column wider in focused mode */
+.b2bsk-field-mapper-content .widefat.role-mapping-table {
+    table-layout: auto;
+}
+
+.b2bsk-field-mapper-content .role-mapping-table.focused-mode .role-column,
+.b2bsk-field-mapper-content .role-mapping-table.focused-mode td.mapping-cell {
+    width: auto;
+    min-width: 200px;
+}
+
+.b2bsk-field-mapper-content .role-mapping-table.focused-mode th.field-header {
+    width: 60%;
+}
+
+/* Enhanced visibility for single role */
+.b2bsk-field-mapper-content .role-mapping-table.focused-mode .role-column {
+    background: linear-gradient(135deg, #0073aa 0%, #005a87 100%);
+    color: white;
+    font-weight: 600;
+    text-align: center;
+    padding: 12px 15px;
+}
+
+.b2bsk-field-mapper-content .role-mapping-table.focused-mode .role-column .role-title {
+    font-size: 14px;
+    margin: 0;
+    color: white;
+}
+
+.b2bsk-field-mapper-content .role-mapping-table.focused-mode .role-column .role-description {
+    font-size: 11px;
+    opacity: 0.9;
+    margin: 4px 0 0 0;
+    font-weight: normal;
+    color: white;
+}
+
+.b2bsk-field-mapper-content .role-mapping-table.focused-mode .role-column .role-title-link {
+    color: white;
+    text-decoration: none;
+}
+
+.b2bsk-field-mapper-content .role-mapping-table.focused-mode .role-column .role-title-link:hover {
+    color: #e6f3ff;
+    text-decoration: underline;
+}
+
+/* Responsive adjustments for focused mode */
+@media (max-width: 960px) {
+    .b2bsk-focused-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .focused-navigation {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    .focused-title-section {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 640px) {
+    .focused-navigation {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .focused-navigation .button {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+.b2bsk-field-mapper-content .wp-heading-inline {
+    font-size: 23px;
+    font-weight: 400;
+    margin: 0 0 8px 0;
+    line-height: 1.3;
+    color: #1d2327;
+}
+
+.b2bsk-field-mapper-content .description {
+    font-size: 13px;
+    color: #646970;
+    margin: 0 0 20px 0;
+    line-height: 1.5;
+}
+
+.b2bsk-field-mapper {
+    margin: 0;
+}
+
+
+/* ===========================================================================
+   MAPPING TABLE - Enhanced list table following group management pattern
+   =========================================================================== */
+
+.mapping-table-container {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    overflow-x: auto;
+    margin: 0 0 20px 0;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+}
+
+.b2bsk-mapping-table {
+    margin: 0;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    table-layout: fixed;
+}
+
+.b2bsk-mapping-table th,
+.b2bsk-mapping-table td {
+    border-bottom: 1px solid #f0f0f1;
+    vertical-align: middle;
+    padding: 8px 12px;
+}
+
+.b2bsk-mapping-table th {
+    background: #f9f9f9;
+    border-bottom: 1px solid #ccd0d4;
+    font-weight: 600;
+    color: #23282d;
+    font-size: 13px;
+    text-align: left;
+}
+
+.b2bsk-mapping-table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.b2bsk-mapping-table tbody tr:hover {
+    background: #f6f7f7;
+}
+
+.b2bsk-mapping-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ===========================================================================
+   FIELD COLUMN - Sticky left column following organize panel pattern
+   =========================================================================== */
+
+.field-column {
+    width: 280px;
+    min-width: 280px;
+    position: sticky;
+    left: 0;
+    background: #f9f9f9;
+    border-right: 1px solid #ccd0d4;
+    z-index: 10;
+}
+
+.field-info {
+    width: 280px;
+    min-width: 280px;
+    position: sticky;
+    left: 0;
+    background: #fff;
+    border-right: 1px solid #ccd0d4;
+    z-index: 5;
+    padding: 12px 16px;
+    transition: all 0.2s ease;
+}
+
+.field-info:hover {
+    background: #f6f7f7;
+}
+
+.field-info input[type="checkbox"] {
+    margin-right: 8px;
+    vertical-align: top;
+    margin-top: 2px;
+    float: left;
+}
+
+.field-info strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #23282d;
+    line-height: 1.4;
+    display: inline;
+    margin-right: 8px;
+}
+
+.field-meta {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 12px;
+    color: #646970;
+    vertical-align: middle;
+}
+
+/* Field type badge matching custom fields pattern */
+.field-type {
+    display: inline-block;
+    padding: 2px 6px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 11px;
+    color: #666;
+    text-transform: capitalize;
+    font-weight: 500;
+}
+
+/* Field edit link styling */
+.field-edit-link {
+    color: #23282d;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.field-edit-link:hover {
+    color: #2271b1;
+    text-decoration: none;
+}
+
+.field-edit-link:focus {
+    color: #2271b1;
+    box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.8);
+    outline: none;
+    border-radius: 2px;
+}
+
+/* Required icon following custom fields pattern */
+.field-required {
+    color: #d32f2f;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+/* ===========================================================================
+   ROLE COLUMNS - Compact professional layout
+   =========================================================================== */
+
+.role-column {
+    width: 120px;
+    min-width: 120px;
+    text-align: center;
+    background: #f9f9f9;
+}
+
+.role-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 4px;
+}
+
+.role-title-link {
+    color: #23282d;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    display: block;
+    border-radius: 3px;
+    padding: 2px 4px;
+    margin: -2px -4px;
+}
+
+.role-title-link:hover {
+    color: #2271b1;
+    background-color: rgba(34, 113, 177, 0.08);
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.role-title-link:focus {
+    color: #2271b1;
+    background-color: rgba(34, 113, 177, 0.12);
+    box-shadow: 0 0 0 2px rgba(34, 113, 177, 0.8);
+    outline: none;
+    text-decoration: none;
+}
+
+.role-title {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: inherit;
+    text-align: center;
+    word-wrap: break-word;
+    max-width: 100px;
+}
+
+
+.role-status.draft {
+    font-size: 10px;
+    color: #646970;
+    font-style: italic;
+    background: #f0f0f1;
+    padding: 2px 4px;
+    border-radius: 2px;
+}
+
+/* ===========================================================================
+   SAVE CONTROLS - Bottom action area following WordPress patterns
+   =========================================================================== */
+
+.mapping-save-controls {
+    background: #f6f7f7;
+    border: 1px solid #c3c4c7;
+    border-top: none;
+    padding: 20px;
+    text-align: center;
+    border-radius: 0 0 4px 4px;
+}
+
+.mapping-save-controls .button-primary {
+    font-size: 14px;
+    padding: 8px 16px;
+    height: auto;
+    line-height: 1.4;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+/* Button icon styling handled by global admin.css */
+
+.mapping-save-controls .description {
+    display: block;
+    font-size: 12px;
+    color: #646970;
+    font-style: italic;
+    margin: 0;
+}
+
+/* ===========================================================================
+   MAPPING CELLS - Following organize field interaction patterns
+   =========================================================================== */
+
+.mapping-cell {
+    text-align: center;
+    width: 120px;
+    background: #fff;
+    transition: all 0.15s ease;
+    padding: 12px 8px;
+}
+
+/* Field Mapping Controls Container */
+.field-mapping-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 4px;
+}
+
+/* Toggle Switch Styling (similar to module settings) */
+.visibility-toggle-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.visibility-toggle {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.visibility-toggle input[type="checkbox"] {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 2px;
+    bottom: 2px;
+    background-color: #fff;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.visibility-toggle input:checked + .toggle-slider {
+    background-color: #2271b1;
+}
+
+.visibility-toggle input:checked + .toggle-slider:before {
+    transform: translateX(16px);
+}
+
+.visibility-toggle:hover .toggle-slider {
+    box-shadow: 0 0 0 3px rgba(34, 113, 177, 0.1);
+}
+
+/* Required Button Styling */
+.required-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: transparent;
+    padding: 0;
+}
+
+.required-button .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.required-button.inactive {
+    background: #f6f7f7;
+    border-color: #ddd;
+    color: #a7aaad;
+}
+
+.required-button.inactive:hover:not(.disabled) {
+    background: #fef2f2;
+    border-color: #d63638;
+    color: #d63638;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.required-button.active {
+    background: #fef2f2;
+    border-color: #d63638;
+    color: #d63638;
+}
+
+.required-button.active:hover {
+    background: #f6f7f7;
+    border-color: #a7aaad;
+    color: #a7aaad;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.required-button.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+
+/* ===========================================================================
+   MESSAGES & NOTICES - Following custom fields notice pattern
+   =========================================================================== */
+
+.notice {
+    margin: 15px 0;
+    padding: 12px 15px;
+    border-left: 4px solid #72aee6;
+    background: #f0f6fc;
+    border-radius: 0 4px 4px 0;
+    font-size: 13px;
+}
+
+.notice.notice-info {
+    border-left-color: #72aee6;
+    background: #f0f6fc;
+}
+
+.notice p {
+    margin: 4px 0;
+}
+
+.notice .button-small {
+    margin-left: 8px;
+    font-size: 12px;
+    padding: 4px 8px;
+    height: auto;
+    line-height: 1.4;
+}
+
+/* ===========================================================================
+   LOADING STATES - Following organize loading pattern
+   =========================================================================== */
+
+.b2bsk-field-mapper.loading {
+    position: relative;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.b2bsk-field-mapper.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #2271b1;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    z-index: 999;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Message notifications */
+.b2bsk-mapper-message {
+    margin: 16px 0;
+    padding: 12px 16px;
+    border-left: 4px solid #00a32a;
+    background: #f0f6fc;
+    font-size: 13px;
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+}
+
+.b2bsk-mapper-message.error {
+    border-left-color: #d63638;
+    background: #fcf0f1;
+}
+
+.b2bsk-mapper-message.warning {
+    border-left-color: #dba617;
+    background: #fcf8e3;
+}
+
+/* ===========================================================================
+   RESPONSIVE DESIGN - Following unified fields responsive pattern
+   =========================================================================== */
+
+@media screen and (max-width: 1200px) {
+    .role-column,
+    .mapping-cell {
+        width: 100px;
+        min-width: 100px;
+    }
+    
+    .role-title {
+        font-size: 11px;
+    }
+    
+    .field-column,
+    .field-info {
+        width: 250px;
+        min-width: 250px;
+    }
+}
+
+@media screen and (max-width: 782px) {
+    .b2bsk-field-mapper-content {
+        padding: 15px;
+    }
+    
+    .field-column,
+    .field-info {
+        width: 200px;
+        min-width: 200px;
+    }
+    
+    .role-column,
+    .mapping-cell {
+        width: 80px;
+        min-width: 80px;
+    }
+    
+    .role-title {
+        font-size: 10px;
+    }
+    
+    .field-mapping-controls {
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .visibility-toggle {
+        width: 32px;
+        height: 18px;
+    }
+    
+    .toggle-slider:before {
+        height: 14px;
+        width: 14px;
+    }
+    
+    .visibility-toggle input:checked + .toggle-slider:before {
+        transform: translateX(14px);
+    }
+    
+    .required-button {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .required-button .dashicons {
+        font-size: 14px;
+        width: 14px;
+        height: 14px;
+    }
+}
+
+
+/* ===========================================================================
+   GROUP INTEGRATION STYLES - NEW FEATURES
+   =========================================================================== */
+
+/* Filter Toolbar */
+.mapping-filter-toolbar {
+    background: #f6f7f7;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 16px;
+    margin: 0 0 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+}
+
+.mapping-filter-toolbar.has-active-filters {
+    border-color: #2271b1;
+    background: #f0f6fc;
+}
+
+.filter-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.filter-label {
+    font-weight: 600;
+    font-size: 13px;
+    color: #1d2327;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.filter-input,
+.filter-select {
+    padding: 4px 8px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    font-size: 13px;
+    background: #fff;
+    min-width: 120px;
+}
+
+.filter-input:focus,
+.filter-select:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: none;
+}
+
+.filter-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+}
+
+.filter-actions .button {
+    font-size: 12px;
+    height: 28px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.filter-actions .button .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+
+/* Field Groups Accordion */
+.field-groups-accordion {
+    margin: 0;
+}
+
+.field-group-section {
+    margin: 0 0 16px 0;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+}
+
+.field-group-section:last-child {
+    margin-bottom: 0;
+}
+
+.field-group-section.collapsed .field-group-content {
+    display: none;
+}
+
+.field-group-header {
+    background: #f6f7f7;
+    border-bottom: 1px solid #c3c4c7;
+    margin: 0;
+}
+
+.field-group-toggle {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 12px 16px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d2327;
+    transition: background-color 0.15s ease;
+}
+
+.field-group-toggle:hover {
+    background: #f0f0f1;
+}
+
+.field-group-toggle:focus {
+    background: #f0f0f1;
+    box-shadow: inset 0 0 0 2px #2271b1;
+    outline: none;
+}
+
+.field-group-toggle .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.group-title {
+    flex: 1;
+    font-weight: 600;
+}
+
+.group-field-count {
+    font-size: 12px;
+    color: #646970;
+    font-weight: normal;
+}
+
+.toggle-indicator {
+    color: #646970;
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+}
+
+.field-group-toggle[aria-expanded="false"] .toggle-indicator {
+    transform: rotate(-90deg);
+}
+
+.field-group-content {
+    padding: 0;
+    background: #fff;
+}
+
+.field-group-content .mapping-table-container {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Ungrouped fields styling */
+.ungrouped-fields .field-group-header {
+    background: #f9f9f9;
+}
+
+.ungrouped-fields .field-group-toggle {
+    color: #646970;
+}
+
+.ungrouped-fields .field-group-toggle .dashicons {
+    color: #8c8f94;
+}
+
+/* Group Assignment Indicators */
+.field-mapping-controls.group-assigned {
+    position: relative;
+}
+
+.field-mapping-controls.group-assigned .visibility-toggle {
+    opacity: 0.7;
+}
+
+.group-indicator {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #2271b1;
+    color: #fff;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    z-index: 10;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.group-indicator .dashicons {
+    font-size: 10px;
+    width: 10px;
+    height: 10px;
+}
+
+.field-mapping-controls.group-assigned .visibility-checkbox[disabled] {
+    cursor: not-allowed;
+}
+
+.field-mapping-controls.group-assigned .toggle-slider {
+    background-color: #e1f5fe !important;
+    border-color: #2271b1 !important;
+}
+
+.field-mapping-controls.group-assigned .toggle-slider:before {
+    background-color: #2271b1 !important;
+}
+
+/* Enhanced visibility toggle for group-assigned fields */
+.field-mapping-controls.group-assigned .visibility-toggle {
+    pointer-events: none;
+}
+
+.field-mapping-controls.group-assigned .visibility-checkbox {
+    pointer-events: none;
+}
+
+/* Metabox Styles for Registration Role Edit Screen */
+.b2bsk-field-groups-metabox {
+    margin: 0;
+}
+
+.field-groups-list {
+    margin: 0;
+}
+
+.field-group-item {
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #f9f9f9;
+    transition: background-color 0.15s ease;
+}
+
+.field-group-item:hover {
+    background: #f0f0f1;
+}
+
+.field-group-item label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin: 0;
+    gap: 10px;
+}
+
+.field-group-item input[type="checkbox"] {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.field-group-item .dashicons {
+    flex-shrink: 0;
+}
+
+.field-group-item strong {
+    display: block;
+    margin-bottom: 2px;
+}
+
+.field-group-item .description {
+    font-size: 11px;
+    color: #666;
+    margin: 0;
+}
+
+.field-group-item small {
+    color: #666;
+    font-size: 11px;
+}
+
+.field-groups-actions {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+}
+
+.field-groups-actions .button {
+    margin-right: 5px;
+    font-size: 12px;
+    height: auto;
+    padding: 4px 8px;
+}
+
+.field-groups-help {
+    margin-top: 15px;
+    padding: 10px;
+    background: #f0f8ff;
+    border: 1px solid #b3d9ff;
+    border-radius: 4px;
+}
+
+.field-groups-help p {
+    margin: 0;
+    font-size: 12px;
+}
+
+/* Responsive adjustments for group features */
+@media screen and (max-width: 782px) {
+    .mapping-filter-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    
+    .filter-section {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+    }
+    
+    .filter-input,
+    .filter-select {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .filter-actions {
+        margin-left: 0;
+        justify-content: center;
+    }
+    
+    .field-group-toggle {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+    
+    .group-field-count {
+        font-size: 11px;
+    }
+}
+
+/* ===========================================================================
+   HIERARCHICAL TABLE STYLES - Single table with collapsible groups
+   =========================================================================== */
+
+/* Hierarchical table specific styles */
+.b2bsk-mapping-table.hierarchical-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Group header rows */
+.group-header-row {
+    background: #f6f7f7;
+    border-top: 2px solid #2271b1;
+    position: relative;
+    z-index: 3;
+}
+
+.group-header-row:hover {
+    background: #f0f0f1;
+}
+
+.group-header-row td {
+    border-bottom: 1px solid #c3c4c7;
+    padding: 12px;
+    vertical-align: middle;
+}
+
+.group-header-cell {
+    position: sticky;
+    left: 0;
+    background: inherit;
+    border-right: 1px solid #c3c4c7;
+    z-index: 5;
+}
+
+.group-header-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.group-toggle-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d2327;
+    width: 100%;
+    text-align: left;
+    transition: all 0.15s ease;
+}
+
+.group-toggle-btn:hover {
+    color: #2271b1;
+}
+
+.group-toggle-btn:focus {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+.group-toggle-btn .toggle-indicator {
+    color: #646970;
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.group-toggle-btn[aria-expanded="false"] .toggle-indicator {
+    transform: rotate(-90deg);
+}
+
+.group-toggle-btn .group-icon {
+    flex-shrink: 0;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.group-toggle-btn .group-title {
+    flex: 1;
+    font-weight: 600;
+}
+
+.group-toggle-btn .group-field-count {
+    font-size: 12px;
+    color: #646970;
+    font-weight: normal;
+    margin-left: auto;
+}
+
+/* Group bulk control cells */
+.group-toggle-cell {
+    text-align: center;
+    background: inherit;
+}
+
+.group-bulk-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.group-header-row:hover .group-bulk-controls {
+    opacity: 1;
+}
+
+/* Group toggle switch styling (same as field toggles) */
+.group-visibility-toggle {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.group-visibility-toggle input[type="checkbox"] {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+}
+
+.group-toggle-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.group-toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 2px;
+    bottom: 2px;
+    background-color: #fff;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.group-visibility-toggle input:checked + .group-toggle-slider {
+    background-color: #2271b1;
+}
+
+.group-visibility-toggle input:checked + .group-toggle-slider:before {
+    transform: translateX(16px);
+}
+
+.group-visibility-toggle:hover .group-toggle-slider {
+    box-shadow: 0 0 0 3px rgba(34, 113, 177, 0.1);
+}
+
+/* Partial state indicator for group toggles */
+.group-visibility-toggle.partial-state .group-toggle-slider {
+    background-color: #dba617;
+}
+
+.group-visibility-toggle.partial-state .group-toggle-slider:before {
+    transform: translateX(8px);
+    background-color: #fff;
+}
+
+/* Auto-save indicator */
+.auto-save-indicator {
+    position: fixed;
+    top: 32px;
+    right: 20px;
+    background: #2271b1;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    z-index: 999999;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Field rows within groups */
+.field-row {
+    transition: all 0.2s ease;
+}
+
+.field-row[data-group-collapsed="true"] {
+    display: none;
+}
+
+.field-row:hover {
+    background: #f6f7f7;
+}
+
+.field-row td {
+    padding: 12px;
+    vertical-align: middle;
+}
+
+/* Hierarchical field styling - simple left padding */
+.hierarchical-field {
+    padding-left: 32px;
+}
+
+/* Group state indicators */
+.group-header-row[data-group-collapsed="true"] .toggle-indicator {
+    transform: rotate(-90deg);
+}
+
+.group-header-row[data-group-expanded="true"] .toggle-indicator {
+    transform: rotate(0deg);
+}
+
+/* Enhanced group styling for ungrouped fields */
+.group-header-row[data-group-id="ungrouped"] {
+    background: #f9f9f9;
+    border-top-color: #8c8f94;
+}
+
+.group-header-row[data-group-id="ungrouped"] .group-toggle-btn {
+    color: #646970;
+}
+
+.group-header-row[data-group-id="ungrouped"] .group-icon {
+    color: #8c8f94;
+}
+
+/* Responsive adjustments for hierarchical table */
+@media screen and (max-width: 782px) {
+    .hierarchical-field {
+        padding-left: 24px;
+    }
+    
+    .group-toggle-btn {
+        font-size: 13px;
+        gap: 6px;
+    }
+    
+    .group-toggle-btn .group-field-count {
+        font-size: 11px;
+    }
+    
+    .group-visibility-toggle {
+        width: 32px;
+        height: 18px;
+    }
+    
+    .group-toggle-slider:before {
+        height: 14px;
+        width: 14px;
+    }
+    
+    .group-visibility-toggle input:checked + .group-toggle-slider:before {
+        transform: translateX(14px);
+    }
+}

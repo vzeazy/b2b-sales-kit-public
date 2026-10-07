@@ -1,0 +1,336 @@
+/**
+ * B2B Sales Kit - Checkout Fields Admin Styles
+ * 
+ * @package B2BSalesKit
+ * @version 1.0.0
+ */
+
+/* Field List Table Styles */
+.b2bsk-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    font-size: 11px;
+    line-height: 1;
+    border-radius: 3px;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.b2bsk-badge-primary {
+    background-color: #0073aa;
+    color: #ffffff;
+}
+
+.b2bsk-badge-secondary {
+    background-color: #6c757d;
+    color: #ffffff;
+}
+
+.b2bsk-badge-success {
+    background-color: #46b450;
+    color: #ffffff;
+}
+
+.b2bsk-badge-warning {
+    background-color: #ffb900;
+    color: #000000;
+}
+
+.b2bsk-badge-info {
+    background-color: #00a0d2;
+    color: #ffffff;
+}
+
+.b2bsk-badge-dark {
+    background-color: #32373c;
+    color: #ffffff;
+}
+
+.b2bsk-badge-light {
+    background-color: #f1f1f1;
+    color: #32373c;
+}
+
+/* Status and Required Icons */
+.column-status .dashicons,
+.column-required .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+/* Priority Column */
+.priority-value {
+    font-weight: bold;
+    color: #0073aa;
+}
+
+/* Metabox Styles */
+.b2bsk-choices-container {
+    margin-bottom: 10px;
+}
+
+.b2bsk-choice-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.b2bsk-choice-row input[type="text"] {
+    flex: 1;
+}
+
+.b2bsk-add-choice {
+    margin-top: 5px;
+}
+
+.b2bsk-remove-choice {
+    color: #dc3545 !important;
+    border-color: #dc3545 !important;
+}
+
+.b2bsk-remove-choice:hover {
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+}
+
+/* Checkbox Groups */
+.b2bsk-checkbox-group {
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 3px;
+    min-height: 40px;
+}
+
+.b2bsk-checkbox-group label {
+    display: block;
+    margin-bottom: 8px;
+    padding: 4px 0;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.b2bsk-checkbox-group input[type="checkbox"] {
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* Make sure the group/role selection rows are properly visible when shown */
+#b2bsk-groups-selection,
+#b2bsk-roles-selection {
+    transition: all 0.3s ease;
+}
+
+#b2bsk-groups-selection.show,
+#b2bsk-roles-selection.show {
+    display: table-row !important;
+}
+
+/* Empty state styling */
+.b2bsk-checkbox-group em {
+    color: #666;
+    font-style: italic;
+}
+
+/* Preview Container */
+.b2bsk-preview-container {
+    min-height: 100px;
+    border: 1px solid #ddd;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 3px;
+}
+
+.b2bsk-preview-content {
+    font-style: italic;
+    color: #666;
+    text-align: center;
+}
+
+.b2bsk-refresh-preview {
+    width: 100%;
+}
+
+/* Sortable Field List */
+.sortable-fields {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sortable-fields li {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin-bottom: 5px;
+    cursor: move;
+    border-radius: 3px;
+    position: relative;
+}
+
+.sortable-fields li:hover {
+    background: #f0f0f0;
+}
+
+.sortable-fields li.ui-sortable-helper {
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.sortable-fields li.ui-sortable-placeholder {
+    background: #e0e0e0;
+    border: 2px dashed #0073aa;
+}
+
+/* Field Type Icons in Metabox */
+#b2bsk_field_type option::before {
+    font-family: dashicons;
+    margin-right: 5px;
+}
+
+/* Form Table Adjustments */
+.form-table th {
+    width: 180px;
+}
+
+/* Conditional Logic (Future Enhancement) */
+.b2bsk-conditional-logic {
+    border: 1px solid #ddd;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 3px;
+    margin-top: 10px;
+}
+
+.b2bsk-conditional-rule {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+
+.b2bsk-conditional-rule select,
+.b2bsk-conditional-rule input {
+    min-width: 120px;
+}
+
+/* Loading States */
+.b2bsk-loading {
+    position: relative;
+}
+
+.b2bsk-loading::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.7);
+    z-index: 1000;
+}
+
+.b2bsk-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1001;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 782px) {
+    .b2bsk-choice-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .b2bsk-choice-row input[type="text"] {
+        margin-bottom: 5px;
+    }
+    
+    .b2bsk-checkbox-group {
+        max-height: 120px;
+    }
+}
+
+/* Error States */
+.b2bsk-error {
+    color: #dc3545;
+    font-weight: 500;
+}
+
+.b2bsk-error-field {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 1px #dc3545 !important;
+}
+
+/* Success States */
+.b2bsk-success {
+    color: #46b450;
+    font-weight: 500;
+}
+
+.b2bsk-success-field {
+    border-color: #46b450 !important;
+    box-shadow: 0 0 0 1px #46b450 !important;
+}
+
+/* Field Configuration Sections */
+.b2bsk-config-section {
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 20px;
+}
+
+.b2bsk-config-section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.b2bsk-config-section h4 {
+    margin-top: 0;
+    color: #23282d;
+    border-bottom: 1px solid #0073aa;
+    padding-bottom: 5px;
+}
+
+/* Tooltips */
+.b2bsk-tooltip {
+    position: relative;
+    cursor: help;
+}
+
+.b2bsk-tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #32373c;
+    color: #ffffff;
+    padding: 5px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    z-index: 1000;
+}
+
+.b2bsk-tooltip:hover::after {
+    opacity: 1;
+    visibility: visible;
+}

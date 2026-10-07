@@ -1,0 +1,822 @@
+/**
+ * Admin Custom Fields CSS
+ * 
+ * Styles for the unified custom fields admin interface
+ */
+
+/* Context Badges */
+.b2bsk-context-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.b2bsk-context-registration {
+    background: #e3f2fd;
+    color: #0277bd;
+}
+
+.b2bsk-context-checkout {
+    background: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.b2bsk-context-quote {
+    background: #e8f5e8;
+    color: #388e3c;
+}
+
+.b2bsk-context-invalid {
+    background: #ffebee;
+    color: #d32f2f;
+}
+
+/* Field Type Indicators */
+.b2bsk-field-type {
+    display: inline-block;
+    padding: 2px 6px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 12px;
+    color: #666;
+}
+
+/* Visibility Badges */
+.b2bsk-visibility-badge {
+    display: inline-block;
+    padding: 3px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.b2bsk-visibility-all {
+    background: #e8f5e8;
+    color: #388e3c;
+}
+
+.b2bsk-visibility-limited {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+/* Status Toggle Buttons */
+.b2bsk-status-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: none;
+    line-height: 1.2;
+    min-width: 60px;
+    justify-content: center;
+    transition: all 0.15s ease-in-out;
+    box-shadow: none;
+    background: none;
+    position: relative;
+}
+
+.b2bsk-status-enabled {
+    background: #d7f0e6;
+    color: #0d5d2d;
+}
+
+.b2bsk-status-disabled {
+    background: #f0f0f1;
+    color: #646970;
+}
+
+.b2bsk-status-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.b2bsk-status-toggle:focus {
+    outline: none;
+    box-shadow: 0 0 0 1px #fff, 0 0 0 3px #2271b1;
+}
+
+/* Required/Optional Icons */
+.b2bsk-required-icon {
+    color: #d32f2f;
+}
+
+.b2bsk-optional-icon {
+    color: #757575;
+}
+
+/* Sort Handle */
+.b2bsk-sort-handle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: move;
+    padding: 2px 4px;
+    border-radius: 3px;
+    transition: background 0.2s ease;
+}
+
+.b2bsk-sort-handle:hover {
+    background: #f0f0f0;
+}
+
+.b2bsk-sort-handle .dashicons {
+    color: #666;
+    font-size: 16px;
+}
+
+.b2bsk-order-number {
+    font-size: 12px;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Field List Table Enhancements */
+.wp-list-table .column-context {
+    width: 120px;
+}
+
+.wp-list-table .column-field_type {
+    width: 100px;
+}
+
+.wp-list-table .column-visibility {
+    width: 120px;
+}
+
+.wp-list-table .column-required {
+    width: 80px;
+    text-align: center;
+}
+
+.wp-list-table .column-status {
+    width: 100px;
+    text-align: center;
+}
+
+.wp-list-table .column-sort_order {
+    width: 80px;
+    text-align: center;
+}
+
+/* Sortable List */
+.wp-list-table tbody.ui-sortable tr {
+    transition: background-color 0.2s ease;
+}
+
+.wp-list-table tbody.ui-sortable tr.ui-sortable-helper {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.wp-list-table tbody.ui-sortable tr.ui-sortable-placeholder {
+    background: #f8f9fa;
+    border: 2px dashed #dee2e6;
+}
+
+/* Context Filter Tabs */
+.subsubsub .b2bsk-context-filter {
+    position: relative;
+}
+
+.subsubsub .b2bsk-context-filter::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.subsubsub .b2bsk-context-registration::before {
+    background: #0277bd;
+}
+
+.subsubsub .b2bsk-context-checkout::before {
+    background: #7b1fa2;
+}
+
+.subsubsub .b2bsk-context-quote::before {
+    background: #388e3c;
+}
+
+/* Metabox Tabs */
+.b2bsk-metabox-tabs {
+    margin: 0 -12px;
+}
+
+.b2bsk-metabox-tabs .nav-tab-wrapper {
+    border-bottom: 1px solid #ccc;
+    margin: 0 0 20px 0;
+}
+
+.b2bsk-metabox-tabs .nav-tab {
+    margin: 0;
+    border-bottom: 1px solid #ccc;
+}
+
+.b2bsk-metabox-tabs .nav-tab-active {
+    border-bottom: 1px solid #fff;
+}
+
+.b2bsk-metabox-tabs .tab-content {
+    display: none;
+    padding: 0 12px;
+}
+
+.b2bsk-metabox-tabs .tab-content.active {
+    display: block;
+}
+
+/* Field Status Controls */
+.field-status-controls {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+}
+
+.field-status-controls .switch-control {
+    display: block;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.field-status-controls .switch-control:last-child {
+    margin-bottom: 0;
+}
+
+.field-status-controls input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+.field-status-controls .switch-label {
+    font-weight: 500;
+}
+
+/* Field Preview */
+.b2bsk-field-preview {
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.b2bsk-field-preview-title {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.b2bsk-field-preview-content {
+    font-family: inherit;
+}
+
+/* Template Management */
+.b2bsk-template-selector {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+}
+
+.b2bsk-template-selector h4 {
+    margin: 0 0 15px 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.b2bsk-template-selector select {
+    width: 200px;
+    margin-right: 10px;
+}
+
+.b2bsk-template-selector .button {
+    vertical-align: top;
+}
+
+/* Template Modal */
+.b2bsk-template-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+    display: none;
+}
+
+.b2bsk-template-modal-overlay {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+}
+
+.b2bsk-template-modal-content {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.b2bsk-template-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.b2bsk-template-modal-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.b2bsk-template-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #666;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.b2bsk-template-close:hover {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.b2bsk-template-modal-body {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.b2bsk-template-context-selector {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.b2bsk-template-context-selector label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.b2bsk-template-context-select {
+    width: 200px;
+    padding: 8px 12px;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.b2bsk-templates-loading {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666;
+}
+
+.b2bsk-template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.b2bsk-template-card {
+    border: 2px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #fff;
+    position: relative;
+}
+
+.b2bsk-template-card:hover {
+    border-color: #2271b1;
+    box-shadow: 0 2px 8px rgba(34, 113, 177, 0.1);
+}
+
+.b2bsk-template-card.selected {
+    border-color: #2271b1;
+    background: #f0f6fc;
+    box-shadow: 0 2px 8px rgba(34, 113, 177, 0.2);
+}
+
+.b2bsk-template-card.selected::after {
+    content: '✓';
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 20px;
+    height: 20px;
+    background: #2271b1;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.b2bsk-template-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.b2bsk-template-card p {
+    margin: 0 0 12px 0;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.b2bsk-template-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #888;
+}
+
+.b2bsk-template-field-count {
+    background: #f0f0f0;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.b2bsk-template-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 24px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.b2bsk-template-modal-footer .button {
+    min-width: 100px;
+}
+
+/* Address Field Preview */
+.b2bsk-address-preview {
+    margin-top: 10px;
+}
+
+.b2bsk-address-preview h5 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.b2bsk-address-preview input,
+.b2bsk-address-preview select {
+    height: 32px;
+    padding: 4px 8px;
+    font-size: 13px;
+}
+
+.b2bsk-address-preview label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #666;
+    margin-bottom: 4px;
+    display: block;
+}
+
+/* Address Field Options Row */
+.field-address-options-row {
+    transition: opacity 0.3s ease;
+}
+
+.field-address-options-row.hidden {
+    display: none;
+}
+
+/* Address Section Styling */
+.b2bsk-address-section {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 16px;
+    margin: 16px 0;
+    background: #fafafa;
+}
+
+.b2bsk-address-title {
+    margin: 0 0 16px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.b2bsk-address-section .woocommerce-input-wrapper {
+    margin-bottom: 12px;
+}
+
+.b2bsk-address-section label {
+    font-weight: 500;
+    color: #555;
+}
+
+.b2bsk-address-section input,
+.b2bsk-address-section select {
+    width: 100%;
+    border-radius: 4px;
+}
+
+/* Address Field Grid */
+.b2bsk-address-section .form-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.b2bsk-address-section .form-row .form-row-wide {
+    flex: 1;
+}
+
+.b2bsk-address-section .form-row .form-row-first,
+.b2bsk-address-section .form-row .form-row-last {
+    flex: 1;
+}
+
+/* Address Field Error States */
+.b2bsk-address-errors {
+    margin: 16px 0;
+    padding: 12px;
+    background: #fee;
+    border: 1px solid #fcc;
+    border-radius: 4px;
+    color: #c33;
+}
+
+.b2bsk-address-errors ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.b2bsk-address-field.error {
+    border-color: #d63638 !important;
+    box-shadow: 0 0 0 1px rgba(214, 54, 56, 0.3);
+}
+
+/* Field Type Conditional Rows */
+.field-choices-row,
+.field-validation-row,
+.field-placement-row {
+    transition: opacity 0.3s ease;
+}
+
+.field-choices-row.hidden,
+.field-validation-row.hidden,
+.field-placement-row.hidden {
+    display: none;
+}
+
+/* Address Field Groups */
+.b2bsk-address-company-group,
+.b2bsk-address-billing-group,
+.b2bsk-address-shipping-group {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    background: #f9f9f9;
+}
+
+.b2bsk-address-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.b2bsk-address-field-wrapper {
+    flex: 1;
+}
+
+.b2bsk-address-field-wrapper label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.b2bsk-address-field {
+    width: 100%;
+}
+
+.b2bsk-address-city {
+    flex: 2;
+}
+
+.b2bsk-address-state {
+    flex: 1;
+}
+
+.b2bsk-address-postcode {
+    flex: 1;
+}
+
+/* Radio and Checkbox Groups */
+.b2bsk-radio-group,
+.b2bsk-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.b2bsk-radio-label,
+.b2bsk-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+.b2bsk-radio-text,
+.b2bsk-checkbox-text {
+    flex: 1;
+}
+
+/* File Upload Fields */
+.b2bsk-current-files {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+}
+
+.b2bsk-file-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.b2bsk-file-preview:last-child {
+    margin-bottom: 0;
+}
+
+.b2bsk-file-link {
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.b2bsk-file-size {
+    color: #666;
+    font-size: 12px;
+}
+
+/* Loading States */
+.b2bsk-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.b2bsk-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #3498db;
+    border-radius: 50%;
+    animation: b2bsk-spin 1s linear infinite;
+}
+
+@keyframes b2bsk-spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Error States */
+.b2bsk-error {
+    color: #d32f2f;
+    font-weight: 500;
+}
+
+.b2bsk-error-message {
+    padding: 10px;
+    background: #ffebee;
+    border: 1px solid #ffcdd2;
+    border-radius: 4px;
+    color: #c62828;
+    margin: 10px 0;
+}
+
+/* Success States */
+.b2bsk-success-message {
+    padding: 10px;
+    background: #e8f5e8;
+    border: 1px solid #c8e6c9;
+    border-radius: 4px;
+    color: #2e7d32;
+    margin: 10px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 782px) {
+    .b2bsk-address-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .b2bsk-metabox-tabs .nav-tab-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    
+    .b2bsk-metabox-tabs .nav-tab {
+        flex: 1;
+        text-align: center;
+        min-width: 100px;
+    }
+    
+    .wp-list-table .column-context,
+    .wp-list-table .column-field_type,
+    .wp-list-table .column-visibility {
+        display: none;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .b2bsk-context-badge,
+    .b2bsk-visibility-badge,
+    .b2bsk-field-type {
+        border: 2px solid currentColor;
+    }
+    
+    .b2bsk-sort-handle:hover {
+        background: #000;
+        color: #fff;
+    }
+}
+
+
+/* Print Styles */
+@media print {
+    .b2bsk-context-badge,
+    .b2bsk-visibility-badge,
+    .b2bsk-status-toggle,
+    .b2bsk-sort-handle {
+        background: transparent !important;
+        border: 1px solid #000 !important;
+        color: #000 !important;
+    }
+    
+    .b2bsk-metabox-tabs .nav-tab-wrapper {
+        display: none;
+    }
+    
+    .b2bsk-metabox-tabs .tab-content {
+        display: block !important;
+    }
+}

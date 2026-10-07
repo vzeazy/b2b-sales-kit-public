@@ -1,0 +1,233 @@
+/**
+ * B2C Registration Styles
+ * Styling for B2C custom fields in WooCommerce registration forms
+ */
+
+/* B2C Custom Fields Section */
+.b2bsk-b2c-custom-fields {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+}
+
+.b2bsk-b2c-custom-fields h3 {
+    margin: 0 0 15px 0;
+    color: #495057;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.b2bsk-b2c-custom-fields-wp {
+    margin: 15px 0;
+}
+
+.b2bsk-b2c-custom-fields-wp p {
+    margin: 15px 0;
+}
+
+/* Field Styling */
+.b2bsk-b2c-custom-fields .woocommerce-form-row {
+    margin-bottom: 15px;
+}
+
+.b2bsk-b2c-custom-fields label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #495057;
+}
+
+.b2bsk-b2c-custom-fields .required {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.b2bsk-b2c-custom-fields input[type="text"],
+.b2bsk-b2c-custom-fields input[type="email"],
+.b2bsk-b2c-custom-fields input[type="tel"],
+.b2bsk-b2c-custom-fields input[type="url"],
+.b2bsk-b2c-custom-fields input[type="number"],
+.b2bsk-b2c-custom-fields input[type="date"],
+.b2bsk-b2c-custom-fields select,
+.b2bsk-b2c-custom-fields textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    background-color: #fff;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.b2bsk-b2c-custom-fields input:focus,
+.b2bsk-b2c-custom-fields select:focus,
+.b2bsk-b2c-custom-fields textarea:focus {
+    outline: 0;
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.b2bsk-b2c-custom-fields textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.b2bsk-b2c-custom-fields select {
+    height: 42px;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 8px center;
+    background-repeat: no-repeat;
+    background-size: 16px 12px;
+    padding-right: 32px;
+}
+
+/* Radio Button Group */
+.b2bsk-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.b2bsk-radio-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.b2bsk-radio-option input[type="radio"] {
+    width: auto;
+    margin: 0;
+}
+
+/* Checkbox Styling */
+.b2bsk-checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-weight: normal;
+    margin-bottom: 0;
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+.b2bsk-checkbox-label input[type="checkbox"] {
+    width: auto;
+    margin: 2px 0 0 0;
+    flex-shrink: 0;
+}
+
+/* Error States */
+.b2bsk-b2c-custom-fields .woocommerce-invalid input,
+.b2bsk-b2c-custom-fields .woocommerce-invalid select,
+.b2bsk-b2c-custom-fields .woocommerce-invalid textarea {
+    border-color: #dc3545;
+}
+
+.b2bsk-b2c-custom-fields .woocommerce-error {
+    color: #dc3545;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* WordPress Registration Form Specific Styles */
+.b2bsk-b2c-custom-fields-wp label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.b2bsk-b2c-custom-fields-wp input,
+.b2bsk-b2c-custom-fields-wp select,
+.b2bsk-b2c-custom-fields-wp textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.b2bsk-b2c-custom-fields-wp .b2bsk-radio-group,
+.b2bsk-b2c-custom-fields-wp .b2bsk-checkbox-label {
+    margin-top: 5px;
+}
+
+/* Loading States */
+.b2bsk-b2c-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.b2bsk-b2c-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #007cba;
+    border-radius: 50%;
+    animation: b2bsk-spin 1s linear infinite;
+}
+
+@keyframes b2bsk-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .b2bsk-b2c-custom-fields {
+        margin: 15px -10px;
+        padding: 15px;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+    
+    .b2bsk-radio-group {
+        gap: 6px;
+    }
+    
+    .b2bsk-b2c-custom-fields input,
+    .b2bsk-b2c-custom-fields select,
+    .b2bsk-b2c-custom-fields textarea {
+        padding: 8px 10px;
+        font-size: 16px; /* Prevent zoom on iOS */
+    }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .b2bsk-b2c-custom-fields {
+        border-color: #000;
+        background: #fff;
+    }
+    
+    .b2bsk-b2c-custom-fields input,
+    .b2bsk-b2c-custom-fields select,
+    .b2bsk-b2c-custom-fields textarea {
+        border-color: #000;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .b2bsk-b2c-custom-fields input,
+    .b2bsk-b2c-custom-fields select,
+    .b2bsk-b2c-custom-fields textarea {
+        transition: none;
+    }
+    
+    @keyframes b2bsk-spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(0deg); }
+    }
+}

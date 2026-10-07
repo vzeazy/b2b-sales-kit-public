@@ -1,0 +1,319 @@
+/**
+ * B2B Sales Kit - Dashboard Styles
+ * 
+ * Styles for the B2B Portal Mission Control dashboard
+ * Includes widget layouts, actionable items, and responsive design
+ * 
+ * @package B2B Sales Kit
+ * @version 1.0.0
+ */
+
+/* ===== DASHBOARD WIDGET STYLES ===== */
+.b2bsk-dashboard-widget {
+    background: #fff;
+    border: 1px solid #e1e1e1;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.b2bsk-dashboard-widget:last-child {
+    margin-bottom: 0;
+}
+
+.b2bsk-dashboard-widget h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1e1e1e;
+    background: #f8f9fa;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e1e1e1;
+}
+
+.b2bsk-dashboard-widget-content {
+    padding: 1.5rem;
+}
+
+/* Sidebar widgets have different background */
+.b2bsk-dashboard-sidebar .b2bsk-dashboard-widget {
+    background: #fafafa;
+}
+
+/* ===== ACTIONABLE ITEMS WIDGET ===== */
+.b2bsk-dashboard-widget.actionable-items {
+    border-left: 4px solid #d63638;
+}
+
+.b2bsk-actionable-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: #fef7f1;
+    border: 1px solid #f0c36d;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.b2bsk-actionable-item:last-child {
+    margin-bottom: 0;
+}
+
+.b2bsk-actionable-item .dashicons {
+    flex-shrink: 0;
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    color: #d63638;
+    margin-top: 0.25rem;
+}
+
+.b2bsk-actionable-item .item-content {
+    flex: 1;
+}
+
+.b2bsk-actionable-item h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e1e1e;
+}
+
+.b2bsk-actionable-item p {
+    margin: 0 0 1rem 0;
+    color: #50575e;
+    font-size: 14px;
+}
+
+.b2bsk-actionable-item .button {
+    font-size: 14px;
+    padding: 0.5rem 1rem;
+}
+
+/* ===== RECENT ORDERS WIDGET ===== */
+/* Widget uses unified table system from shared-design-system.css */
+.b2bsk-dashboard-widget.recent-orders .b2bsk-dashboard-widget-content {
+    padding: 0;
+}
+
+/* ===== QUICK ACTIONS WIDGET ===== */
+.b2bsk-quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.b2bsk-quick-actions .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    line-height: 1.4;
+}
+
+.b2bsk-quick-actions .button .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.b2bsk-quick-actions .button-primary {
+    background-color: #0073aa;
+    border-color: #0073aa;
+    color: #fff;
+}
+
+.b2bsk-quick-actions .button-primary:hover {
+    background-color: #005a87;
+    border-color: #005a87;
+    color: #fff;
+}
+
+.b2bsk-quick-actions .button-secondary {
+    background-color: #f6f7f7;
+    border-color: #dcdcde;
+    color: #50575e;
+}
+
+.b2bsk-quick-actions .button-secondary:hover {
+    background-color: #f0f0f1;
+    border-color: #8c8f94;
+    color: #1d2327;
+}
+
+/* ===== MY ACCOUNT WIDGET ===== */
+.b2bsk-group-info {
+    padding: 1rem;
+    background: #f0f8ff;
+    border: 1px solid #b8d4e8;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    font-size: 14px;
+}
+
+.b2bsk-group-info strong {
+    color: #0073aa;
+}
+
+.b2bsk-manage-team {
+    margin-bottom: 1rem;
+}
+
+.b2bsk-manage-team .button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.b2bsk-account-links {
+    padding-top: 1rem;
+    border-top: 1px solid #e1e1e1;
+}
+
+.b2bsk-account-links p {
+    margin: 0.5rem 0;
+}
+
+.b2bsk-account-links a {
+    color: #0073aa;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.b2bsk-account-links a:hover {
+    color: #005a87;
+    text-decoration: underline;
+}
+
+/* Back to My Account button */
+.b2bsk-back-to-account {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e1e1e1;
+}
+
+.b2bsk-back-to-account .button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #f6f7f7;
+    border-color: #dcdcde;
+    color: #50575e;
+}
+
+.b2bsk-back-to-account .button:hover {
+    background-color: #f0f0f1;
+    border-color: #8c8f94;
+    color: #1d2327;
+}
+
+/* ===== EMPTY STATES ===== */
+.b2bsk-dashboard-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #646970;
+}
+
+.b2bsk-dashboard-empty p {
+    margin: 0.5rem 0;
+    font-size: 1rem;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .b2bsk-dashboard-widget h3 {
+        font-size: 1rem;
+        padding: 0.875rem 1rem;
+    }
+    
+    .b2bsk-dashboard-widget-content {
+        padding: 1rem;
+    }
+    
+    /* Mobile responsiveness handled by unified table system */
+    
+    /* Actionable items adjustments */
+    .b2bsk-actionable-item {
+        padding: 0.875rem;
+    }
+    
+    .b2bsk-actionable-item .dashicons {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+    }
+    
+    .b2bsk-actionable-item h4 {
+        font-size: 0.925rem;
+    }
+    
+    /* Button adjustments */
+    .b2bsk-quick-actions .button,
+    .b2bsk-manage-team .button {
+        font-size: 13px;
+        padding: 0.625rem 0.875rem;
+    }
+}
+
+/* ===== LOADING STATES ===== */
+.b2bsk-widget-loading {
+    text-align: center;
+    padding: 2rem;
+    color: #646970;
+}
+
+.b2bsk-widget-loading .spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #0073aa;
+    border-radius: 50%;
+    animation: b2bsk-spin 1s linear infinite;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+}
+
+@keyframes b2bsk-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== ACCESSIBILITY ===== */
+.b2bsk-dashboard-widget:focus-within {
+    outline: 2px solid #0073aa;
+    outline-offset: 2px;
+}
+
+.b2bsk-dashboard-widget .button:focus {
+    outline: 2px solid #0073aa;
+    outline-offset: 2px;
+}
+
+/* Screen reader only text */
+.screen-reader-text {
+    border: 0;
+    clip: rect(1px, 1px, 1px, 1px);
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+    word-wrap: normal !important;
+}
